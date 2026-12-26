@@ -489,19 +489,19 @@ export default function ProduceManager() {
   const mandisCount = new Set(items.map((it) => it.mandiYard)).size;
 
   return (
-    <div className="animate-fadeIn w-full text-slate-100 pb-16" style={{ maxWidth: '1280px', margin: '0 auto' }}>
+    <div className="animate-fadeIn w-full text-[#334155] pb-16" style={{ maxWidth: '1280px', margin: '0 auto' }}>
       {/* ── 1. Top Header ── */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-2">
-            <Sparkles size={13} className="text-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4E7] border border-[#A8C47D] text-[#245B35] text-xs font-semibold mb-2">
+            <Sparkles size={13} className="text-[#245B35]" />
             <span>Karnataka APMC Live Market Benchmark System</span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-            <TrendingUp size={30} className="text-emerald-400" />
+          <h1 className="text-3xl font-extrabold text-[#14263D] tracking-tight flex items-center gap-3">
+            <TrendingUp size={30} className="text-[#245B35]" />
             Produces, Varieties & Current Market Prices
           </h1>
-          <p className="text-gray-300 text-sm mt-1 max-w-3xl">
+          <p className="text-[#475569] text-sm mt-1 max-w-3xl">
             State administrator catalog of all 8 Karnataka agricultural categories, approved regional crop varieties,
             and live APMC mandi market price benchmarks per Quintal and Kilogram.
           </p>
@@ -510,14 +510,14 @@ export default function ProduceManager() {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setShowAddModal(true)}
-            className="btn btn-primary btn-sm flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md px-4 py-2 rounded-lg"
+            className="btn btn-primary btn-sm flex items-center gap-1.5 bg-[#245B35] hover:bg-[#174D32] text-white font-semibold shadow-md px-4 py-2 rounded-lg"
           >
             <Plus size={16} /> Add Produce
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="btn btn-secondary btn-sm flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3.5 py-2 rounded-lg"
+            className="btn btn-secondary btn-sm flex items-center gap-1.5 bg-white hover:bg-slate-50 text-[#14263D] border border-slate-300 px-3.5 py-2 rounded-lg"
             title="Download CSV Price Sheet"
           >
             <Download size={15} /> Export CSV
@@ -525,7 +525,7 @@ export default function ProduceManager() {
 
           <button
             onClick={loadProduceAndPrices}
-            className="btn btn-secondary btn-sm flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-lg"
+            className="btn btn-secondary btn-sm flex items-center gap-1.5 bg-white hover:bg-slate-50 text-[#14263D] border border-slate-300 px-3 py-2 rounded-lg"
             title="Refresh prices"
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh
@@ -538,60 +538,60 @@ export default function ProduceManager() {
         {/* Total Produces */}
         <div
           className="rounded-xl p-4 border flex items-center gap-3.5 shadow-sm"
-          style={{ background: 'linear-gradient(135deg, rgba(6, 78, 59, 0.4) 0%, rgba(3, 20, 14, 0.8) 100%)', borderColor: 'rgba(16, 185, 129, 0.3)' }}
+          style={{ background: '#FFFFFF', borderColor: '#E5EBE5' }}
         >
-          <div className="w-11 h-11 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-emerald-50 text-[#245B35] border border-emerald-200 flex items-center justify-center shrink-0">
             <Wheat size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-white">{items.length}</div>
-            <div className="text-xs font-semibold text-emerald-300">All Monitored Produces</div>
-            <div className="text-[11px] text-gray-400">Across 8 State Categories</div>
+            <div className="text-2xl font-black text-[#14263D]">{items.length}</div>
+            <div className="text-xs font-semibold text-[#245B35]">All Monitored Produces</div>
+            <div className="text-[11px] text-[#64748B]">Across 8 State Categories</div>
           </div>
         </div>
 
         {/* Total Varieties */}
         <div
           className="rounded-xl p-4 border flex items-center gap-3.5 shadow-sm"
-          style={{ background: 'linear-gradient(135deg, rgba(30, 58, 138, 0.35) 0%, rgba(3, 20, 14, 0.8) 100%)', borderColor: 'rgba(59, 130, 246, 0.3)' }}
+          style={{ background: '#FFFFFF', borderColor: '#E5EBE5' }}
         >
-          <div className="w-11 h-11 rounded-lg bg-blue-500/20 text-blue-400 border border-blue-500/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 flex items-center justify-center shrink-0">
             <Tag size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-white">{totalVarietiesCount}+</div>
-            <div className="text-xs font-semibold text-blue-300">Regional Varieties & Hybrids</div>
-            <div className="text-[11px] text-gray-400">UAS Dharwad & Bangalore catalog</div>
+            <div className="text-2xl font-black text-[#14263D]">{totalVarietiesCount}+</div>
+            <div className="text-xs font-semibold text-blue-700">Regional Varieties & Hybrids</div>
+            <div className="text-[11px] text-[#64748B]">UAS Dharwad & Bangalore catalog</div>
           </div>
         </div>
 
         {/* State Average Price */}
         <div
           className="rounded-xl p-4 border flex items-center gap-3.5 shadow-sm"
-          style={{ background: 'linear-gradient(135deg, rgba(146, 64, 14, 0.35) 0%, rgba(3, 20, 14, 0.8) 100%)', borderColor: 'rgba(245, 158, 11, 0.3)' }}
+          style={{ background: '#FFFFFF', borderColor: '#E5EBE5' }}
         >
-          <div className="w-11 h-11 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
             <TrendingUp size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-white">₹{avgQuintalPrice.toLocaleString('en-IN')}</div>
-            <div className="text-xs font-semibold text-amber-300">State Avg / Quintal</div>
-            <div className="text-[11px] text-gray-400">₹{(avgQuintalPrice / 100).toFixed(1)} / kg benchmark</div>
+            <div className="text-2xl font-black text-[#14263D]">₹{avgQuintalPrice.toLocaleString('en-IN')}</div>
+            <div className="text-xs font-semibold text-amber-700">State Avg / Quintal</div>
+            <div className="text-[11px] text-[#64748B]">₹{(avgQuintalPrice / 100).toFixed(1)} / kg benchmark</div>
           </div>
         </div>
 
         {/* Connected Mandis */}
         <div
           className="rounded-xl p-4 border flex items-center gap-3.5 shadow-sm"
-          style={{ background: 'linear-gradient(135deg, rgba(126, 34, 206, 0.35) 0%, rgba(3, 20, 14, 0.8) 100%)', borderColor: 'rgba(168, 85, 247, 0.3)' }}
+          style={{ background: '#FFFFFF', borderColor: '#E5EBE5' }}
         >
-          <div className="w-11 h-11 rounded-lg bg-purple-500/20 text-purple-400 border border-purple-500/30 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 flex items-center justify-center shrink-0">
             <Building2 size={22} />
           </div>
           <div>
-            <div className="text-2xl font-black text-white">{mandisCount} Mandis</div>
-            <div className="text-xs font-semibold text-purple-300">Karnataka APMC Yards</div>
-            <div className="text-[11px] text-gray-400">Live auction daily rate link</div>
+            <div className="text-2xl font-black text-[#14263D]">{mandisCount} Mandis</div>
+            <div className="text-xs font-semibold text-purple-700">Karnataka APMC Yards</div>
+            <div className="text-[11px] text-[#64748B]">Live auction daily rate link</div>
           </div>
         </div>
       </div>
@@ -602,8 +602,8 @@ export default function ProduceManager() {
           onClick={() => setSelectedCategory('all')}
           className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
             selectedCategory === 'all'
-              ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/50 border border-emerald-400'
-              : 'bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-800'
+              ? 'bg-[#245B35] text-white shadow-md border border-[#245B35]'
+              : 'bg-white hover:bg-slate-50 text-[#334155] border border-slate-200'
           }`}
         >
           <Layers size={14} /> All Categories ({items.length})
@@ -618,8 +618,8 @@ export default function ProduceManager() {
               onClick={() => setSelectedCategory(cat.id)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
                 isSelected
-                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-950/50 border border-emerald-400'
-                  : 'bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-800'
+                  ? 'bg-[#245B35] text-white shadow-md border border-[#245B35]'
+                  : 'bg-white hover:bg-slate-50 text-[#334155] border border-slate-200'
               }`}
             >
               <span>{CATEGORY_ICONS[cat.id]}</span>
@@ -633,22 +633,22 @@ export default function ProduceManager() {
       {/* ── 4. Search & Controls Bar ── */}
       <div
         className="rounded-xl p-3 mb-5 flex flex-wrap items-center justify-between gap-3 border shadow-sm"
-        style={{ background: 'rgba(3, 20, 14, 0.75)', borderColor: 'rgba(16, 185, 129, 0.25)' }}
+        style={{ background: '#FFFFFF', borderColor: '#E5EBE5' }}
       >
         {/* Search */}
         <div className="relative flex-1 min-w-[260px]">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#245B35]" />
           <input
             type="text"
             placeholder="Search produces, Kannada names (e.g. ರಾಗಿ, ಭತ್ತ), varieties, or mandis..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-slate-950/90 text-white text-xs pl-9 pr-8 py-2 rounded-lg border border-emerald-500/30 focus:border-emerald-400 focus:outline-none transition-all placeholder:text-gray-400"
+            className="w-full bg-slate-50 text-[#14263D] text-xs pl-9 pr-8 py-2 rounded-lg border border-slate-200 focus:border-emerald-500 focus:outline-none transition-all placeholder:text-slate-400"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#14263D]"
             >
               <X size={14} />
             </button>
@@ -657,12 +657,12 @@ export default function ProduceManager() {
 
         {/* Sort & Counter */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-gray-300">
+          <div className="flex items-center gap-1.5 text-xs text-[#475569]">
             <span>Sort by:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-slate-950 text-white text-xs border border-slate-700 rounded-lg px-2.5 py-1.5 focus:border-emerald-400 focus:outline-none"
+              className="bg-white text-[#14263D] text-xs border border-slate-200 rounded-lg px-2.5 py-1.5 focus:border-emerald-500 focus:outline-none"
             >
               <option value="name">Produce Name (A - Z)</option>
               <option value="price_desc">Price: High to Low</option>
@@ -671,7 +671,7 @@ export default function ProduceManager() {
             </select>
           </div>
 
-          <div className="text-xs text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-lg font-semibold">
+          <div className="text-xs text-[#245B35] bg-[#E6F4E7] border border-[#A8C47D] px-3 py-1.5 rounded-lg font-semibold">
             Showing {filteredItems.length} of {items.length} produces
           </div>
         </div>
@@ -679,20 +679,17 @@ export default function ProduceManager() {
 
       {/* ── 5. Produces & Current Market Prices Master Table ── */}
       {loading ? (
-        <div className="rounded-xl border border-emerald-500/20 p-12 text-center bg-slate-950/60">
-          <RefreshCw size={28} className="animate-spin text-emerald-400 mx-auto mb-3" />
-          <p className="text-emerald-300 font-semibold text-sm">Loading Karnataka produces & live APMC market data…</p>
+        <div className="rounded-xl border border-[#E5EBE5] p-12 text-center bg-white">
+          <RefreshCw size={28} className="animate-spin text-[#245B35] mx-auto mb-3" />
+          <p className="text-[#245B35] font-semibold text-sm">Loading Karnataka produces & live APMC market data…</p>
         </div>
       ) : (
-        <div
-          className="rounded-xl border shadow-lg overflow-hidden"
-          style={{ background: 'rgba(3, 20, 14, 0.85)', borderColor: 'rgba(16, 185, 129, 0.25)' }}
-        >
+        <div className="rounded-xl border border-[#E5EBE5] shadow-sm overflow-hidden bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-slate-950/90 text-gray-300 border-b border-emerald-500/20 text-[11px] uppercase tracking-wider font-bold">
-                  <th className="py-3 px-3 w-10 text-center text-gray-400">#</th>
+                <tr className="bg-[#F8FAF7] text-[#475569] border-b border-[#E5EBE5] text-[11px] uppercase tracking-wider font-bold">
+                  <th className="py-3 px-3 w-10 text-center text-[#64748B]">#</th>
                   <th className="py-3 px-4 min-w-[200px]">Produce Item & Kannada</th>
                   <th className="py-3 px-3 min-w-[130px]">Category</th>
                   <th className="py-3 px-4 min-w-[280px]">Configured Regional Varieties ({totalVarietiesCount})</th>
@@ -702,10 +699,10 @@ export default function ProduceManager() {
                   <th className="py-3 px-3 w-28 text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-500/10">
+              <tbody className="divide-y divide-[#F0F4F0]">
                 {filteredItems.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-12 text-center text-gray-400">
+                    <td colSpan={8} className="py-12 text-center text-[#64748B]">
                       No produces found matching your search. Try adjusting the query or select "All Categories".
                     </td>
                   </tr>
@@ -718,24 +715,24 @@ export default function ProduceManager() {
                     return (
                       <tr
                         key={item.id}
-                        className="hover:bg-emerald-950/20 transition-colors group"
+                        className="hover:bg-[#F8FAF7] transition-colors group"
                       >
                         {/* Index */}
-                        <td className="py-3 px-3 text-center text-gray-400 font-mono text-[11px]">
+                        <td className="py-3 px-3 text-center text-[#64748B] font-mono text-[11px]">
                           {idx + 1}
                         </td>
 
                         {/* Produce & Kannada Name */}
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-white text-sm">{item.name}</span>
+                            <span className="font-bold text-[#14263D] text-sm">{item.name}</span>
                           </div>
                           <div className="flex items-center gap-2 mt-0.5">
-                            <span className="text-emerald-400 font-semibold text-xs">
+                            <span className="text-[#245B35] font-semibold text-xs">
                               {item.name_kn || '—'}
                             </span>
                             {item.dailyMinPrice && item.dailyMaxPrice && (
-                              <span className="text-[10px] text-gray-400">
+                              <span className="text-[10px] text-[#64748B]">
                                 (Day: ₹{item.dailyMinPrice} - ₹{item.dailyMaxPrice})
                               </span>
                             )}
@@ -745,12 +742,7 @@ export default function ProduceManager() {
                         {/* Category */}
                         <td className="py-3 px-3">
                           <span
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold border"
-                            style={{
-                              backgroundColor: 'rgba(6, 78, 59, 0.4)',
-                              color: '#34d399',
-                              borderColor: 'rgba(52, 211, 153, 0.3)',
-                            }}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold border bg-[#E6F4E7] text-[#245B35] border-[#A8C47D]/50"
                           >
                             {CATEGORY_ICONS[(item.category_id || item.category || '').toUpperCase()]}
                             <span>{catMeta?.label || item.category_id}</span>
@@ -763,14 +755,14 @@ export default function ProduceManager() {
                             {(item.varieties || []).map((v) => (
                               <span
                                 key={v}
-                                className="inline-flex items-center gap-1 bg-slate-900/90 text-slate-200 border border-slate-700 px-2 py-0.5 rounded text-[11px] font-medium group/chip hover:border-emerald-400 transition-colors"
+                                className="inline-flex items-center gap-1 bg-slate-100 text-[#334155] border border-slate-200 px-2 py-0.5 rounded text-[11px] font-medium group/chip hover:border-emerald-500 transition-colors"
                               >
-                                <Tag size={9} className="text-emerald-400" />
+                                <Tag size={9} className="text-[#245B35]" />
                                 <span>{v}</span>
                                 <button
                                   type="button"
                                   onClick={() => handleRemoveVariety(item, v)}
-                                  className="text-gray-400 hover:text-rose-400 ml-0.5 text-xs font-bold leading-none cursor-pointer"
+                                  className="text-slate-400 hover:text-rose-600 ml-0.5 text-xs font-bold leading-none cursor-pointer"
                                   title={`Remove variety ${v}`}
                                 >
                                   ×
@@ -780,13 +772,13 @@ export default function ProduceManager() {
 
                             {/* Inline Add Variety Input / Button */}
                             {isAddingVar ? (
-                              <div className="inline-flex items-center gap-1 bg-slate-950 p-0.5 rounded border border-emerald-500">
+                              <div className="inline-flex items-center gap-1 bg-white p-0.5 rounded border border-[#245B35]">
                                 <input
                                   type="text"
                                   placeholder="New variety..."
                                   value={inlineVarietyName}
                                   onChange={(e) => setInlineVarietyName(e.target.value)}
-                                  className="bg-transparent text-white text-[11px] px-1.5 py-0.5 w-28 focus:outline-none"
+                                  className="bg-transparent text-[#14263D] text-[11px] px-1.5 py-0.5 w-28 focus:outline-none"
                                   autoFocus
                                   onKeyDown={(e) => {
                                     if (e.key === 'Enter') {
@@ -798,7 +790,7 @@ export default function ProduceManager() {
                                 <button
                                   type="button"
                                   onClick={() => handleAddVariety(item)}
-                                  className="p-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[10px]"
+                                  className="p-1 bg-[#245B35] hover:bg-[#174D32] text-white rounded text-[10px]"
                                   title="Confirm variety"
                                 >
                                   <Check size={11} />
@@ -809,7 +801,7 @@ export default function ProduceManager() {
                                     setAddingVarietyToId(null);
                                     setInlineVarietyName('');
                                   }}
-                                  className="p-1 bg-slate-800 hover:bg-slate-700 text-gray-300 rounded text-[10px]"
+                                  className="p-1 bg-slate-150 hover:bg-slate-200 text-[#475569] rounded text-[10px]"
                                   title="Cancel"
                                 >
                                   <X size={11} />
@@ -822,7 +814,7 @@ export default function ProduceManager() {
                                   setAddingVarietyToId(item.id);
                                   setInlineVarietyName('');
                                 }}
-                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-dashed border-emerald-500/50 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/50 text-[10px] font-semibold cursor-pointer transition-colors"
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-dashed border-[#A8C47D] bg-[#E6F4E7]/60 text-[#245B35] hover:bg-[#E6F4E7] text-[10px] font-semibold cursor-pointer transition-colors"
                                 title="Add variety to produce"
                               >
                                 <Plus size={10} /> Variety
@@ -834,20 +826,20 @@ export default function ProduceManager() {
                         {/* Current Market Price */}
                         <td className="py-3 px-4 text-right">
                           <div className="flex flex-col items-end">
-                            <span className="font-extrabold text-emerald-300 text-sm tracking-tight">
+                            <span className="font-extrabold text-[#059669] text-sm tracking-tight">
                               ₹{item.pricePerQuintal.toLocaleString('en-IN')}{' '}
-                              <span className="text-[10px] font-normal text-gray-300">/ qtl</span>
+                              <span className="text-[10px] font-normal text-[#64748B]">/ qtl</span>
                             </span>
-                            <span className="text-[11px] text-gray-200 font-semibold">
+                            <span className="text-[11px] text-[#334155] font-semibold">
                               ₹{item.pricePerKg.toFixed(2)}{' '}
-                              <span className="text-[10px] font-normal text-gray-400">/ kg</span>
+                              <span className="text-[10px] font-normal text-[#64748B]">/ kg</span>
                             </span>
                             {item.msp && (
                               <span
                                 className={`text-[10px] font-medium mt-0.5 px-1.5 py-0.2 rounded ${
                                   isAboveMsp
-                                    ? 'text-emerald-400 bg-emerald-950/60'
-                                    : 'text-amber-300 bg-amber-950/60'
+                                    ? 'text-[#245B35] bg-[#E6F4E7]'
+                                    : 'text-amber-800 bg-amber-50'
                                 }`}
                               >
                                 MSP: ₹{item.msp}
@@ -858,11 +850,11 @@ export default function ProduceManager() {
 
                         {/* Primary Mandi Yard */}
                         <td className="py-3 px-4">
-                          <div className="flex items-center gap-1.5 text-gray-200 font-medium">
-                            <Building2 size={13} className="text-emerald-400 shrink-0" />
+                          <div className="flex items-center gap-1.5 text-[#334155] font-medium">
+                            <Building2 size={13} className="text-[#245B35] shrink-0" />
                             <span>{item.mandiYard}</span>
                           </div>
-                          <span className="text-[10px] text-gray-400">Official Karnataka APMC</span>
+                          <span className="text-[10px] text-[#64748B]">Official Karnataka APMC</span>
                         </td>
 
                         {/* Price Trend */}
@@ -870,10 +862,10 @@ export default function ProduceManager() {
                           <span
                             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               item.trendDirection === 'up'
-                                ? 'bg-emerald-950/80 text-emerald-400 border border-emerald-500/40'
+                                ? 'bg-[#E6F4E7] text-[#245B35] border border-[#A8C47D]/50'
                                 : item.trendDirection === 'down'
-                                ? 'bg-rose-950/80 text-rose-400 border border-rose-500/40'
-                                : 'bg-slate-900 text-slate-300 border border-slate-700'
+                                ? 'bg-rose-50 text-rose-700 border border-rose-200'
+                                : 'bg-slate-100 text-[#475569] border border-slate-200'
                             }`}
                           >
                             {item.trendDirection === 'up' && <TrendingUp size={11} />}
@@ -889,7 +881,7 @@ export default function ProduceManager() {
                             <button
                               type="button"
                               onClick={() => handleOpenEdit(item)}
-                              className="p-1.5 bg-emerald-950 hover:bg-emerald-900 text-emerald-400 border border-emerald-500/30 rounded-md transition-colors"
+                              className="p-1.5 bg-[#E6F4E7] hover:bg-[#D4EAD6] text-[#245B35] border border-[#A8C47D]/50 rounded-md transition-colors"
                               title="Update live market price & APMC yard"
                             >
                               <Edit2 size={13} />
@@ -897,7 +889,7 @@ export default function ProduceManager() {
                             <button
                               type="button"
                               onClick={() => handleDelete(item.id, item.name)}
-                              className="p-1.5 bg-rose-950/50 hover:bg-rose-900/70 text-rose-400 border border-rose-500/30 rounded-md transition-colors"
+                              className="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-md transition-colors"
                               title="Delete produce"
                             >
                               <Trash2 size={13} />
@@ -916,28 +908,28 @@ export default function ProduceManager() {
 
       {/* ── 6. Modal: Quick Price & APMC Editor ── */}
       {editingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fadeIn">
           <div
             className="w-full max-w-lg rounded-2xl border p-6 shadow-2xl relative"
             style={{
-              background: 'linear-gradient(135deg, #03140e 0%, #08291c 100%)',
-              borderColor: 'rgba(16, 185, 129, 0.4)',
+              background: '#FFFFFF',
+              borderColor: '#E5EBE5',
             }}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-emerald-500/20 mb-5">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E5EBE5] mb-5">
               <div>
-                <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[#245B35] uppercase tracking-wider">
                   Admin Price Benchmark Editor
                 </span>
-                <h3 className="text-xl font-extrabold text-white mt-0.5 flex items-center gap-2">
-                  <TrendingUp size={20} className="text-emerald-400" />
+                <h3 className="text-xl font-extrabold text-[#14263D] mt-0.5 flex items-center gap-2">
+                  <TrendingUp size={20} className="text-[#245B35]" />
                   {editingItem.name}{' '}
-                  <span className="text-emerald-400 font-semibold text-base">({editingItem.name_kn})</span>
+                  <span className="text-[#245B35] font-semibold text-base">({editingItem.name_kn})</span>
                 </h3>
               </div>
               <button
                 onClick={() => setEditingItem(null)}
-                className="text-gray-400 hover:text-white p-1 rounded-lg"
+                className="text-[#64748B] hover:text-[#14263D] p-1 rounded-lg"
               >
                 <X size={18} />
               </button>
@@ -947,32 +939,32 @@ export default function ProduceManager() {
               {/* Price per Kg & Price per Quintal sync */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">
                     Market Price (₹ / Kilogram) *
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-bold">₹</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#059669] font-bold">₹</span>
                     <input
                       type="number"
                       step="0.1"
                       value={editPriceKg}
                       onChange={(e) => handleKgChange(parseFloat(e.target.value) || 0)}
-                      className="w-full bg-slate-950 text-white font-mono font-bold text-sm pl-7 pr-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                      className="w-full bg-[#F8FAF7] text-[#14263D] font-mono font-bold text-sm pl-7 pr-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">
                     Market Price (₹ / Quintal) *
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-bold">₹</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#059669] font-bold">₹</span>
                     <input
                       type="number"
                       value={editPriceQtl}
                       onChange={(e) => handleQtlChange(parseInt(e.target.value) || 0)}
-                      className="w-full bg-slate-950 text-white font-mono font-bold text-sm pl-7 pr-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                      className="w-full bg-[#F8FAF7] text-[#14263D] font-mono font-bold text-sm pl-7 pr-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -980,7 +972,7 @@ export default function ProduceManager() {
 
               {/* APMC Mandi Yard */}
               <div>
-                <label className="block text-xs font-semibold text-gray-200 mb-1">
+                <label className="block text-xs font-semibold text-[#334155] mb-1">
                   Primary Karnataka APMC Mandi Yard *
                 </label>
                 <input
@@ -988,29 +980,29 @@ export default function ProduceManager() {
                   value={editMandiYard}
                   onChange={(e) => setEditMandiYard(e.target.value)}
                   placeholder="e.g. Mandya APMC, Byadgi APMC Yard, Raichur APMC"
-                  className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                  className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                 />
               </div>
 
               {/* Price Trend & Direction */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">Price Trend Tag</label>
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">Price Trend Tag</label>
                   <input
                     type="text"
                     value={editTrend}
                     onChange={(e) => setEditTrend(e.target.value)}
                     placeholder="e.g. +2.4%, -1.2%, Stable"
-                    className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">Trend Direction</label>
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">Trend Direction</label>
                   <select
                     value={editTrendDirection}
                     onChange={(e) => setEditTrendDirection(e.target.value as any)}
-                    className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   >
                     <option value="up">Bullish / Up (▲ Green)</option>
                     <option value="down">Bearish / Down (▼ Red)</option>
@@ -1022,39 +1014,39 @@ export default function ProduceManager() {
               {/* Daily Range */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">Daily Min Rate (₹/qtl)</label>
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">Daily Min Rate (₹/qtl)</label>
                   <input
                     type="number"
                     value={editMinPrice}
                     onChange={(e) => setEditMinPrice(parseInt(e.target.value) || 0)}
-                    className="w-full bg-slate-950 text-white font-mono text-xs px-3 py-2 rounded-lg border border-slate-700 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] font-mono text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">Daily Max Rate (₹/qtl)</label>
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">Daily Max Rate (₹/qtl)</label>
                   <input
                     type="number"
                     value={editMaxPrice}
                     onChange={(e) => setEditMaxPrice(parseInt(e.target.value) || 0)}
-                    className="w-full bg-slate-950 text-white font-mono text-xs px-3 py-2 rounded-lg border border-slate-700 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] font-mono text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-emerald-500/20">
+            <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#E5EBE5]">
               <button
                 type="button"
                 onClick={() => setEditingItem(null)}
-                className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors"
+                className="px-4 py-2 rounded-lg bg-[#F8FAF7] hover:bg-slate-100 text-[#475569] border border-[#E5EBE5] text-xs font-semibold transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleSavePrice}
-                className="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-950/50 flex items-center gap-1.5 transition-all"
+                className="px-5 py-2 rounded-lg bg-[#245B35] hover:bg-[#174D32] text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition-all"
               >
                 <Check size={14} /> Save Price Benchmark
               </button>
@@ -1065,28 +1057,28 @@ export default function ProduceManager() {
 
       {/* ── 7. Modal: Add New Produce ── */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fadeIn">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fadeIn">
           <form
             onSubmit={handleAddProduce}
             className="w-full max-w-lg rounded-2xl border p-6 shadow-2xl relative"
             style={{
-              background: 'linear-gradient(135deg, #03140e 0%, #08291c 100%)',
-              borderColor: 'rgba(16, 185, 129, 0.4)',
+              background: '#FFFFFF',
+              borderColor: '#E5EBE5',
             }}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-emerald-500/20 mb-5">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E5EBE5] mb-5">
               <div>
-                <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[#245B35] uppercase tracking-wider">
                   Karnataka Produce Catalog
                 </span>
-                <h3 className="text-xl font-extrabold text-white mt-0.5 flex items-center gap-2">
-                  <Plus size={20} className="text-emerald-400" /> Add New Produce Item
+                <h3 className="text-xl font-extrabold text-[#14263D] mt-0.5 flex items-center gap-2">
+                  <Plus size={20} className="text-[#245B35]" /> Add New Produce Item
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="text-gray-400 hover:text-white p-1 rounded-lg"
+                className="text-[#64748B] hover:text-[#14263D] p-1 rounded-lg"
               >
                 <X size={18} />
               </button>
@@ -1094,11 +1086,11 @@ export default function ProduceManager() {
 
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-200 mb-1">Category *</label>
+                <label className="block text-xs font-semibold text-[#334155] mb-1">Category *</label>
                 <select
                   value={newCatId}
                   onChange={(e) => setNewCatId(e.target.value)}
-                  className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                  className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                 >
                   {PRODUCE_CATEGORIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -1110,7 +1102,7 @@ export default function ProduceManager() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">
                     Produce English Name *
                   </label>
                   <input
@@ -1119,12 +1111,12 @@ export default function ProduceManager() {
                     placeholder="e.g. Foxtail Millet"
                     value={newName}
                     onChange={(e) => setNewName(e.target.value)}
-                    className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">
                     Kannada Name (ಕನ್ನಡ)
                   </label>
                   <input
@@ -1132,13 +1124,13 @@ export default function ProduceManager() {
                     placeholder="e.g. ನವಣೆ"
                     value={newNameKn}
                     onChange={(e) => setNewNameKn(e.target.value)}
-                    className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-200 mb-1">
+                <label className="block text-xs font-semibold text-[#334155] mb-1">
                   Approved Varieties (comma-separated)
                 </label>
                 <input
@@ -1146,13 +1138,13 @@ export default function ProduceManager() {
                   placeholder="e.g. GPUF-3, SIA-326, Local Selection"
                   value={newVarieties}
                   onChange={(e) => setNewVarieties(e.target.value)}
-                  className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                  className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">
                     Initial Price (₹ / kg) *
                   </label>
                   <input
@@ -1160,12 +1152,12 @@ export default function ProduceManager() {
                     step="0.5"
                     value={newPriceKg}
                     onChange={(e) => setNewPriceKg(e.target.value)}
-                    className="w-full bg-slate-950 text-white font-mono text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] font-mono text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-gray-200 mb-1">
+                  <label className="block text-xs font-semibold text-[#334155] mb-1">
                     Reference APMC Yard
                   </label>
                   <input
@@ -1173,24 +1165,24 @@ export default function ProduceManager() {
                     value={newMandiYard}
                     onChange={(e) => setNewMandiYard(e.target.value)}
                     placeholder="e.g. Mandya APMC"
-                    className="w-full bg-slate-950 text-white text-xs px-3 py-2 rounded-lg border border-emerald-500/40 focus:border-emerald-400 focus:outline-none"
+                    className="w-full bg-[#F8FAF7] text-[#14263D] text-xs px-3 py-2 rounded-lg border border-[#E5EBE5] focus:border-[#245B35] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-emerald-500/20">
+            <div className="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-[#E5EBE5]">
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition-colors"
+                className="px-4 py-2 rounded-lg bg-[#F8FAF7] hover:bg-slate-100 text-[#475569] border border-[#E5EBE5] text-xs font-semibold transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={!newName.trim()}
-                className="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-950/50 flex items-center gap-1.5 transition-all disabled:opacity-50"
+                className="px-5 py-2 rounded-lg bg-[#245B35] hover:bg-[#174D32] text-white text-xs font-bold shadow-md flex items-center gap-1.5 transition-all disabled:opacity-50"
               >
                 <Plus size={14} /> Add Produce to Catalog
               </button>

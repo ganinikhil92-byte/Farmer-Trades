@@ -68,15 +68,25 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     except Exception:
         return False
 
-def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:
-    """Create a signed JWT access token with expiration."""
+def create_access_token(data: dict, expires_delta: Optional[timedelta] = None, audience: Optional[str] = None) -> str:
+    """Create a signed JWT access token with expiration.
+    
+    Args:
+        data: Token payload (must include 'sub' or 'email').
+        expires_delta: Custom expiry. Defaults to ACCESS_TOKEN_EXPIRE_MINUTES.
+        audience: Optional audience claim ('admin', 'app'). Used to scope tokens
+                  so admin tokens cannot be reused on the public app and vice-versa.
+    """
     to_encode = data.copy()
     now = datetime.now(timezone.utc)
     if expires_delta:
         expire = now + expires_delta
     else:
         expire = now + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    to_encode.update({"exp": expire})
+    to_encode.update({"exp": expire, "iat": now})
+    
+    if audience:
+        to_encode["aud"] = audience
     
     # Ensure email is represented as sub if missing
     if "email" in to_encode and "sub" not in to_encode:
@@ -94,13 +104,18 @@ except ImportError:
     def is_firebase_active():
         return False
 
-def decode_access_token(token: str) -> Optional[dict]:
+def decode_access_token(token: str, required_audience: Optional[str] = None) -> Optional[dict]:
     """
     Decodes any valid token format:
     1. Automatically strips 'Bearer ' prefix if present
-    2. Decodes standard HS256 JWT
-    3. Decodes dev/offline base64 tokens ('dev-token-...')
+    2. Decodes standard HS256 JWT (with optional audience verification)
+    3. Decodes dev/offline base64 tokens ('dev-token-...') — ONLY for non-admin contexts
     4. Decodes Firebase ID tokens if Firebase is active
+
+    Args:
+        token: The raw token string (may include 'Bearer ' prefix).
+        required_audience: If set (e.g. 'admin'), only accept tokens with matching 'aud' claim,
+                           and reject dev-tokens entirely.
     """
     if not token or not isinstance(token, str):
         return None
@@ -114,16 +129,25 @@ def decode_access_token(token: str) -> Optional[dict]:
 
     # 1. Try standard HS256 JWT
     try:
-        payload = jwt.decode(clean_token, SECRET_KEY, algorithms=[ALGORITHM])
+        # When audience is required, verify it; otherwise decode without audience check
+        decode_opts = {"algorithms": [ALGORITHM]}
+        if required_audience:
+            payload = jwt.decode(clean_token, SECRET_KEY, audience=required_audience, **decode_opts)
+        else:
+            payload = jwt.decode(clean_token, SECRET_KEY, options={"verify_aud": False}, **decode_opts)
         if payload and isinstance(payload, dict):
             if "sub" in payload and "email" not in payload:
                 payload["email"] = payload["sub"]
             return payload
+    except jwt.InvalidAudienceError:
+        # Token is valid but audience doesn't match — reject
+        return None
     except Exception:
         pass
 
     # 2. Try dev/offline base64 tokens (dev-token-...)
-    if clean_token.startswith("dev-token-"):
+    # SECURITY: Dev tokens are NEVER accepted when an audience is required (admin context)
+    if clean_token.startswith("dev-token-") and not required_audience:
         try:
             import base64
             import json
@@ -186,8 +210,18 @@ def require_authenticated_user(payload: Optional[dict] = Depends(get_current_use
     return payload
 
 def require_admin_user(payload: Optional[dict] = Depends(get_current_user_payload)) -> dict:
-    """Ensures caller has administrative privileges, raising 401 or 403."""
+    """Ensures caller has administrative privileges, raising 401 or 403.
+    
+    SECURITY: Rejects dev-tokens — admin access requires a properly signed JWT
+    or a verified Firebase ID token with admin role.
+    """
     user = require_authenticated_user(payload)
+    # Reject dev-tokens for admin access
+    if user.get("dev"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Development tokens are not accepted for administrative access."
+        )
     if not is_admin_user(user):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,

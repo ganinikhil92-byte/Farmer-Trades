@@ -21,7 +21,7 @@
 }
 
 .ft-modal-box {
-  background: #111815;
+  background: #FFFFFF;
   border-radius: 8px;
   width: 100%;
   max-width: 480px;
@@ -30,7 +30,7 @@
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
   position: relative;
   padding: 2.25rem 2rem;
-  border: 1px solid #202b24;
+  border: 1px solid #E5EBE5;
   color: #ffffff;
 }
 
@@ -38,8 +38,8 @@
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  background: #16211c;
-  border: 1px solid #202b24;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
   width: 32px;
   height: 32px;
   border-radius: 6px;
@@ -52,7 +52,7 @@
 }
 
 .ft-modal-close-btn:hover {
-  background: #202b24;
+  background: #E5EBE5;
   color: #ffffff;
 }
 
@@ -102,8 +102,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 0.5rem;
-  background: #090e0c;
-  border: 1px solid #202b24;
+  background: #F8FAF7;
+  border: 1px solid #E5EBE5;
   padding: 0.3rem;
   border-radius: 6px;
   margin-bottom: 1.25rem;
@@ -162,11 +162,11 @@
 .ft-input-wrap select {
   width: 100%;
   padding: 0.65rem 0.85rem 0.65rem 2.4rem;
-  border: 1px solid #202b24;
+  border: 1px solid #E5EBE5;
   border-radius: 6px;
   font-size: 0.9rem;
   outline: none;
-  background: #090e0c;
+  background: #F8FAF7;
   color: #ffffff;
   transition: border-color 0.15s ease;
 }

@@ -164,7 +164,10 @@ export default function SubscriptionModal({
       // 2. Ensure Razorpay checkout script is loaded
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded || !window.Razorpay) {
-        // Fallback for offline / sandbox environments
+        if (import.meta.env.PROD) {
+          throw new Error('Payment gateway could not be loaded. Please disable ad blockers and try again.');
+        }
+        // Fallback allowed strictly in local development
         console.warn('Razorpay SDK not loaded, executing simulated subscription activation');
         const simulatedPayId = `pay_sub_sim_${Date.now()}`;
         const actRes = await api.post('/farmer/subscription/activate', {

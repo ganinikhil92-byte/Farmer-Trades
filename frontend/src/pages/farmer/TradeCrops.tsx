@@ -129,20 +129,20 @@ export default function TradeCrops() {
   const [success, setSuccess] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
-  // Subscription status & gating (First 2 listings are free)
-  const [hasSubscription, setHasSubscription] = useState<boolean>(false);
-  const [subscription, setSubscription] = useState<any | null>(null);
-  const [freeListingsRemaining, setFreeListingsRemaining] = useState<number>(2);
-  const [needsSubscription, setNeedsSubscription] = useState<boolean>(false);
-  const [checkingSub, setCheckingSub] = useState<boolean>(true);
+  // Subscription status & gating — DISABLED for now (will add later)
+  const hasSubscription = true;
+  const subscription: any = null;
+  const freeListingsRemaining = 999;
+  const needsSubscription = false;
+  const checkingSub = false;
   const [showSubModal, setShowSubModal] = useState<boolean>(false);
   const [subSuccessMsg, setSubSuccessMsg] = useState<string | null>(null);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
 
-  // Check subscription status
-  useEffect(() => {
+  // Check subscription status — DISABLED for now
+  /*
     let isMounted = true;
     async function checkSubscription() {
       if (!user?.email) {
@@ -179,6 +179,7 @@ export default function TradeCrops() {
       isMounted = false;
     };
   }, [user]);
+  */
 
   // Sync category from URL param if changed externally
   useEffect(() => {
@@ -465,17 +466,17 @@ export default function TradeCrops() {
   const totalValue = parsedQty * parsedPrice;
 
   const renderSubscriptionBanner = () => {
-    if (checkingSub) return null;
+    return null; // Subscription UI disabled for now
 
     if (!hasSubscription) {
       if (freeListingsRemaining > 0) {
         return (
           <div
             style={{
-              background: '#111815',
-              border: '1px solid #202b24',
+              background: '#F0F7EF',
+              border: '1px solid #C2D5C2',
               borderRadius: '8px',
-              padding: '1rem 1.25rem',
+              padding: '1.25rem 1.5rem',
               marginBottom: '1.5rem',
               display: 'flex',
               alignItems: 'center',
@@ -490,9 +491,9 @@ export default function TradeCrops() {
                   width: '38px',
                   height: '38px',
                   borderRadius: '6px',
-                  background: '#090e0c',
-                  border: '1px solid #202b24',
-                  color: '#10b981',
+                  background: '#E6F4E7',
+                  border: '1px solid #A8C47D',
+                  color: '#245B35',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -505,9 +506,9 @@ export default function TradeCrops() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem' }}>
                   <span
                     style={{
-                      background: '#062c19',
-                      border: '1px solid #16a34a',
-                      color: '#34d399',
+                      background: '#E6F4E7',
+                      border: '1px solid #A8C47D',
+                      color: '#245B35',
                       fontSize: '0.6875rem',
                       fontWeight: 700,
                       padding: '0.15rem 0.45rem',
@@ -517,11 +518,11 @@ export default function TradeCrops() {
                   >
                     Free Trial Mode
                   </span>
-                  <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#ffffff' }}>
+                  <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#14263D' }}>
                     {freeListingsRemaining} Free Listing{freeListingsRemaining > 1 ? 's' : ''} Remaining
                   </span>
                 </div>
-                <p style={{ margin: 0, fontSize: '0.8125rem', color: '#8c9b91' }}>
+                <p style={{ margin: 0, fontSize: '0.8125rem', color: '#475569' }}>
                   Farmers can publish their first 2 produce listings for free to test our platform. After that, activate a trading subscription (from ₹500/year).
                 </p>
               </div>
@@ -533,8 +534,8 @@ export default function TradeCrops() {
       return (
         <div
           style={{
-            background: '#111815',
-            border: '1px solid #202b24',
+            background: '#FFFBEB',
+            border: '1px solid #FDE68A',
             borderRadius: '8px',
             padding: '1.25rem 1.5rem',
             marginBottom: '1.75rem',
@@ -551,9 +552,9 @@ export default function TradeCrops() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '6px',
-                background: '#090e0c',
-                border: '1px solid #d97706',
-                color: '#d97706',
+                background: '#FEF3C7',
+                border: '1px solid #FCD34D',
+                color: '#B45309',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -566,9 +567,9 @@ export default function TradeCrops() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem', flexWrap: 'wrap' }}>
                 <span
                   style={{
-                    background: '#26190b',
-                    border: '1px solid #78350f',
-                    color: '#fbbf24',
+                    background: '#FEF3C7',
+                    border: '1px solid #FCD34D',
+                    color: '#92400E',
                     fontSize: '0.68rem',
                     fontWeight: 700,
                     padding: '0.15rem 0.5rem',
@@ -578,11 +579,11 @@ export default function TradeCrops() {
                 >
                   Subscription Required (2 Free Used)
                 </span>
-                <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#ffffff' }}>
+                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#14263D' }}>
                   Produce Trading Membership
                 </span>
               </div>
-              <p style={{ margin: 0, fontSize: '0.8125rem', color: '#8c9b91', lineHeight: 1.4 }}>
+              <p style={{ margin: 0, fontSize: '0.8125rem', color: '#475569', lineHeight: 1.4 }}>
                 You have used your 2 free listings. A valid subscription is required to publish produce listings and connect directly with bulk buyers.
                 Plans: <strong>1 Year: ₹500</strong> • <strong>3 Years: ₹1,300</strong> • <strong>5 Years: ₹2,000</strong>.
               </p>
@@ -594,7 +595,7 @@ export default function TradeCrops() {
             onClick={() => setShowSubModal(true)}
             className="btn btn-primary"
             style={{
-              background: '#16a34a',
+              background: '#245B35',
               border: 'none',
               padding: '0.6rem 1.25rem',
               fontWeight: 600,
@@ -825,16 +826,7 @@ export default function TradeCrops() {
           ))}
         </div>
 
-        <SubscriptionModal
-          isOpen={showSubModal}
-          onClose={() => setShowSubModal(false)}
-          onSuccess={(newSub) => {
-            setHasSubscription(true);
-            setSubscription(newSub);
-            setSubSuccessMsg(`🎉 Trading pass activated successfully! Valid until ${newSub.end_date}. You can now publish produce listings.`);
-            setUploadError(null);
-          }}
-        />
+        {/* SubscriptionModal disabled for now */}
       </div>
     );
   }
@@ -1464,17 +1456,7 @@ export default function TradeCrops() {
         )}
       </form>
 
-      {/* Subscription Modal for View 2 */}
-      <SubscriptionModal
-        isOpen={showSubModal}
-        onClose={() => setShowSubModal(false)}
-        onSuccess={(newSub) => {
-          setHasSubscription(true);
-          setSubscription(newSub);
-          setSubSuccessMsg(`🎉 Trading pass activated successfully! Valid until ${newSub.end_date}. You can now publish produce listings.`);
-          setUploadError(null);
-        }}
-      />
+      {/* Subscription Modal disabled for now */}
     </div>
   );
 }

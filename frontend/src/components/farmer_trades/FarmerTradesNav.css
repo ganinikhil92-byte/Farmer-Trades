@@ -1,24 +1,26 @@
 /* ==========================================================================
    Farmer Trades — Global Top Navigation Styles
-   Utilitarian Agricultural Commodity Exchange Design
+   Google Antigravity & Premium AgriTech Design System
+   Clean White Navbar, Minimal #E5EBE5 Borders, Forest Green Accents
    ========================================================================== */
 
 .ft-navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(9, 14, 12, 0.94);
-  border-bottom: 1px solid #202b24;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid #E5EBE5;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   width: 100%;
+  box-shadow: 0 2px 10px rgba(20, 35, 26, 0.03);
 }
 
 .ft-nav-container {
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 1.25rem;
-  height: 64px;
+  height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -37,20 +39,20 @@
   align-items: center;
   gap: 0.75rem;
   text-decoration: none;
-  color: #ffffff;
+  color: #14231A;
   flex-shrink: 0;
 }
 
 .ft-brand-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 6px;
-  background: #111815;
-  color: #16a34a;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #E6F4E7;
+  color: #174D32;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #202b24;
+  border: 1px solid rgba(85, 166, 107, 0.3);
 }
 
 .ft-brand-text {
@@ -59,23 +61,23 @@
 }
 
 .ft-brand-title {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-family: var(--font-heading, 'Google Sans', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #174D32;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .ft-brand-title span {
-  color: #16a34a;
+  color: #398653;
   margin-left: 2px;
 }
 
 .ft-brand-subtitle {
   font-size: 0.6875rem;
-  font-weight: 500;
-  color: #8c9b91;
+  font-weight: 600;
+  color: #55A66B;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -84,49 +86,48 @@
 .ft-nav-links {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 .ft-nav-link {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 0.75rem;
-  font-size: 0.84rem;
-  font-weight: 500;
-  color: #a3b3a9;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #68736B;
   text-decoration: none;
-  border-radius: 6px;
+  border-radius: 9999px;
   transition: all 0.15s ease;
 }
 
 .ft-nav-link:hover {
-  background: #111815;
-  color: #ffffff;
+  background: #F0F7EF;
+  color: #174D32;
 }
 
 .ft-nav-link.active {
-  background: #16211c;
-  color: #ffffff;
-  font-weight: 600;
-  border: 1px solid #202b24;
+  background: #E6F4E7;
+  color: #174D32;
+  font-weight: 700;
 }
 
 /* ── Right Actions ── */
 .ft-nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.75rem;
 }
 
 .ft-action-btn {
   position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  border: 1px solid #202b24;
-  background: #111815;
-  color: #a3b3a9;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #E5EBE5;
+  background: #FFFFFF;
+  color: #68736B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -136,194 +137,145 @@
 }
 
 .ft-action-btn:hover {
-  background: #16211c;
-  color: #ffffff;
-  border-color: #2f3e35;
+  background: #F0F7EF;
+  color: #174D32;
+  border-color: #C2D5C2;
 }
 
 .ft-badge-count {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  background: #d97706;
-  color: #ffffff;
+  top: -3px;
+  right: -3px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #174D32;
+  color: #FFFFFF;
   font-size: 0.65rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 3px;
-  border: 1px solid #090e0c;
+  padding: 0 4px;
+  border: 2px solid #FFFFFF;
   font-variant-numeric: tabular-nums;
 }
 
 .ft-btn-sell {
   display: inline-flex;
   align-items: center;
-  gap: 0.375rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 6px;
-  background: #d97706;
-  color: #ffffff;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 9999px;
+  background: #174D32;
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 700;
   text-decoration: none;
-  border: 1px solid #d97706;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  box-shadow: 0 2px 8px rgba(23, 77, 50, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ft-btn-sell:hover {
-  background: #b45309;
-  border-color: #b45309;
+  background: #103C2B;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(23, 77, 50, 0.35);
 }
 
-.ft-btn-login {
+.ft-btn-login-nav {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 6px;
-  border: 1px solid #202b24;
-  background: #111815;
-  color: #d1ded6;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  cursor: pointer;
+  gap: 0.45rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #174D32;
+  border: 1.5px solid #E5EBE5;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
   transition: all 0.15s ease;
 }
 
-.ft-btn-login:hover {
-  background: #16211c;
-  border-color: #2f3e35;
-  color: #ffffff;
+.ft-btn-login-nav:hover {
+  background: #F0F7EF;
+  border-color: #398653;
 }
 
-/* User Dropdown */
-.ft-user-menu-wrap {
-  position: relative;
-}
-
-.ft-user-btn {
+/* User pill in nav */
+.ft-nav-user-pill {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  background: #111815;
-  border: 1px solid #202b24;
-  padding: 0.3rem 0.65rem 0.3rem 0.35rem;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: #e6ede9;
-  transition: border-color 0.15s ease;
+  gap: 0.65rem;
+  background: #F0F7EF;
+  border: 1px solid #E5EBE5;
+  border-radius: 9999px;
+  padding: 0.3rem 0.85rem 0.3rem 0.35rem;
 }
 
-.ft-user-btn:hover {
-  border-color: #2f3e35;
-}
-
-.ft-user-avatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 4px;
-  background: #16a34a;
-  color: #ffffff;
+.ft-nav-user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #174D32;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
+}
+
+.ft-nav-user-name {
+  font-size: 0.82rem;
   font-weight: 700;
-}
-
-.ft-user-dropdown {
-  position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
-  width: 220px;
-  background: #111815;
-  border: 1px solid #202b24;
-  border-radius: 6px;
-  padding: 0.35rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  z-index: 1100;
-}
-
-.ft-dropdown-header {
-  padding: 0.5rem 0.65rem;
-  border-bottom: 1px solid #202b24;
-  margin-bottom: 0.25rem;
-}
-
-.ft-dropdown-header strong {
-  display: block;
-  font-size: 0.8125rem;
-  color: #ffffff;
-}
-
-.ft-dropdown-header span {
-  font-size: 0.6875rem;
-  color: #10b981;
-  text-transform: capitalize;
-}
-
-.ft-dropdown-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.65rem;
-  border-radius: 4px;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: #a3b3a9;
-  text-decoration: none;
-  background: none;
-  border: none;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.12s ease;
-}
-
-.ft-dropdown-item:hover {
-  background: #16211c;
-  color: #ffffff;
-}
-
-.ft-dropdown-item.logout {
-  color: #f87171;
-  border-top: 1px solid #202b24;
-  margin-top: 0.25rem;
-}
-
-.ft-dropdown-item.logout:hover {
-  background: #201315;
-  color: #fca5a5;
+  color: #14231A;
 }
 
 /* Mobile Toggle */
 .ft-mobile-toggle {
-  display: none;
-  background: #111815;
-  border: 1px solid #202b24;
-  border-radius: 6px;
-  padding: 0.4rem;
-  color: #e6ede9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: #F8FAF7;
+  border: 1px solid #E5EBE5;
+  color: #14231A;
   cursor: pointer;
 }
 
-@media (max-width: 960px) {
-  .ft-nav-links {
-    display: none;
-  }
-  .ft-mobile-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+/* Mobile Drawer */
+.ft-mobile-drawer {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  z-index: 999;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  overflow-y: auto;
+}
+
+.ft-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #14231A;
+  text-decoration: none;
+}
+
+.ft-mobile-link:hover, .ft-mobile-link.active {
+  background: #F0F7EF;
+  color: #174D32;
 }

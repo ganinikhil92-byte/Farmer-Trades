@@ -55,7 +55,7 @@ export default function AdminLogin() {
     <div
       className="auth-page"
       style={{
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #064e3b 100%)',
+        background: 'radial-gradient(circle at 20% 30%, rgba(240, 247, 239, 0.85) 0%, rgba(248, 250, 247, 0.95) 70%)',
         minHeight: '100vh',
         display: 'flex',
         alignItems: 'center',
@@ -66,26 +66,27 @@ export default function AdminLogin() {
       <div
         className="auth-card animate-scaleIn"
         style={{
-          background: 'rgba(255, 255, 255, 0.96)',
+          background: '#FFFFFF',
           maxWidth: '460px',
-          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
-          border: '1px solid rgba(255, 255, 255, 0.2)',
-          borderRadius: '1.25rem',
+          boxShadow: '0 16px 40px rgba(20, 35, 26, 0.08)',
+          border: '1px solid #E5EBE5',
+          borderRadius: '1.5rem',
+          padding: '2.5rem 2rem',
         }}
       >
-        <div className="auth-header" style={{ marginBottom: '1.5rem' }}>
+        <div className="auth-header" style={{ marginBottom: '1.5rem', textAlign: 'center' }}>
           <div
             style={{
               width: '64px',
               height: '64px',
-              borderRadius: '50%',
-              background: 'linear-gradient(135deg, #047857 0%, #065f46 100%)',
-              color: 'white',
+              borderRadius: '16px',
+              background: '#E6F4E7',
+              color: '#174D32',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 1rem auto',
-              boxShadow: '0 8px 16px rgba(4, 120, 87, 0.3)',
+              border: '1px solid rgba(85, 166, 107, 0.3)',
             }}
           >
             <Shield size={32} />
@@ -97,11 +98,11 @@ export default function AdminLogin() {
               gap: '0.4rem',
               padding: '0.25rem 0.75rem',
               borderRadius: '9999px',
-              background: '#ecfdf5',
-              border: '1px solid #a7f3d0',
+              background: '#E6F4E7',
+              border: '1px solid rgba(85, 166, 107, 0.3)',
               fontSize: '0.75rem',
               fontWeight: 700,
-              color: '#065f46',
+              color: '#174D32',
               textTransform: 'uppercase',
               letterSpacing: '0.05em',
               marginBottom: '0.6rem',
@@ -110,10 +111,10 @@ export default function AdminLogin() {
             <CheckCircle2 size={13} />
             Restricted Access
           </div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#14231A', margin: 0 }}>
             Karnataka Admin Portal
           </h2>
-          <p style={{ fontSize: '0.875rem', color: '#64748b', marginTop: '0.35rem' }}>
+          <p style={{ fontSize: '0.875rem', color: '#68736B', marginTop: '0.35rem' }}>
             Official Administrator & Master Control Access
           </p>
         </div>

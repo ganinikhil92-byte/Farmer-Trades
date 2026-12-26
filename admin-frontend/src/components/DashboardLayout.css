@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Farmer Trades — Dashboard Layout CSS
+   Google Antigravity & Premium AgriTech Design System
+   Clean White / Soft Green Surfaces, Minimal #E5EBE5 Borders, Forest Green Accents
+   ========================================================================== */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #F8FAF7;
+  color: #14231A;
+}
+
+/* ── Admin Vertical Sidebar ── */
+.sidebar {
+  width: 260px;
+  background: #FFFFFF;
+  color: #14231A;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  border-right: 1px solid #E5EBE5;
+  box-shadow: 2px 0 12px rgba(20, 35, 26, 0.03);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid #E5EBE5;
+  background: #FFFFFF;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1.25rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow-y: auto;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  color: #68736B;
+  text-decoration: none;
+}
+
+.sidebar-link:hover {
+  background: #F0F7EF;
+  color: #174D32;
+}
+
+.sidebar-link.active {
+  background: #E6F4E7;
+  color: #174D32;
+  font-weight: 600;
+  border-left: 3px solid #174D32;
+}
+
+.sidebar-footer {
+  padding: 1.15rem 1.25rem;
+  border-top: 1px solid #E5EBE5;
+  background: #FAFCF9;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: #E6F4E7;
+  color: #174D32;
+  border: 1px solid #C2D5C2;
+}
+
+.sidebar-user-name {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #14231A;
+}
+
+.sidebar-user-role {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  color: #55A66B;
+  font-weight: 600;
+}
+
+/* ── Admin Main Content ── */
+.dashboard-main {
+  flex: 1;
+  margin-left: 260px;
+  background: #F8FAF7;
+  min-height: 100vh;
+}
+
+.dashboard-content {
+  padding: 2.5rem;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ── Page Header ── */
+.page-header {
+  margin-bottom: 2.25rem;
+}
+
+.page-header h1 {
+  font-size: 1.85rem;
+  margin-bottom: 0.35rem;
+  color: #14231A;
+}
+
+.page-header p {
+  color: #68736B;
+  font-size: 0.95rem;
+}
+
+/* ── Stat Cards Grid ── */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(20, 35, 26, 0.04);
+  transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(20, 35, 26, 0.07);
+  border-color: #C2D5C2;
+}
+
+.stat-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.stat-card-icon.green {
+  background: #E6F4E7;
+  color: #174D32;
+  border: 1px solid rgba(85, 166, 107, 0.2);
+}
+
+.stat-card-icon.amber {
+  background: #FEF3C7;
+  color: #D97706;
+}
+
+.stat-card-icon.blue {
+  background: #E0F2FE;
+  color: #0284C7;
+}
+
+.stat-card-icon.red {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+
+.stat-card-info h4 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #14231A;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card-info p {
+  font-size: 0.8125rem;
+  color: #68736B;
+}
+
+/* ==========================================================================
+   FARMER & BUYER HORIZONTAL NAVIGATION
+   ========================================================================== */
+.farmer-dashboard-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #F8FAF7;
+  color: #14231A;
+}
+
+/* Top Horizontal Navbar */
+.farmer-top-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  color: #14231A;
+  border-bottom: 1px solid #E5EBE5;
+  box-shadow: 0 2px 10px rgba(20, 35, 26, 0.03);
+}
+
+/* Top Brand & Profile Row */
+.farmer-nav-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 2.25rem;
+  border-bottom: 1px solid #E5EBE5;
+  background: #FFFFFF;
+}
+
+.farmer-brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: #14231A;
+  text-decoration: none;
+}
+
+.farmer-brand-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #E6F4E7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #174D32;
+  border: 1px solid rgba(85, 166, 107, 0.25);
+}
+
+.farmer-brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.farmer-brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #174D32;
+  line-height: 1.2;
+}
+
+.farmer-brand-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #55A66B;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Right Profile Actions */
+.farmer-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.farmer-user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: #F0F7EF;
+  border: 1px solid #E5EBE5;
+  border-radius: 9999px;
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
+}
+
+.farmer-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #174D32;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.farmer-user-details {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.farmer-user-fullname {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #14231A;
+}
+
+.farmer-user-tag {
+  font-size: 0.7rem;
+  color: #55A66B;
+  font-weight: 600;
+}
+
+.farmer-btn-signout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid #E5EBE5;
+  background: #FFFFFF;
+  color: #68736B;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.farmer-btn-signout:hover {
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #DC2626;
+}
+
+/* Horizontal Menu Bar */
+.farmer-horizontal-menu-bar {
+  background: #FFFFFF;
+  padding: 0.35rem 2.25rem;
+  border-bottom: 1px solid #E5EBE5;
+}
+
+.farmer-horizontal-menu-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+  scrollbar-color: #D1DCD1 transparent;
+  padding: 0.25rem 0;
+}
+
+.farmer-horizontal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #68736B;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.farmer-horizontal-link:hover {
+  color: #174D32;
+  background: #F0F7EF;
+}
+
+.farmer-horizontal-link.active {
+  color: #174D32;
+  background: #E6F4E7;
+  font-weight: 600;
+}
+
+/* Dropdown Wrapper */
+.farmer-nav-dropdown-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.farmer-dropdown-chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.7;
+}
+
+.farmer-dropdown-chevron.rotate {
+  transform: rotate(180deg);
+}
+
+.farmer-nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 200;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 35, 26, 0.1);
+  min-width: 250px;
+  padding: 0.5rem;
+}
+
+.farmer-dropdown-header {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #55A66B;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid #F0F4F0;
+  margin-bottom: 0.35rem;
+}
+
+.farmer-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #14231A;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.farmer-dropdown-item:hover {
+  background: #F0F7EF;
+  color: #174D32;
+}
+
+.farmer-dropdown-item-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: block;
+}
+
+.farmer-dropdown-item-desc {
+  font-size: 0.72rem;
+  color: #68736B;
+  margin-top: 0.1rem;
+  display: block;
+}
+
+/* ── Content Container ── */
+.farmer-dashboard-main {
+  flex: 1;
+  background-color: #F8FAF7;
+  min-height: calc(100vh - 110px);
+  width: 100%;
+}
+
+.farmer-dashboard-content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 2.25rem 2.5rem 4rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .farmer-nav-top-row { padding: 0.75rem 1.25rem; }
+  .farmer-horizontal-menu-bar { padding: 0.25rem 1.25rem; }
+  .farmer-dashboard-content { padding: 1.5rem 1.25rem 3rem; }
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 72px; }
+  .sidebar-header span,
+  .sidebar-link span,
+  .sidebar-user-name,
+  .sidebar-user-role,
+  .sidebar-footer .btn span {
+    display: none;
+  }
+  .sidebar-link { justify-content: center; padding: 0.75rem; }
+  .dashboard-main { margin-left: 72px; }
+}

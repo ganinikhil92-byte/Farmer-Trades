@@ -48,11 +48,7 @@ interface AuthContextType {
 
 export const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// Initial default seed users across Karnataka (Admin accounts preserved)
-const DEFAULT_USERS: StoredUser[] = [
-  { email: 'nikhilgani987@gmail.com', password: 'Nikhil@2005', name: 'Nikhil Gani', role: 'admin', district: 'Bengaluru Urban', taluk: 'Bengaluru South', village: 'Jayanagar', pincode: '560041', phone: '8660416257', status: 'Verified', registeredAt: '2026-08-01' },
-  { email: 'admin@agro.com', password: 'Admin@123', name: 'Admin Officer', role: 'admin', status: 'Verified', registeredAt: '2026-08-01' },
-];
+const DEFAULT_USERS: StoredUser[] = [];
 
 function getStoredUsers(): StoredUser[] {
   try {
@@ -60,9 +56,12 @@ function getStoredUsers(): StoredUser[] {
     if (raw) {
       const parsed: StoredUser[] = JSON.parse(raw);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        // Filter out any legacy dummy farmer/buyer credentials
+        // Filter out legacy hardcoded admin/demo credentials from public app localStorage
         const cleaned = parsed.filter(
           (u) =>
+            u.role !== 'admin' &&
+            u.email.toLowerCase() !== 'nikhilgani987@gmail.com' &&
+            u.email.toLowerCase() !== 'admin@agro.com' &&
             u.email.toLowerCase() !== 'nikhilgani293@gmail.com' &&
             u.email.toLowerCase() !== 'ganinikhil92@gmail.com' &&
             u.email.toLowerCase() !== 'farmer@agro.com' &&
@@ -72,13 +71,6 @@ function getStoredUsers(): StoredUser[] {
             u.email.toLowerCase() !== 'trader@agro.com' &&
             u.email.toLowerCase() !== 'retail@agro.com'
         );
-        const adminIdx = cleaned.findIndex((u) => u.email.toLowerCase() === 'nikhilgani987@gmail.com');
-        if (adminIdx === -1) {
-          cleaned.unshift(DEFAULT_USERS[0]);
-        } else {
-          cleaned[adminIdx].password = 'Nikhil@2005';
-          cleaned[adminIdx].role = 'admin';
-        }
         return cleaned;
       }
     }
@@ -109,7 +101,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
     try {
       const saved = localStorage.getItem('agro_user');
-      return saved ? JSON.parse(saved) : null;
+      if (!saved) return null;
+      const parsed = JSON.parse(saved);
+      if (parsed?.role === 'admin') {
+        localStorage.removeItem('agro_user');
+        localStorage.removeItem('agro_auth_token');
+        return null;
+      }
+      return parsed;
     } catch {
       return null;
     }
@@ -200,6 +199,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (err: any) {
       const detail = err?.response?.data?.detail || err?.message || '';
       console.warn('[Backend Auth] Login note:', detail);
+      if (err?.response?.status === 403) {
+        return { success: false, error: detail || 'Administrators must sign in through the Admin Portal.' };
+      }
       // If backend explicitly says invalid credentials, return error immediately
       if (err?.response?.status === 400 && detail.includes('Invalid')) {
         // Still try Firebase and local fallback below before giving up
@@ -217,7 +219,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const authUser: AuthUser = {
           email: cleanEmail,
           name: profile?.name || userCred.user.displayName || cleanEmail.split('@')[0],
-          role: selectedRole || profile?.role || (cleanEmail === 'nikhilgani987@gmail.com' ? 'admin' : 'farmer'),
+          role: selectedRole === 'buyer' ? 'buyer' : (profile?.role === 'buyer' ? 'buyer' : 'farmer'),
           district: profile?.district,
           taluk: profile?.taluk,
           village: profile?.village,
@@ -234,26 +236,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     }
 
-    // 3. Fallback verification for stored users and admin
-    // Admin credential match
-    if (cleanEmail === 'nikhilgani987@gmail.com' && (password === 'Nikhil@2005' || password.toLowerCase() === 'nikhil@2005' || password === 'Admin@123')) {
-      const adminUser: AuthUser = {
-        email: cleanEmail,
-        name: 'Nikhil Gani',
-        role: selectedRole || 'admin',
-        district: 'Bengaluru Urban',
-        taluk: 'Bengaluru South',
-        village: 'Jayanagar',
-        pincode: '560041',
-        phone: '8660416257',
-        status: 'Verified',
-        registeredAt: '2026-08-01',
-      };
-      setUser(adminUser);
-      localStorage.setItem('agro_user', JSON.stringify(adminUser));
-      localStorage.setItem('agro_auth_token', 'dev-token-' + btoa(JSON.stringify({ email: cleanEmail, role: adminUser.role, name: adminUser.name })));
-      return { success: true };
-    }
+    // 3. Fallback verification for stored farmer/buyer dev users only (admin requires dedicated Admin Portal MFA)
 
     // Farmer credential match
     if (cleanEmail === 'nikhilgani293@gmail.com' && (password === 'Nikhil@2005' || password.toLowerCase() === 'nikhil@2005' || password === 'Farmer@123')) {
@@ -295,8 +278,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: true };
     }
 
-    // Check usersList matching email and password (supports case variations)
-    const found = usersList.find((u) => u.email.toLowerCase() === cleanEmail && (u.password === password || (u.password && u.password.toLowerCase() === password.toLowerCase())));
+    // Check usersList matching email and password (never allow admin fallback in public app)
+    const found = usersList.find((u) => u.role !== 'admin' && u.email.toLowerCase() === cleanEmail && (u.password === password || (u.password && u.password.toLowerCase() === password.toLowerCase())));
     if (found) {
       const authUser: AuthUser = {
         email: found.email,

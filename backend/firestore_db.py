@@ -111,6 +111,19 @@ def update_listing_image(listing_id: str, image_url: str) -> bool:
     doc_ref.set({"image_url": image_url}, merge=True)
     return True
 
+def update_listing(listing_id: str, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc_ref = db.collection("listings").document(str(listing_id))
+    doc = doc_ref.get()
+    if not doc.exists:
+        return None
+    doc_ref.set(data, merge=True)
+    updated = doc_ref.get().to_dict() or {}
+    updated["id"] = doc.id
+    return updated
+
 def delete_listing(listing_id: str) -> bool:
     db = get_db()
     if not db:
@@ -147,6 +160,37 @@ def list_orders(buyer_id: Optional[str] = None) -> List[Dict[str, Any]]:
         results.append(item)
     return results
 
+def get_order(order_id: str) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc = db.collection("orders").document(str(order_id)).get()
+    if doc.exists:
+        data = doc.to_dict() or {}
+        data["id"] = doc.id
+        return data
+    return None
+
+def update_order(order_id: str, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc_ref = db.collection("orders").document(str(order_id))
+    doc = doc_ref.get()
+    if not doc.exists:
+        return None
+    doc_ref.set(data, merge=True)
+    updated = doc_ref.get().to_dict() or {}
+    updated["id"] = doc.id
+    return updated
+
+def delete_order(order_id: str) -> bool:
+    db = get_db()
+    if not db:
+        return False
+    db.collection("orders").document(str(order_id)).delete()
+    return True
+
 # --- Queries (Contact Us) Collection ---
 def create_query(data: Dict[str, Any]) -> Dict[str, Any]:
     db = get_db()
@@ -168,6 +212,37 @@ def list_queries() -> List[Dict[str, Any]]:
         item["id"] = d.id
         results.append(item)
     return results
+
+def get_order(order_id: str) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc = db.collection("orders").document(str(order_id)).get()
+    if doc.exists:
+        data = doc.to_dict() or {}
+        data["id"] = doc.id
+        return data
+    return None
+
+def update_order(order_id: str, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc_ref = db.collection("orders").document(str(order_id))
+    doc = doc_ref.get()
+    if not doc.exists:
+        return None
+    doc_ref.set(data, merge=True)
+    updated = doc_ref.get().to_dict() or {}
+    updated["id"] = doc.id
+    return updated
+
+def delete_order(order_id: str) -> bool:
+    db = get_db()
+    if not db:
+        return False
+    db.collection("orders").document(str(order_id)).delete()
+    return True
 
 # --- Soil Test Requests Collection ---
 def create_soil_test(data: Dict[str, Any]) -> Dict[str, Any]:
@@ -196,3 +271,34 @@ def list_soil_tests(farmer_id: Optional[str] = None) -> List[Dict[str, Any]]:
         item["id"] = d.id
         results.append(item)
     return results
+
+def get_order(order_id: str) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc = db.collection("orders").document(str(order_id)).get()
+    if doc.exists:
+        data = doc.to_dict() or {}
+        data["id"] = doc.id
+        return data
+    return None
+
+def update_order(order_id: str, data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    db = get_db()
+    if not db:
+        return None
+    doc_ref = db.collection("orders").document(str(order_id))
+    doc = doc_ref.get()
+    if not doc.exists:
+        return None
+    doc_ref.set(data, merge=True)
+    updated = doc_ref.get().to_dict() or {}
+    updated["id"] = doc.id
+    return updated
+
+def delete_order(order_id: str) -> bool:
+    db = get_db()
+    if not db:
+        return False
+    db.collection("orders").document(str(order_id)).delete()
+    return True

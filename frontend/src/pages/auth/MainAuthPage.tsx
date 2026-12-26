@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, FormEvent } from 'react';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth, UserRole } from '../../context/AuthContext';
 import { useVideoScrub } from '../../hooks/useVideoScrub';
 import {
@@ -18,8 +18,6 @@ import {
   Sprout,
   ShoppingCart,
   Check,
-  X,
-  RotateCcw,
 } from 'lucide-react';
 import { KARNATAKA_DISTRICTS } from '../../data/farmerTradesData';
 import './MainAuthPage.css';
@@ -140,7 +138,6 @@ export const MainAuthPage: React.FC = () => {
     setSuccessMsg('');
   };
 
-  // Switch role without losing fields
   const handleSelectLoginRole = (role: UserRole) => {
     setLoginRole(role);
     clearMessages();
@@ -148,16 +145,6 @@ export const MainAuthPage: React.FC = () => {
 
   const handleSelectSignupRole = (role: UserRole) => {
     setSignupRole(role);
-    clearMessages();
-  };
-
-  // Clear form fields and saved email
-  const handleClearLoginForm = () => {
-    setLoginEmail('');
-    setLoginPassword('');
-    localStorage.removeItem('agro_remembered_email');
-    localStorage.removeItem('agro_remember_me');
-    setRememberMe(false);
     clearMessages();
   };
 
@@ -381,24 +368,21 @@ export const MainAuthPage: React.FC = () => {
           style={{ backgroundImage: "url('/farmer_hero_bg.jpg')" }}
           aria-hidden="true"
         />
-        {/* ── 2. Ambient Dark Mood Vignette ── */}
+        {/* Ambient Light Mood Vignette */}
         <div className="ft-auth-overlay" aria-hidden="true" />
       </div>
 
       {/* ── Main Content: Responsive Container ── */}
       <main className="ft-auth-main">
-        {/* Mobile Brand Header: Visible only on small screens */}
+        {/* Mobile Brand Header */}
         <div className="ft-auth-mobile-header">
           <div className="flex items-center gap-2.5 mb-1">
-            <Sprout size={28} className="text-[#86efac]" strokeWidth={2.4} />
-            <h1
-              className="text-[24px] font-bold text-white leading-tight tracking-tight"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
+            <Sprout size={28} className="text-[#174D32]" strokeWidth={2.4} />
+            <h1 className="text-[24px] font-bold text-[#14231A] leading-tight tracking-tight">
               Farmer Trades
             </h1>
           </div>
-          <p className="text-[#86efac] text-[9.5px] font-bold tracking-[0.2em] uppercase">
+          <p className="text-[#398653] text-[9.5px] font-bold tracking-[0.2em] uppercase">
             GROW SMARTER. TRADE BETTER.
           </p>
         </div>
@@ -408,57 +392,49 @@ export const MainAuthPage: React.FC = () => {
           <div className="ft-auth-hero-col ft-hero-entrance">
             {/* Brand Logo & Tagline */}
             <div className="flex items-center gap-3 mb-6">
-              <div className="text-[#86efac]">
-                <Sprout size={32} strokeWidth={2.4} />
+              <div className="w-12 h-12 rounded-2xl bg-[#E6F4E7] flex items-center justify-center text-[#174D32]">
+                <Sprout size={28} strokeWidth={2.4} />
               </div>
               <div>
-                <h3
-                  className="text-white text-[24px] sm:text-[28px] font-bold tracking-tight leading-none"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
+                <h3 className="text-[#174D32] text-[24px] sm:text-[28px] font-bold tracking-tight leading-none">
                   Farmer Trades
                 </h3>
-                <p className="text-[#86efac] text-[10px] font-bold tracking-[0.22em] uppercase mt-1">
+                <p className="text-[#398653] text-[10px] font-bold tracking-[0.22em] uppercase mt-1">
                   GROW SMARTER. TRADE BETTER.
                 </p>
               </div>
             </div>
 
-            {/* Large Serif Headline */}
+            {/* Headline */}
             <h1 className="ft-auth-hero-title">
               Smart Agricultural
               <br />
-              Crop Prediction and
+              <span className="text-[#398653]">Crop Prediction and</span>
               <br />
               Trading Platform
             </h1>
 
             {/* Left Description */}
-            <p className="text-[#d1ded6] leading-relaxed max-w-lg mb-6 select-none text-[15px]">
-              Make informed crop choices, explore market prices, and connect farmers with buyers—all in one place.
+            <p className="text-[#68736B] leading-relaxed max-w-lg mb-6 select-none text-[15px]">
+              Make informed crop choices, explore real-time APMC market prices, and connect verified farmers directly with wholesale buyers.
             </p>
 
-            {/* Small Olive/Emerald Line & Tagline */}
             <div className="mt-1">
-              <div className="w-10 h-[2px] bg-[#86efac] mb-4 opacity-90" />
-              <p className="uppercase tracking-[0.2em] text-[11px] font-semibold text-[#8c9b91] select-none leading-relaxed">
-                SMARTER FARMING.
-                <br />
-                BETTER CONNECTIONS.
-                <br />
-                NEW POSSIBILITIES.
+              <div className="w-12 h-[3px] bg-[#398653] mb-4 rounded-full" />
+              <p className="uppercase tracking-[0.18em] text-[11px] font-bold text-[#55A66B] select-none leading-relaxed">
+                SMARTER FARMING. BETTER CONNECTIONS. HIGHER YIELDS.
               </p>
             </div>
           </div>
 
-          {/* ── 4. RIGHT EXACT LOGIN PANEL ── */}
+          {/* ── 4. RIGHT EXACT CARD PANEL ── */}
           <div className="ft-auth-card-col">
             {/* Back to Home Button */}
-            <div className="w-full max-w-[430px] mb-2 flex items-center justify-between">
+            <div className="w-full max-w-[440px] mb-2.5 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => navigate('/')}
-                className="inline-flex items-center gap-1.5 text-[#a7f3d0]/80 hover:text-[#74ebb0] transition-colors text-[13px] font-medium cursor-pointer bg-transparent border-none p-0 outline-none"
+                className="inline-flex items-center gap-1.5 text-[#174D32] hover:text-[#398653] transition-colors text-[13px] font-semibold cursor-pointer bg-transparent border-none p-0 outline-none"
               >
                 <ArrowLeft size={14} />
                 <span>Back to Home</span>
@@ -469,38 +445,34 @@ export const MainAuthPage: React.FC = () => {
               {/* Feedback Alerts */}
               {errorMsg && (
                 <div
-                  className="bg-rose-500/10 border border-rose-500/25 text-rose-200 rounded-lg px-3.5 py-2.5 mb-4 flex items-start gap-2 text-[13px]"
+                  className="bg-rose-50 border border-rose-200 text-rose-700 rounded-xl px-3.5 py-2.5 mb-4 flex items-start gap-2 text-[13px]"
                   role="alert"
                 >
-                  <AlertCircle size={15} className="text-rose-400 shrink-0 mt-0.5" />
+                  <AlertCircle size={15} className="text-rose-500 shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
               {successMsg && (
                 <div
-                  className="bg-emerald-500/10 border border-emerald-500/25 text-emerald-200 rounded-lg px-3.5 py-2.5 mb-4 flex items-start gap-2 text-[13px]"
+                  className="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-3.5 py-2.5 mb-4 flex items-start gap-2 text-[13px]"
                   role="status"
                 >
-                  <CheckCircle2 size={15} className="text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 size={15} className="text-emerald-600 shrink-0 mt-0.5" />
                   <span>{successMsg}</span>
                 </div>
               )}
 
               {/* ══════════════════════════════════════════════════════════════
-                  VIEW 1: SIGN IN VIEW (Pixel-perfect match to screenshot)
+                  VIEW 1: SIGN IN VIEW
                  ══════════════════════════════════════════════════════════════ */}
               {(viewMode === 'login' || viewMode === 'welcome') && (
                 <div>
-                  {/* Dynamic Heading */}
                   <div className="mb-4">
-                    <h2
-                      className="text-[26px] sm:text-[28px] font-bold text-white tracking-tight leading-tight"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                    >
+                    <h2 className="text-[26px] font-bold text-[#14231A] tracking-tight leading-tight">
                       {loginRole === 'farmer' ? 'Farmer Sign In' : 'Buyer Sign In'}
                     </h2>
-                    <p className="text-[#9ca3af] text-[13px] mt-1 leading-relaxed">
+                    <p className="text-[#68736B] text-[13px] mt-1 leading-relaxed">
                       {loginRole === 'farmer'
                         ? 'Access crop listings, trade offers, and smart agriculture tools'
                         : 'Access fresh produce, negotiate directly, and manage trades'}
@@ -529,29 +501,27 @@ export const MainAuthPage: React.FC = () => {
 
                   {/* Sign In Form */}
                   <form onSubmit={handleLoginSubmit} className="space-y-4">
-                    {/* Email Input */}
                     <div>
-                      <label className="block text-[13px] text-[#9ca3af] font-medium mb-1.5">
+                      <label className="block text-[13px] text-[#14231A] font-semibold mb-1.5">
                         Email Address
                       </label>
                       <div className="relative flex items-center">
-                        <Mail size={16} className="absolute left-3.5 z-10 text-[#86efac]/40 pointer-events-none" />
+                        <Mail size={16} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                         <input
                           type="email"
                           required
                           value={loginEmail}
                           onChange={(e) => setLoginEmail(e.target.value)}
-                          placeholder="nikhilgani293@gmail.com"
+                          placeholder="e.g. farmer@agro.com"
                           autoComplete="email"
                           className="ft-exact-input ft-input-with-icon"
                         />
                       </div>
                     </div>
 
-                    {/* Password Input */}
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-[13px] text-[#9ca3af] font-medium">
+                        <label className="text-[13px] text-[#14231A] font-semibold">
                           Password
                         </label>
                         <button
@@ -561,7 +531,7 @@ export const MainAuthPage: React.FC = () => {
                             setForgotEmail(loginEmail);
                             clearMessages();
                           }}
-                          className="text-[#74ebb0] hover:underline text-[13px] font-medium transition-colors cursor-pointer bg-transparent border-none p-0 outline-none"
+                          className="text-[#398653] hover:underline text-[13px] font-semibold transition-colors cursor-pointer bg-transparent border-none p-0 outline-none"
                         >
                           Forgot password?
                         </button>
@@ -587,13 +557,13 @@ export const MainAuthPage: React.FC = () => {
                       <div
                         className={`w-[18px] h-[18px] rounded flex items-center justify-center transition-colors ${
                           rememberMe
-                            ? 'bg-[#74ebb0] text-[#052e16]'
-                            : 'border border-[#74ebb0]/40 bg-black/40'
+                            ? 'bg-[#174D32] text-white'
+                            : 'border border-[#D1DCD1] bg-white'
                         }`}
                       >
                         {rememberMe && <Check size={12} strokeWidth={3.5} />}
                       </div>
-                      <span className="text-[#9ca3af] text-[13.5px] font-medium">
+                      <span className="text-[#68736B] text-[13.5px] font-medium">
                         Remember me on this device
                       </span>
                     </div>
@@ -615,7 +585,7 @@ export const MainAuthPage: React.FC = () => {
 
                   {/* Register Link */}
                   <div className="text-center mt-6 text-[13.5px]">
-                    <span className="text-[#9ca3af]">Don't have an account? </span>
+                    <span className="text-[#68736B]">Don't have an account? </span>
                     <button
                       type="button"
                       onClick={() => {
@@ -623,21 +593,10 @@ export const MainAuthPage: React.FC = () => {
                         setViewMode('signup');
                         clearMessages();
                       }}
-                      className="text-[#74ebb0] hover:underline font-semibold cursor-pointer bg-transparent border-none p-0 outline-none"
+                      className="text-[#174D32] hover:underline font-bold cursor-pointer bg-transparent border-none p-0 outline-none"
                     >
                       Register as {loginRole === 'farmer' ? 'Farmer' : 'Buyer'}
                     </button>
-                  </div>
-
-                  {/* Admin Portal Gateway Link */}
-                  <div className="text-center mt-3 pt-3 border-t border-white/10 text-[12.5px]">
-                    <span className="text-white/45">Official Administrator? </span>
-                    <Link
-                      to="/admin/login"
-                      className="text-[#86efac] hover:underline font-semibold cursor-pointer"
-                    >
-                      Admin Portal Login →
-                    </Link>
                   </div>
                 </div>
               )}
@@ -648,13 +607,10 @@ export const MainAuthPage: React.FC = () => {
               {viewMode === 'signup' && (
                 <div>
                   <div className="mb-5">
-                    <h2
-                      className="text-[26px] sm:text-[30px] font-bold text-white tracking-tight leading-tight"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                    >
+                    <h2 className="text-[26px] font-bold text-[#14231A] tracking-tight leading-tight">
                       Create {signupRole === 'farmer' ? 'Farmer' : 'Buyer'} Account
                     </h2>
-                    <p className="text-white/45 text-[13px] mt-1.5">
+                    <p className="text-[#68736B] text-[13px] mt-1.5">
                       Join Smart Agricultural Crop Prediction and Trading Platform
                     </p>
                   </div>
@@ -681,13 +637,12 @@ export const MainAuthPage: React.FC = () => {
 
                   {/* Signup Form */}
                   <form onSubmit={handleSignupSubmit} className="space-y-3.5">
-                    {/* Full Name */}
                     <div>
-                      <label className="block text-[13px] text-white/55 font-medium mb-1">
+                      <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                         Full Name *
                       </label>
                       <div className="relative flex items-center">
-                        <User size={15} className="absolute left-3.5 z-10 text-[#86efac]/35 pointer-events-none" />
+                        <User size={15} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                         <input
                           type="text"
                           required
@@ -699,26 +654,25 @@ export const MainAuthPage: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Email with OTP Verification */}
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[13px] text-white/55 font-medium">
+                        <label className="text-[13px] text-[#14231A] font-semibold">
                           Email Address *
                         </label>
                         {isEmailVerified && (
-                          <span className="inline-flex items-center gap-1 text-emerald-400 text-xs font-medium">
+                          <span className="inline-flex items-center gap-1 text-emerald-700 text-xs font-semibold">
                             <CheckCircle2 size={13} /> Verified
                           </span>
                         )}
                       </div>
                       <div className="flex gap-2.5">
                         <div className="relative flex items-center flex-1">
-                          <Mail size={15} className="absolute left-3.5 z-10 text-[#86efac]/35 pointer-events-none" />
+                          <Mail size={15} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                           <input
                             type="email"
                             required
                             disabled={isEmailVerified}
-                            placeholder="nikhilgani293@gmail.com"
+                            placeholder="e.g. ramesh@gmail.com"
                             value={signupEmail}
                             onChange={(e) => {
                               setSignupEmail(e.target.value);
@@ -749,7 +703,7 @@ export const MainAuthPage: React.FC = () => {
                           <button
                             type="button"
                             className="ft-exact-otp-btn"
-                            style={{ backgroundColor: 'rgba(255, 255, 255, 0.15)', color: '#ffffff' }}
+                            style={{ backgroundColor: '#F0F7EF', color: '#174D32' }}
                             onClick={() => {
                               setIsEmailVerified(false);
                               setSignupOtpSent(false);
@@ -764,9 +718,9 @@ export const MainAuthPage: React.FC = () => {
 
                     {/* OTP Box */}
                     {signupOtpSent && !isEmailVerified && (
-                      <div className="bg-black/40 border border-[#86efac]/30 rounded-xl p-3.5 space-y-2.5">
-                        <div className="flex items-center gap-2 text-white/90 text-xs font-medium">
-                          <ShieldCheck size={16} className="text-[#86efac]" />
+                      <div className="bg-[#F0F7EF] border border-[#E5EBE5] rounded-xl p-3.5 space-y-2.5">
+                        <div className="flex items-center gap-2 text-[#174D32] text-xs font-bold">
+                          <ShieldCheck size={16} />
                           <span>Enter 6-Digit Email Verification Code</span>
                         </div>
                         <div className="flex gap-2">
@@ -790,18 +744,18 @@ export const MainAuthPage: React.FC = () => {
                       </div>
                     )}
 
-                    {/* Password & Confirm Password */}
+                    {/* Password & Confirm */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                           Password *
                         </label>
                         <div className="relative flex items-center">
-                          <Lock size={15} className="absolute left-3.5 z-10 text-[#86efac]/35 pointer-events-none" />
+                          <Lock size={15} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                           <input
                             type={showPassword ? 'text' : 'password'}
                             required
-                            placeholder="••••••••••"
+                            placeholder="••••••••"
                             value={signupPassword}
                             onChange={(e) => setSignupPassword(e.target.value)}
                             className="ft-exact-input ft-input-with-icon text-sm"
@@ -809,15 +763,15 @@ export const MainAuthPage: React.FC = () => {
                         </div>
                       </div>
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
-                          Confirm Password *
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
+                          Confirm *
                         </label>
                         <div className="relative flex items-center">
-                          <Lock size={15} className="absolute left-3.5 z-10 text-[#86efac]/35 pointer-events-none" />
+                          <Lock size={15} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                           <input
                             type={showPassword ? 'text' : 'password'}
                             required
-                            placeholder="Repeat password"
+                            placeholder="Repeat"
                             value={signupConfirmPassword}
                             onChange={(e) => setSignupConfirmPassword(e.target.value)}
                             className="ft-exact-input ft-input-with-icon text-sm"
@@ -828,11 +782,11 @@ export const MainAuthPage: React.FC = () => {
 
                     {/* Mobile Number */}
                     <div>
-                      <label className="block text-[13px] text-white/55 font-medium mb-1">
+                      <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                         Mobile Number (10 Digits) *
                       </label>
                       <div className="relative flex items-center">
-                        <Phone size={15} className="absolute left-3.5 z-10 text-[#86efac]/35 pointer-events-none" />
+                        <Phone size={15} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                         <input
                           type="tel"
                           maxLength={10}
@@ -848,7 +802,7 @@ export const MainAuthPage: React.FC = () => {
                     {/* District & Taluk */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                           District *
                         </label>
                         <select
@@ -864,7 +818,7 @@ export const MainAuthPage: React.FC = () => {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                           Taluk / Mandi
                         </label>
                         <input
@@ -895,7 +849,7 @@ export const MainAuthPage: React.FC = () => {
 
                   {/* Switch to Sign In */}
                   <div className="text-center mt-5 text-[13px]">
-                    <span className="text-[#9ca3af]">Already have an account? </span>
+                    <span className="text-[#68736B]">Already have an account? </span>
                     <button
                       type="button"
                       onClick={() => {
@@ -903,7 +857,7 @@ export const MainAuthPage: React.FC = () => {
                         setViewMode('login');
                         clearMessages();
                       }}
-                      className="text-[#86efac] hover:underline font-semibold cursor-pointer bg-transparent border-none p-0 outline-none"
+                      className="text-[#174D32] hover:underline font-bold cursor-pointer bg-transparent border-none p-0 outline-none"
                     >
                       Sign In here
                     </button>
@@ -917,28 +871,25 @@ export const MainAuthPage: React.FC = () => {
               {viewMode === 'forgot' && (
                 <div>
                   <div className="mb-5">
-                    <div className="w-11 h-11 rounded-full bg-[#86efac]/10 border border-[#86efac]/20 flex items-center justify-center mb-3.5 text-[#86efac]">
+                    <div className="w-11 h-11 rounded-2xl bg-[#E6F4E7] text-[#174D32] flex items-center justify-center mb-3.5">
                       <KeyRound size={20} />
                     </div>
-                    <h2
-                      className="text-[26px] sm:text-[30px] font-bold text-white tracking-tight leading-tight"
-                      style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                    >
+                    <h2 className="text-[26px] font-bold text-[#14231A] tracking-tight leading-tight">
                       Reset Password
                     </h2>
-                    <p className="text-white/45 text-[13px] mt-1.5">
+                    <p className="text-[#68736B] text-[13px] mt-1.5">
                       Verify your registered email with an OTP code to update your password
                     </p>
                   </div>
 
                   {!forgotOtpSent ? (
-                    <form onSubmit={handleSendForgotOtp} className="space-y-5">
+                    <form onSubmit={handleSendForgotOtp} className="space-y-4">
                       <div>
-                      <label className="block text-[13px] text-white/55 font-medium mb-1.5">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1.5">
                           Registered Email Address
                         </label>
                         <div className="relative flex items-center">
-                          <Mail size={17} className="absolute left-3.5 z-10 text-[#86efac]/40 pointer-events-none" />
+                          <Mail size={16} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                           <input
                             type="email"
                             required
@@ -961,7 +912,7 @@ export const MainAuthPage: React.FC = () => {
                   ) : (
                     <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                           Enter 6-Digit OTP sent to {forgotEmail}
                         </label>
                         <input
@@ -976,11 +927,11 @@ export const MainAuthPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                           New Password (minimum 8 characters)
                         </label>
                         <div className="relative flex items-center">
-                          <Lock size={16} className="absolute left-3.5 z-10 text-[#86efac]/40 pointer-events-none" />
+                          <Lock size={16} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                           <input
                             type={showPassword ? 'text' : 'password'}
                             required
@@ -992,7 +943,7 @@ export const MainAuthPage: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 text-white/50 hover:text-white transition-colors cursor-pointer p-1 bg-transparent border-none outline-none"
+                            className="absolute right-3 text-[#68736B] hover:text-[#14231A] transition-colors cursor-pointer p-1 bg-transparent border-none outline-none"
                           >
                             {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                           </button>
@@ -1000,11 +951,11 @@ export const MainAuthPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[13px] text-white/55 font-medium mb-1">
+                        <label className="block text-[13px] text-[#14231A] font-semibold mb-1">
                           Confirm New Password
                         </label>
                         <div className="relative flex items-center">
-                          <Lock size={16} className="absolute left-3.5 z-10 text-[#86efac]/40 pointer-events-none" />
+                          <Lock size={16} className="absolute left-3.5 z-10 text-[#55A66B] pointer-events-none" />
                           <input
                             type={showPassword ? 'text' : 'password'}
                             required
@@ -1033,7 +984,7 @@ export const MainAuthPage: React.FC = () => {
                         setViewMode('login');
                         clearMessages();
                       }}
-                      className="text-[#86efac] hover:underline transition-colors cursor-pointer bg-transparent border-none p-0 outline-none"
+                      className="text-[#174D32] hover:underline font-bold transition-colors cursor-pointer bg-transparent border-none p-0 outline-none"
                     >
                       ← Back to Sign In
                     </button>
@@ -1042,7 +993,6 @@ export const MainAuthPage: React.FC = () => {
               )}
             </div>
           </div>
-
         </div>
       </main>
     </div>

@@ -265,6 +265,16 @@ export default function BuyCrops() {
       if (!l) return false;
       if (Number(l.quantity_kg) <= 0) return false;
 
+      // Hide listings without a real image (no photo uploaded / AI placeholder)
+      const imgCheck = resolveProduceImage({
+        name: l.produce_name || l.crop_name || 'Produce',
+        category: (l.category_id && l.category_id.trim())
+          ? l.category_id.trim().toUpperCase()
+          : mapLegacyCategory(l.category, l.produce_name || l.crop_name || ''),
+        imageUrl: l.image_url,
+      });
+      if (!imgCheck.isSellerProvided) return false;
+
       const { name, nameKn, variety, catId } = getProduceDetails(l);
 
       // 1. Category filter

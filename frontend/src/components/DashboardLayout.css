@@ -1,20 +1,21 @@
 /* ==========================================================================
-   Farmer Trades — Dashboard Layout
-   Clean Design System — No glassmorphism, no neon, no pills
+   Farmer Trades — Dashboard Layout CSS
+   Google Antigravity & Premium AgriTech Design System
+   Clean White / Soft Green Surfaces, Minimal #E5EBE5 Borders, Forest Green Accents
    ========================================================================== */
 
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
-  background-color: #090e0c;
-  color: #ffffff;
+  background-color: #F8FAF7;
+  color: #14231A;
 }
 
 /* ── Admin Vertical Sidebar ── */
 .sidebar {
   width: 260px;
-  background: #111815;
-  color: #ffffff;
+  background: #FFFFFF;
+  color: #14231A;
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -22,15 +23,17 @@
   left: 0;
   bottom: 0;
   z-index: 50;
-  border-right: 1px solid #202b24;
+  border-right: 1px solid #E5EBE5;
+  box-shadow: 2px 0 12px rgba(20, 35, 26, 0.03);
 }
 
 .sidebar-header {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1.5rem 1.25rem;
-  border-bottom: 1px solid #202b24;
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid #E5EBE5;
+  background: #FFFFFF;
 }
 
 .sidebar-nav {
@@ -47,29 +50,30 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  border-radius: 6px;
+  border-radius: 10px;
   font-size: 0.92rem;
   font-weight: 500;
-  transition: background 0.15s ease, color 0.15s ease;
-  color: #a3b3a9;
+  transition: all 0.15s ease;
+  color: #68736B;
   text-decoration: none;
 }
 
 .sidebar-link:hover {
-  background: #16211c;
-  color: #e6ede9;
+  background: #F0F7EF;
+  color: #174D32;
 }
 
 .sidebar-link.active {
-  background: #16211c;
-  color: #16a34a;
+  background: #E6F4E7;
+  color: #174D32;
   font-weight: 600;
-  border-left: 3px solid #16a34a;
+  border-left: 3px solid #174D32;
 }
 
 .sidebar-footer {
   padding: 1.15rem 1.25rem;
-  border-top: 1px solid #202b24;
+  border-top: 1px solid #E5EBE5;
+  background: #FAFCF9;
 }
 
 .sidebar-user {
@@ -87,28 +91,29 @@
   justify-content: center;
   font-weight: 700;
   font-size: 0.95rem;
-  background: #16211c;
-  color: #16a34a;
-  border: 1px solid #202b24;
+  background: #E6F4E7;
+  color: #174D32;
+  border: 1px solid #C2D5C2;
 }
 
 .sidebar-user-name {
   font-weight: 600;
   font-size: 0.88rem;
-  color: #e6ede9;
+  color: #14231A;
 }
 
 .sidebar-user-role {
   margin-top: 0.125rem;
   font-size: 0.75rem;
-  color: #8c9b91;
+  color: #55A66B;
+  font-weight: 600;
 }
 
 /* ── Admin Main Content ── */
 .dashboard-main {
   flex: 1;
   margin-left: 260px;
-  background: #090e0c;
+  background: #F8FAF7;
   min-height: 100vh;
 }
 
@@ -126,11 +131,11 @@
 .page-header h1 {
   font-size: 1.85rem;
   margin-bottom: 0.35rem;
-  color: #ffffff;
+  color: #14231A;
 }
 
 .page-header p {
-  color: #8c9b91;
+  color: #68736B;
   font-size: 0.95rem;
 }
 
@@ -146,54 +151,62 @@
   display: flex;
   align-items: center;
   gap: 1.15rem;
-  background: #111815;
-  border: 1px solid #202b24;
-  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 16px;
   padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(20, 35, 26, 0.04);
+  transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(20, 35, 26, 0.07);
+  border-color: #C2D5C2;
 }
 
 .stat-card-icon {
   width: 48px;
   height: 48px;
-  border-radius: 8px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.5rem;
   flex-shrink: 0;
-  border: 1px solid #202b24;
 }
 
 .stat-card-icon.green {
-  background: #16211c;
-  color: #16a34a;
+  background: #E6F4E7;
+  color: #174D32;
+  border: 1px solid rgba(85, 166, 107, 0.2);
 }
 
 .stat-card-icon.amber {
-  background: rgba(217, 119, 6, 0.12);
-  color: #d97706;
+  background: #FEF3C7;
+  color: #D97706;
 }
 
 .stat-card-icon.blue {
-  background: rgba(14, 165, 233, 0.12);
-  color: #38bdf8;
+  background: #E0F2FE;
+  color: #0284C7;
 }
 
 .stat-card-icon.red {
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
+  background: #FEE2E2;
+  color: #DC2626;
 }
 
 .stat-card-info h4 {
   font-size: 1.5rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #14231A;
   font-variant-numeric: tabular-nums;
 }
 
 .stat-card-info p {
   font-size: 0.8125rem;
-  color: #8c9b91;
+  color: #68736B;
 }
 
 /* ==========================================================================
@@ -203,8 +216,8 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #090e0c;
-  color: #ffffff;
+  background-color: #F8FAF7;
+  color: #14231A;
 }
 
 /* Top Horizontal Navbar */
@@ -212,9 +225,11 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: #111815;
-  color: #ffffff;
-  border-bottom: 1px solid #202b24;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  color: #14231A;
+  border-bottom: 1px solid #E5EBE5;
+  box-shadow: 0 2px 10px rgba(20, 35, 26, 0.03);
 }
 
 /* Top Brand & Profile Row */
@@ -223,27 +238,28 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 2.25rem;
-  border-bottom: 1px solid #202b24;
+  border-bottom: 1px solid #E5EBE5;
+  background: #FFFFFF;
 }
 
 .farmer-brand-badge {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  color: #ffffff;
+  color: #14231A;
   text-decoration: none;
 }
 
 .farmer-brand-icon-wrap {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
-  background: #16211c;
+  border-radius: 10px;
+  background: #E6F4E7;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #16a34a;
-  border: 1px solid #202b24;
+  color: #174D32;
+  border: 1px solid rgba(85, 166, 107, 0.25);
 }
 
 .farmer-brand-titles {
@@ -255,15 +271,15 @@
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: #ffffff;
+  color: #174D32;
   line-height: 1.2;
 }
 
 .farmer-brand-sub {
-  font-size: 0.6875rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  color: #8c9b91;
-  letter-spacing: 0.06em;
+  color: #55A66B;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
@@ -278,17 +294,17 @@
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  background: #16211c;
-  border: 1px solid #202b24;
-  border-radius: 6px;
-  padding: 0.32rem 0.95rem 0.32rem 0.4rem;
+  background: #F0F7EF;
+  border: 1px solid #E5EBE5;
+  border-radius: 9999px;
+  padding: 0.35rem 1rem 0.35rem 0.4rem;
 }
 
 .farmer-avatar-circle {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #16a34a;
+  background: #174D32;
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 700;
@@ -305,13 +321,14 @@
 
 .farmer-user-fullname {
   font-size: 0.84rem;
-  font-weight: 600;
-  color: #e6ede9;
+  font-weight: 700;
+  color: #14231A;
 }
 
 .farmer-user-tag {
-  font-size: 0.6875rem;
-  color: #8c9b91;
+  font-size: 0.7rem;
+  color: #55A66B;
+  font-weight: 600;
 }
 
 .farmer-btn-signout {
@@ -319,27 +336,27 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.45rem 0.85rem;
-  border-radius: 6px;
-  border: 1px solid #202b24;
-  background: transparent;
-  color: #a3b3a9;
+  border-radius: 9999px;
+  border: 1px solid #E5EBE5;
+  background: #FFFFFF;
+  color: #68736B;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
 }
 
 .farmer-btn-signout:hover {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: #2f3e35;
-  color: #f87171;
+  background: #FEE2E2;
+  border-color: #FCA5A5;
+  color: #DC2626;
 }
 
 /* Horizontal Menu Bar */
 .farmer-horizontal-menu-bar {
-  background: #111815;
+  background: #FFFFFF;
   padding: 0.35rem 2.25rem;
-  border-bottom: 1px solid #202b24;
+  border-bottom: 1px solid #E5EBE5;
 }
 
 .farmer-horizontal-menu-list {
@@ -349,34 +366,33 @@
   overflow-x: auto;
   white-space: nowrap;
   scrollbar-width: thin;
-  scrollbar-color: #2f3e35 transparent;
-  padding: 0.2rem 0;
+  scrollbar-color: #D1DCD1 transparent;
+  padding: 0.25rem 0;
 }
 
 .farmer-horizontal-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.5rem 0.85rem;
-  border-radius: 6px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9999px;
   font-size: 0.85rem;
   font-weight: 500;
-  color: #a3b3a9;
+  color: #68736B;
   text-decoration: none;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: all 0.15s ease;
   user-select: none;
 }
 
 .farmer-horizontal-link:hover {
-  color: #e6ede9;
-  background: #16211c;
+  color: #174D32;
+  background: #F0F7EF;
 }
 
 .farmer-horizontal-link.active {
-  color: #16a34a;
-  background: #16211c;
+  color: #174D32;
+  background: #E6F4E7;
   font-weight: 600;
-  border-bottom: 2px solid #16a34a;
 }
 
 /* Dropdown Wrapper */
@@ -399,12 +415,12 @@
   top: calc(100% + 6px);
   left: 0;
   z-index: 200;
-  background: #16211c;
-  border: 1px solid #2f3e35;
-  border-radius: 8px;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 35, 26, 0.1);
   min-width: 250px;
-  padding: 0.45rem;
+  padding: 0.5rem;
 }
 
 .farmer-dropdown-header {
@@ -412,9 +428,9 @@
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #8c9b91;
+  color: #55A66B;
   letter-spacing: 0.05em;
-  border-bottom: 1px solid #202b24;
+  border-bottom: 1px solid #F0F4F0;
   margin-bottom: 0.35rem;
 }
 
@@ -423,15 +439,15 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.65rem 0.75rem;
-  border-radius: 6px;
+  border-radius: 8px;
   text-decoration: none;
-  color: #d1ded6;
+  color: #14231A;
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .farmer-dropdown-item:hover {
-  background: #202b24;
-  color: #ffffff;
+  background: #F0F7EF;
+  color: #174D32;
 }
 
 .farmer-dropdown-item-title {
@@ -442,7 +458,7 @@
 
 .farmer-dropdown-item-desc {
   font-size: 0.72rem;
-  color: #8c9b91;
+  color: #68736B;
   margin-top: 0.1rem;
   display: block;
 }
@@ -450,7 +466,7 @@
 /* ── Content Container ── */
 .farmer-dashboard-main {
   flex: 1;
-  background-color: #090e0c;
+  background-color: #F8FAF7;
   min-height: calc(100vh - 110px);
   width: 100%;
 }

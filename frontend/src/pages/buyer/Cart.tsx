@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getCart, clearCart, saveCart } from './cartStore';
+import { getCart, clearCart, saveCart, removeFromCart } from './cartStore';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../utils/api';
 import { resolveProduceImage, handleImageError, saveOrderImageRef } from '../../utils/producePhoto';
@@ -34,46 +34,81 @@ export default function Cart() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastPayment, setLastPayment] = useState<{ paymentId: string; orderId: string; total: number } | null>(null);
 
+  React.useEffect(() => {
+    function syncCart() {
+      setCartItems([...getCart()]);
+    }
+    syncCart();
+    window.addEventListener('agro_cart_updated', syncCart);
+    window.addEventListener('storage', syncCart);
+    return () => {
+      window.removeEventListener('agro_cart_updated', syncCart);
+      window.removeEventListener('storage', syncCart);
+    };
+  }, []);
+
   function removeItem(listingId: number | string) {
-    const updated = cartItems.filter((c) => c.listing.id !== listingId);
-    saveCart(updated);
+    const updated = removeFromCart(listingId);
     setCartItems(updated);
   }
 
   const total = cartItems.reduce((sum, c) => sum + c.qty * c.listing.price_per_kg, 0);
 
-  // Helper to commit orders to backend after payment verification
-  async function finalizeOrder(paymentId: string) {
-    for (const item of cartItems) {
-      const res = await api.post('/orders', {
+  // Helper to commit complete cart atomically to backend after payment verification
+  async function finalizeOrder(
+    paymentId: string,
+    razorpayOrderId?: string,
+    razorpaySignature?: string,
+    confirmedTotal?: number
+  ) {
+    const res = await api.post('/orders/batch', {
+      buyer_id: user?.email || undefined,
+      items: cartItems.map((item) => ({
         listing_id: item.listing.id,
-        buyer_id: user?.email || 'buyer@agrotrades.com',
         crop_name: item.listing.crop_name,
         quantity: item.qty,
         total_price: item.qty * item.listing.price_per_kg,
-        payment_id: paymentId,
         image_url: item.listing.image_url || undefined,
-      });
-      if (res.data && res.data.id) {
+      })),
+      total_amount: confirmedTotal ?? total,
+      payment_id: paymentId,
+      razorpay_payment_id: paymentId,
+      razorpay_order_id: razorpayOrderId || undefined,
+      razorpay_signature: razorpaySignature || undefined,
+    });
+
+    const createdOrders = Array.isArray(res.data?.orders) ? res.data.orders : [];
+    if (!res.data?.success || createdOrders.length === 0) {
+      throw new Error(res.data?.detail || 'Batch order creation failed. Cart was not cleared.');
+    }
+
+    createdOrders.forEach((created: any, idx: number) => {
+      const matched =
+        cartItems.find((c) => String(c.listing.id) === String(created?.listing_id)) || cartItems[idx];
+      if (created?.id && matched) {
         const resolved = resolveProduceImage({
-          name: item.listing.crop_name,
-          category: item.listing.category,
-          imageUrl: item.listing.image_url,
+          name: matched.listing.crop_name,
+          category: matched.listing.category,
+          imageUrl: matched.listing.image_url,
         });
-        saveOrderImageRef(res.data.id, {
+        saveOrderImageRef(created.id, {
           imageUrl: resolved.isSellerProvided ? resolved.url : undefined,
           source: resolved.isSellerProvided ? 'seller' : 'no_photo',
-          cropName: item.listing.crop_name,
-          listingId: item.listing.id,
+          cropName: matched.listing.crop_name,
+          listingId: matched.listing.id,
         });
       }
-    }
+    });
+
+    const finalTotal =
+      typeof res.data?.total_amount === 'number' ? res.data.total_amount : confirmedTotal ?? total;
+
     clearCart();
     setCartItems([]);
     setLastPayment({
-      paymentId,
+      paymentId: res.data?.payment_id || paymentId,
       orderId: `ORD-${Date.now().toString().slice(-6)}`,
-      total,
+      total: finalTotal,
     });
     setCheckoutDone(true);
   }
@@ -84,23 +119,33 @@ export default function Cart() {
     setErrorMsg(null);
 
     try {
-      // 1. Create order on backend (creates real Razorpay order)
-      const res = await api.post('/payment/create-order', { amount: total });
+      // 1. Create one Razorpay order on backend for the full cart amount
+      const res = await api.post('/payment/create-order', {
+        amount: total,
+        items: cartItems.map((c) => ({
+          listing_id: c.listing.id,
+          quantity: c.qty,
+        })),
+      });
       const { order_id, amount, currency, key_id } = res.data;
+      const authoritativeTotalInr = typeof amount === 'number' && amount > 0 ? amount / 100 : total;
 
       // 2. Ensure Razorpay SDK is loaded
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded || !window.Razorpay) {
-        // Fallback if Razorpay CDN is unreachable
+        if (import.meta.env.PROD) {
+          throw new Error('Payment gateway could not be loaded. Please disable ad blockers and try again.');
+        }
+        // Fallback allowed strictly in local development
         const simulatedPayId = `pay_sim_${Date.now()}`;
-        await finalizeOrder(simulatedPayId);
+        await finalizeOrder(simulatedPayId, undefined, undefined, authoritativeTotalInr);
         setLoading(false);
         return;
       }
 
       // 3. Configure and open Razorpay Gateway modal
       const options = {
-        key: key_id || 'rzp_live_TbVDQjZ0kNR4MP',
+        key: key_id,
         amount: amount, // in paise
         currency: currency || 'INR',
         name: 'Karnataka Agro Trades',
@@ -109,17 +154,21 @@ export default function Cart() {
         order_id: order_id,
         handler: async function (response: any) {
           try {
-            const paymentId = response.razorpay_payment_id || `pay_${Date.now()}`;
-            // Verify payment on backend
+            const paymentId = response.razorpay_payment_id;
+            const rzpOrderId = response.razorpay_order_id || order_id;
+            const rzpSignature = response.razorpay_signature || '';
+            // Verify payment signature and expected full cart amount on backend
             await api.post('/payment/verify', {
-              razorpay_order_id: response.razorpay_order_id || order_id,
+              razorpay_order_id: rzpOrderId,
               razorpay_payment_id: paymentId,
-              razorpay_signature: response.razorpay_signature || '',
+              razorpay_signature: rzpSignature,
+              expected_amount: authoritativeTotalInr,
+              currency: 'INR',
             });
-            // Record confirmed orders
-            await finalizeOrder(paymentId);
+            // Atomically record all cart orders using single-use payment
+            await finalizeOrder(paymentId, rzpOrderId, rzpSignature, authoritativeTotalInr);
           } catch (err: any) {
-            const msg = err.response?.data?.detail || 'Failed to record order after payment.';
+            const msg = err.response?.data?.detail || err.message || 'Failed to record batch order after payment.';
             setErrorMsg(msg);
           } finally {
             setLoading(false);
@@ -153,16 +202,20 @@ export default function Cart() {
     }
   }
 
-  // Direct checkout bypass option if user prefers or if live payment card is not at hand
+  // Direct checkout bypass option strictly in local development
   async function handleDirectCheckout() {
     if (cartItems.length === 0) return;
+    if (import.meta.env.PROD) {
+      setErrorMsg('Direct checkout is disabled in production. Please complete Razorpay payment.');
+      return;
+    }
     setLoading(true);
     setErrorMsg(null);
     try {
       const demoPayId = `pay_direct_${Date.now()}`;
       await finalizeOrder(demoPayId);
     } catch (err: any) {
-      const detail = err.response?.data?.detail || 'Direct checkout failed. Insufficient stock?';
+      const detail = err.response?.data?.detail || err.message || 'Direct checkout failed. Insufficient stock?';
       setErrorMsg(detail);
     } finally {
       setLoading(false);
@@ -227,9 +280,11 @@ export default function Cart() {
         <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '0.5rem', padding: '1rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.75rem', color: '#b91c1c' }}>
           <AlertCircle size={20} style={{ flexShrink: 0 }} />
           <div style={{ flex: 1 }}>{errorMsg}</div>
-          <button onClick={handleDirectCheckout} className="btn btn-secondary btn-sm" style={{ whiteSpace: 'nowrap' }}>
-            Direct Checkout
-          </button>
+          {!import.meta.env.PROD && (
+            <button onClick={handleDirectCheckout} className="btn btn-secondary btn-sm" style={{ whiteSpace: 'nowrap' }}>
+              Direct Checkout
+            </button>
+          )}
         </div>
       )}
 

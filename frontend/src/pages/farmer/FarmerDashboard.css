@@ -1,12 +1,13 @@
 /* ==========================================================================
-   Farmer Trades — Farmer Dashboard
-   Clean Design System — No glassmorphism, no neon, no pills
+   Farmer Trades — Farmer Dashboard CSS
+   Google Antigravity & Premium AgriTech Design System
+   Clean White / Soft Green Surfaces, Minimal #E5EBE5 Borders, Forest Green Accents
    ========================================================================== */
 
 .farmer-dashboard {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.25rem;
   width: 100%;
 }
 
@@ -21,16 +22,16 @@
 }
 
 .farmer-hero-text h1 {
-  font-size: 1.85rem;
+  font-size: 2rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #14231A;
   margin: 0;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
 }
 
 .farmer-hero-text p {
-  color: #8c9b91;
+  color: #68736B;
   margin: 0.35rem 0 0;
   font-size: 0.95rem;
 }
@@ -39,35 +40,25 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.45rem 1rem;
-  border-radius: 6px;
-  background: #16211c;
-  border: 1px solid #202b24;
-  color: #a3b3a9;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  background: #E6F4E7;
+  border: 1px solid rgba(85, 166, 107, 0.3);
+  color: #174D32;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* ── 2. Agronomic Briefing Banner ── */
 .farmer-ai-briefing-card {
-  background: #111815;
-  color: #ffffff;
-  border-radius: 8px;
-  padding: 1.85rem 2.25rem;
+  background: linear-gradient(135deg, #E6F4E7 0%, #F0F7EF 100%);
+  color: #14231A;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
   position: relative;
   overflow: hidden;
-  border: 1px solid #202b24;
-}
-
-.farmer-ai-briefing-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: none;
-  pointer-events: none;
+  border: 1px solid #C2D5C2;
+  box-shadow: 0 8px 24px rgba(23, 77, 50, 0.06);
 }
 
 .farmer-ai-briefing-header {
@@ -85,35 +76,36 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: #16211c;
-  border: 1px solid #202b24;
-  padding: 0.3rem 0.85rem;
-  border-radius: 4px;
+  background: #FFFFFF;
+  border: 1px solid rgba(85, 166, 107, 0.3);
+  padding: 0.35rem 0.95rem;
+  border-radius: 9999px;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #16a34a;
+  color: #174D32;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .farmer-ai-briefing-body h2 {
-  font-size: 1.45rem;
+  font-size: 1.55rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #14231A;
   margin: 0 0 0.65rem;
   letter-spacing: -0.02em;
 }
 
 .farmer-ai-briefing-body p {
-  color: #d1ded6;
-  line-height: 1.6;
-  font-size: 0.96rem;
+  color: #4B554E;
+  line-height: 1.65;
+  font-size: 0.98rem;
   max-width: 920px;
   margin: 0 0 1.5rem;
 }
 
 .farmer-ai-briefing-body strong {
-  color: #16a34a;
+  color: #174D32;
 }
 
 .farmer-ai-cta-row {
@@ -129,39 +121,42 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #16a34a;
-  color: #ffffff;
-  padding: 0.6rem 1.35rem;
-  border-radius: 6px;
+  background: #174D32;
+  color: #FFFFFF;
+  padding: 0.65rem 1.45rem;
+  border-radius: 9999px;
   font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
   border: none;
-  transition: background 0.15s ease;
+  box-shadow: 0 4px 12px rgba(23, 77, 50, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .farmer-ai-btn-primary:hover {
-  background: #15803d;
+  background: #103C2B;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(23, 77, 50, 0.35);
 }
 
 .farmer-ai-btn-secondary {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: transparent;
-  color: #d1ded6;
-  padding: 0.6rem 1.25rem;
-  border-radius: 6px;
+  background: #FFFFFF;
+  color: #174D32;
+  padding: 0.65rem 1.35rem;
+  border-radius: 9999px;
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid #202b24;
-  transition: background 0.15s ease, color 0.15s ease;
+  border: 1.5px solid #C2D5C2;
+  transition: all 0.15s ease;
 }
 
 .farmer-ai-btn-secondary:hover {
-  background: #16211c;
-  color: #ffffff;
+  background: #F8FAF7;
+  border-color: #174D32;
 }
 
 /* ── 3. Executive Metrics Grid ── */
@@ -172,19 +167,22 @@
 }
 
 .farmer-stat-card {
-  background: #111815;
-  border: 1px solid #202b24;
-  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 18px;
   padding: 1.5rem;
   text-decoration: none;
-  color: #ffffff;
+  color: #14231A;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s ease;
+  box-shadow: 0 4px 16px rgba(20, 35, 26, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .farmer-stat-card:hover {
-  border-color: #2f3e35;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20, 35, 26, 0.08);
+  border-color: #C2D5C2;
 }
 
 .farmer-stat-top {
@@ -195,70 +193,69 @@
 }
 
 .farmer-stat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid #202b24;
 }
 
 .farmer-stat-icon.green {
-  background: #16211c;
-  color: #16a34a;
+  background: #E6F4E7;
+  color: #174D32;
 }
 
 .farmer-stat-icon.blue {
-  background: rgba(14, 165, 233, 0.12);
-  color: #38bdf8;
+  background: #E0F2FE;
+  color: #0284C7;
 }
 
 .farmer-stat-icon.amber {
-  background: rgba(217, 119, 6, 0.12);
-  color: #d97706;
+  background: #FEF3C7;
+  color: #D97706;
 }
 
 .farmer-stat-icon.purple {
-  background: rgba(168, 85, 247, 0.12);
-  color: #c084fc;
+  background: #EDE9FE;
+  color: #7C3AED;
 }
 
 .farmer-stat-tag {
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  border-radius: 4px;
-  background: #16211c;
-  color: #a3b3a9;
-  border: 1px solid #202b24;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: #F8FAF7;
+  color: #68736B;
+  border: 1px solid #E5EBE5;
 }
 
 .farmer-stat-tag.positive {
-  background: #16211c;
-  color: #16a34a;
-  border-color: #202b24;
+  background: #E6F4E7;
+  color: #174D32;
+  border-color: rgba(85, 166, 107, 0.3);
 }
 
 .farmer-stat-num {
-  font-size: 1.85rem;
+  font-size: 1.95rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #14231A;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
 
 .farmer-stat-label {
-  font-size: 0.82rem;
-  color: #8c9b91;
+  font-size: 0.84rem;
+  color: #68736B;
   margin-top: 0.35rem;
 }
 
 /* ── 4. Quick Actions Hub ── */
 .farmer-section-title {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #14231A;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -272,45 +269,52 @@
 }
 
 .farmer-action-card {
-  background: #111815;
-  border: 1px solid #202b24;
-  border-radius: 8px;
-  padding: 1.4rem;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 18px;
+  padding: 1.5rem;
   text-decoration: none;
   display: flex;
   align-items: flex-start;
   gap: 1.15rem;
-  transition: border-color 0.15s ease;
+  box-shadow: 0 4px 16px rgba(20, 35, 26, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .farmer-action-card:hover {
-  border-color: #2f3e35;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(20, 35, 26, 0.08);
+  border-color: #C2D5C2;
 }
 
 .farmer-action-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  background: #16211c;
-  color: #16a34a;
-  border: 1px solid #202b24;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #E6F4E7;
+  color: #174D32;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.farmer-action-card:hover .farmer-action-icon {
+  transform: scale(1.08);
 }
 
 .farmer-action-card h3 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 0.3rem;
+  color: #14231A;
+  margin: 0 0 0.35rem;
 }
 
 .farmer-action-card p {
-  color: #8c9b91;
-  font-size: 0.84rem;
-  line-height: 1.45;
+  color: #68736B;
+  font-size: 0.85rem;
+  line-height: 1.5;
   margin: 0;
 }
 
@@ -322,10 +326,11 @@
 }
 
 .farmer-panel {
-  background: #111815;
-  border: 1px solid #202b24;
-  border-radius: 8px;
-  padding: 1.75rem;
+  background: #FFFFFF;
+  border: 1px solid #E5EBE5;
+  border-radius: 20px;
+  padding: 1.85rem;
+  box-shadow: 0 4px 16px rgba(20, 35, 26, 0.04);
 }
 
 .farmer-panel-header {
@@ -333,14 +338,14 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 1.35rem;
-  border-bottom: 1px solid #202b24;
+  border-bottom: 1px solid #F0F4F0;
   padding-bottom: 0.85rem;
 }
 
 .farmer-panel-header h3 {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #ffffff;
+  color: #14231A;
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -350,13 +355,14 @@
 .farmer-panel-link {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #16a34a;
+  color: #398653;
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
 .farmer-panel-link:hover {
-  color: #22c55e;
+  color: #174D32;
+  text-decoration: underline;
 }
 
 .farmer-mandi-list {
@@ -369,33 +375,34 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1rem;
-  border-radius: 6px;
-  background: #16211c;
-  border: 1px solid #202b24;
-  transition: border-color 0.15s ease;
+  padding: 0.85rem 1.15rem;
+  border-radius: 12px;
+  background: #F8FAF7;
+  border: 1px solid #E5EBE5;
+  transition: all 0.15s ease;
 }
 
 .farmer-mandi-item:hover {
-  border-color: #2f3e35;
+  background: #F0F7EF;
+  border-color: #C2D5C2;
 }
 
 .farmer-mandi-info strong {
   display: block;
-  font-size: 0.9rem;
-  color: #e6ede9;
+  font-size: 0.92rem;
+  color: #14231A;
 }
 
 .farmer-mandi-info span {
   font-size: 0.75rem;
-  color: #8c9b91;
+  color: #68736B;
 }
 
 .farmer-mandi-price {
   text-align: right;
   font-weight: 800;
-  font-size: 0.96rem;
-  color: #16a34a;
+  font-size: 0.98rem;
+  color: #174D32;
   font-variant-numeric: tabular-nums;
 }
 
@@ -403,7 +410,7 @@
   display: block;
   font-size: 0.7rem;
   font-weight: 600;
-  color: #d97706;
+  color: #D97706;
 }
 
 /* Responsive */

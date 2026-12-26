@@ -1,6 +1,17 @@
 {
   "projects": {
     "default": "farmers-trades"
+  },
+  "targets": {
+    "farmers-trades": {
+      "hosting": {
+        "main": [
+          "farmers-trades"
+        ],
+        "admin": [
+          "farmers-trades-admin"
+        ]
+      }
+    }
   }
 }
-

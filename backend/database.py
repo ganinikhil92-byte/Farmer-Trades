@@ -70,6 +70,7 @@ def map_legacy_listing_category(crop_name: str, category: str = "") -> str:
 
 def init_db():
     import db_models
+    import admin_models
     import auth
 
     Base.metadata.create_all(bind=engine)
@@ -151,6 +152,20 @@ def init_db():
             for c_name, c_type in item_cols_to_add:
                 if c_name not in existing_item_cols:
                     conn.execute(text(f"ALTER TABLE items ADD COLUMN {c_name} {c_type}"))
+            conn.commit()
+
+            # 5. Admin Users MFA migration
+            res_admins = conn.execute(text("PRAGMA table_info(admin_users)")).fetchall()
+            existing_admin_cols = {row[1] for row in res_admins}
+            admin_cols_to_add = [
+                ('mfa_secret_enc', 'TEXT'),
+                ('mfa_pending_secret_enc', 'TEXT'),
+                ('mfa_last_totp_step', 'INTEGER'),
+                ('mfa_enrolled_at', 'TEXT'),
+            ]
+            for c_name, c_type in admin_cols_to_add:
+                if c_name not in existing_admin_cols:
+                    conn.execute(text(f"ALTER TABLE admin_users ADD COLUMN {c_name} {c_type}"))
             conn.commit()
 
 
@@ -466,6 +481,9 @@ def init_db():
                 report_json=json.dumps(sample_report)
             ))
             db.commit()
+
+        # Seed Admin RBAC roles and initial Super Admin owner
+        admin_models.seed_admin_rbac(db)
 
     finally:
         db.close()

@@ -273,27 +273,27 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           {/* Top Brand & Profile Bar */}
           <div className="farmer-nav-top-row">
             <Link to="/buyer" className="farmer-brand-badge" aria-label="Farmer Trades Buyer Portal">
-              <div className="farmer-brand-icon-wrap" style={{ color: '#fbbf24' }}>
-                <ShoppingCart size={22} className="farmer-brand-icon" />
+              <div className="farmer-brand-icon-wrap">
+                <ShoppingCart size={20} className="farmer-brand-icon" />
               </div>
               <div className="farmer-brand-titles">
                 <div className="flex items-center gap-2">
                   <span className="farmer-brand-name">Farmer Trades</span>
-                  <span className="text-amber-400 text-sm font-bold">✳︎</span>
+                  <span className="text-emerald-700 text-sm font-bold">✳︎</span>
                 </div>
-                <span className="farmer-brand-sub" style={{ color: '#fde68a' }}>Buyer Marketplace</span>
+                <span className="farmer-brand-sub">Buyer Marketplace</span>
               </div>
             </Link>
 
             {/* Right: User Profile + Sign Out */}
             <div className="farmer-profile-actions">
               <div className="farmer-user-pill">
-                <div className="farmer-avatar-circle" style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' }}>
+                <div className="farmer-avatar-circle" style={{ background: '#174D32' }}>
                   {user.name ? user.name.charAt(0).toUpperCase() : 'B'}
                 </div>
                 <div className="farmer-user-details">
                   <span className="farmer-user-fullname">{user.name || 'Buyer'}</span>
-                  <span className="farmer-user-tag" style={{ color: '#fbbf24' }}>🛒 Verified Buyer</span>
+                  <span className="farmer-user-tag">🛒 Verified Buyer</span>
                 </div>
               </div>
               <button type="button" onClick={logout} className="farmer-btn-signout" title="Sign out of portal">
@@ -352,10 +352,10 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </div>
           <div>
             <div className="flex items-center gap-1.5">
-              <span style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-0.02em' }}>Farmer Trades</span>
-              <span className="text-emerald-400 text-sm font-bold">✳︎</span>
+              <span style={{ fontSize: '1.15rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#174D32' }}>Farmer Trades</span>
+              <span className="text-emerald-700 text-sm font-bold">✳︎</span>
             </div>
-            <div style={{ fontSize: '0.65rem', color: '#a7f3d0', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <div style={{ fontSize: '0.65rem', color: '#398653', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
               State Admin Portal
             </div>
           </div>
@@ -370,7 +370,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         </nav>
         <div className="sidebar-footer">
           <div className="sidebar-user">
-            <div className="sidebar-avatar" style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}>
+            <div className="sidebar-avatar" style={{ background: '#174D32', color: '#ffffff' }}>
               {user.name ? user.name.charAt(0).toUpperCase() : 'A'}
             </div>
             <div>

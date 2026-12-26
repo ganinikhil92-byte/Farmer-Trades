@@ -134,6 +134,14 @@ export default function FarmerStocks({ defaultCategory }: FarmerStocksProps) {
   // Filter listings
   const filteredListings = useMemo(() => {
     return listings.filter((item) => {
+      // 0. Only show listings that have authentic photos (filter out image-less produce stocks)
+      const imgRes = resolveProduceImage({
+        name: item.produce_name || item.crop_name,
+        category: getListingCategoryId(item),
+        imageUrl: item.image_url,
+      });
+      if (!imgRes.isSellerProvided) return false;
+
       // 1. Category Filter
       if (selectedCategory && selectedCategory.toLowerCase() !== 'all') {
         const itemCat = getListingCategoryId(item);

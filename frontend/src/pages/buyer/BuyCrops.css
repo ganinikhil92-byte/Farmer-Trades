@@ -4,21 +4,21 @@
    ========================================================================== */
 
 .agro-marketplace {
-  --market-green: #16a34a;
-  --market-green-dark: #15803d;
-  --market-green-light: rgba(22, 163, 74, 0.1);
-  --market-green-border: rgba(22, 163, 74, 0.25);
-  --market-text-primary: #ffffff;
-  --market-text-secondary: #d1ded6;
-  --market-text-muted: #8c9b91;
-  --market-border: #202b24;
-  --market-surface: #16211c;
-  --market-bg: #090e0c;
-  --market-radius: 8px;
-  --market-radius-sm: 6px;
-  --market-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --market-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
-  --market-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --market-green: #174D32;
+  --market-green-dark: #103C2B;
+  --market-green-light: #E6F4E7;
+  --market-green-border: rgba(85, 166, 107, 0.3);
+  --market-text-primary: #14231A;
+  --market-text-secondary: #4B554E;
+  --market-text-muted: #68736B;
+  --market-border: #E5EBE5;
+  --market-surface: #FFFFFF;
+  --market-bg: #F8FAF7;
+  --market-radius: 18px;
+  --market-radius-sm: 10px;
+  --market-shadow-sm: 0 2px 8px rgba(20, 35, 26, 0.04);
+  --market-shadow-md: 0 4px 16px rgba(20, 35, 26, 0.06);
+  --market-shadow-hover: 0 12px 28px rgba(20, 35, 26, 0.09);
 
   font-family: inherit;
   color: var(--market-text-primary);

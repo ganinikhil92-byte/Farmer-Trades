@@ -13,11 +13,13 @@ import {
   LayoutDashboard,
   LogOut,
   ShoppingBag,
+  ShoppingCart,
   Package,
   TrendingUp,
   Search
 } from 'lucide-react';
 import { getFavorites, getUnreadNotificationsCount } from '../../utils/farmerTradesStore';
+import { getCart } from '../../pages/buyer/cartStore';
 import AuthModal from './AuthModal';
 import './FarmerTradesNav.css';
 
@@ -37,19 +39,25 @@ export default function FarmerTradesNav({}: NavProps = {}) {
 
   const [favCount, setFavCount] = useState(0);
   const [unreadNotifs, setUnreadNotifs] = useState(0);
+  const [cartCount, setCartCount] = useState(() => getCart().length);
 
   const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Sync favorites & notification counts
+  // Sync favorites, notifications & cart counts
   useEffect(() => {
     function updateCounts() {
       const favs = getFavorites();
       setFavCount(favs.listings.length + favs.crops.length + favs.farmers.length);
       setUnreadNotifs(getUnreadNotificationsCount());
+      setCartCount(getCart().length);
     }
     updateCounts();
     window.addEventListener('storage', updateCounts);
-    return () => window.removeEventListener('storage', updateCounts);
+    window.addEventListener('agro_cart_updated', updateCounts);
+    return () => {
+      window.removeEventListener('storage', updateCounts);
+      window.removeEventListener('agro_cart_updated', updateCounts);
+    };
   }, [location.pathname]);
 
   // Outside click for user menu
@@ -128,6 +136,12 @@ export default function FarmerTradesNav({}: NavProps = {}) {
             <Link to="/notifications" className="ft-action-btn" title="Notifications" aria-label="Notifications">
               <Bell size={19} />
               {unreadNotifs > 0 && <span className="ft-badge-count">{unreadNotifs}</span>}
+            </Link>
+
+            {/* Shopping Cart */}
+            <Link to="/cart" className="ft-action-btn" title="My Cart" aria-label="Shopping Cart">
+              <ShoppingCart size={19} />
+              {cartCount > 0 && <span className="ft-badge-count ft-badge-cart">{cartCount}</span>}
             </Link>
 
             {/* User State */}

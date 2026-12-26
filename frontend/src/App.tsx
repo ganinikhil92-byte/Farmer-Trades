@@ -16,19 +16,6 @@ import { MarketPricesPage } from './pages/farmer_trades/MarketPricesPage';
 import { FavoritesPage } from './pages/farmer_trades/FavoritesPage';
 import { NotificationsPage } from './pages/farmer_trades/NotificationsPage';
 
-// Admin pages
-import AdminDashboard from './pages/admin/AdminDashboard';
-import ManageList from './pages/admin/ManageList';
-import FarmersList from './pages/admin/FarmersList';
-import CustomersList from './pages/admin/CustomersList';
-import MasterStocks from './pages/admin/MasterStocks';
-import QueriesList from './pages/admin/QueriesList';
-import AdminProfile from './pages/admin/AdminProfile';
-import AdminLogin from './pages/admin/AdminLogin';
-import SoilTestAdmin from './pages/admin/SoilTestAdmin';
-import ProduceManager from './pages/admin/ProduceManager';
-import ListingsOrders from './pages/admin/ListingsOrders';
-
 // Farmer pages
 import FarmerDashboard from './pages/farmer/FarmerDashboard';
 import TradeCrops from './pages/farmer/TradeCrops';
@@ -59,15 +46,11 @@ import PrivacyPolicy from './pages/legal/PrivacyPolicy';
 import RefundPolicy from './pages/legal/RefundPolicy';
 import ContactUs from './pages/legal/ContactUs';
 
-import { Wheat } from 'lucide-react';
-
 function AppRoutes() {
   const { user } = useAuth();
 
   const userHome = user
-    ? user.role === 'admin'
-      ? '/admin'
-      : user.role === 'buyer'
+    ? user.role === 'buyer'
       ? '/buyer'
       : '/farmer'
     : '/';
@@ -150,6 +133,14 @@ function AppRoutes() {
           </FarmerTradesLayout>
         }
       />
+      <Route
+        path="/cart"
+        element={
+          <FarmerTradesLayout>
+            <Cart />
+          </FarmerTradesLayout>
+        }
+      />
 
       {/* ── Legal & Compliance Pages ── */}
       <Route
@@ -185,29 +176,8 @@ function AppRoutes() {
         }
       />
 
-      {/* ── Admin Login ── */}
-      <Route
-        path="/admin/login"
-        element={user?.role === 'admin' ? <Navigate to="/admin" replace /> : <AdminLogin />}
-      />
-
-      {/* ── Role-Based Dashboards (Wrapped in DashboardLayout) ── */}
-      {/* Admin Dashboard */}
-      {user && user.role === 'admin' && (
-        <>
-          <Route path="/admin" element={<DashboardLayout><AdminDashboard /></DashboardLayout>} />
-          <Route path="/admin/farmers" element={<DashboardLayout><FarmersList /></DashboardLayout>} />
-          <Route path="/admin/customers" element={<DashboardLayout><CustomersList /></DashboardLayout>} />
-          <Route path="/admin/stocks" element={<DashboardLayout><MasterStocks /></DashboardLayout>} />
-          <Route path="/admin/queries" element={<DashboardLayout><QueriesList /></DashboardLayout>} />
-          <Route path="/admin/crops" element={<DashboardLayout><ManageList title="Crops" endpoint="crops" icon={<Wheat size={18} />} /></DashboardLayout>} />
-          <Route path="/admin/produce" element={<DashboardLayout><ProduceManager /></DashboardLayout>} />
-          <Route path="/admin/market-prices" element={<DashboardLayout><ProduceManager /></DashboardLayout>} />
-          <Route path="/admin/soil-tests" element={<DashboardLayout><SoilTestAdmin /></DashboardLayout>} />
-          <Route path="/admin/listings-orders" element={<DashboardLayout><ListingsOrders /></DashboardLayout>} />
-          <Route path="/admin/profile" element={<DashboardLayout><AdminProfile /></DashboardLayout>} />
-        </>
-      )}
+      {/* Legacy /admin routes in public app redirect to public home; Administration Portal runs separately on admin.farmertrades.com */}
+      <Route path="/admin/*" element={<Navigate to="/" replace />} />
 
       {/* Farmer Dashboard */}
       {user && user.role === 'farmer' && (
@@ -245,7 +215,6 @@ function AppRoutes() {
       {/* Fallbacks if logged in user navigates to a role dashboard they do not belong to */}
       {user && (
         <>
-          <Route path="/admin/*" element={<Navigate to="/admin/login" replace />} />
           <Route path="/farmer/*" element={<Navigate to={userHome} replace />} />
           <Route path="/buyer/*" element={<Navigate to={userHome} replace />} />
         </>
@@ -254,7 +223,6 @@ function AppRoutes() {
       {/* Fallback for unauthenticated access to dashboard routes */}
       {!user && (
         <>
-          <Route path="/admin/*" element={<Navigate to="/admin/login" replace />} />
           <Route path="/farmer/*" element={<Navigate to="/login" replace />} />
           <Route path="/buyer/*" element={<Navigate to="/login" replace />} />
         </>

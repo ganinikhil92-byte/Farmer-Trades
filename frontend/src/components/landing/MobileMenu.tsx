@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { X, Sprout, Store, TrendingUp, BookOpen, MapPin, ArrowRight } from 'lucide-react';
+import { X, Sprout, Store, TrendingUp, BookOpen, HelpCircle, User, Plus } from 'lucide-react';
 
 interface MobileMenuProps {
   open: boolean;
@@ -15,57 +15,59 @@ const MobileMenu: React.FC<MobileMenuProps> = ({ open, onClose }) => {
       <div className="ft-mobile-menu-header">
         <div className="flex items-center gap-2.5">
           <div className="ft-nav-logo-badge">
-            <Sprout className="w-5 h-5 text-emerald-500" strokeWidth={2.2} />
+            <Sprout className="w-5 h-5 text-[#245B35]" strokeWidth={2.4} />
           </div>
-          <div className="flex flex-col">
-            <span className="font-semibold text-white tracking-tight text-base">Farmer Trades</span>
-            <span className="text-[11px] text-gray-400">Karnataka Agri Exchange</span>
-          </div>
+          <span className="font-serif font-bold text-[#14263D] tracking-tight text-lg">Farmer Trades</span>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="p-2 text-gray-400 hover:text-white transition-colors"
+          className="p-2 text-gray-600 hover:text-[#14263D] transition-colors"
           aria-label="Close navigation menu"
         >
-          <X className="w-5 h-5" />
+          <X className="w-6 h-6" />
         </button>
       </div>
 
       <nav className="ft-mobile-menu-links">
+        <Link to="/" className="ft-mobile-nav-item" onClick={onClose}>
+          <Sprout className="w-5 h-5 text-[#245B35]" />
+          <span>Home</span>
+        </Link>
+        <a href="#features" className="ft-mobile-nav-item" onClick={onClose}>
+          <TrendingUp className="w-5 h-5 text-[#245B35]" />
+          <span>Features</span>
+        </a>
         <Link to="/buy" className="ft-mobile-nav-item" onClick={onClose}>
-          <Store className="w-5 h-5 text-emerald-400" />
-          <span>Produce Marketplace</span>
+          <Store className="w-5 h-5 text-[#245B35]" />
+          <span>Marketplace</span>
         </Link>
-        <Link to="/market-prices" className="ft-mobile-nav-item" onClick={onClose}>
-          <TrendingUp className="w-5 h-5 text-emerald-400" />
-          <span>APMC Mandi Rates</span>
-        </Link>
-        <Link to="/crops" className="ft-mobile-nav-item" onClick={onClose}>
-          <BookOpen className="w-5 h-5 text-emerald-400" />
-          <span>Crop Directory</span>
-        </Link>
-        <a href="#apmc-network" className="ft-mobile-nav-item" onClick={onClose}>
-          <MapPin className="w-5 h-5 text-emerald-400" />
-          <span>Mandi Coverage</span>
+        <a href="#about" className="ft-mobile-nav-item" onClick={onClose}>
+          <BookOpen className="w-5 h-5 text-[#245B35]" />
+          <span>About</span>
+        </a>
+        <a href="#faq" className="ft-mobile-nav-item" onClick={onClose}>
+          <HelpCircle className="w-5 h-5 text-[#245B35]" />
+          <span>FAQ</span>
         </a>
       </nav>
 
-      <div className="ft-mobile-menu-footer">
+      <div className="ft-mobile-menu-footer flex flex-col gap-2.5">
         <Link
           to="/login"
-          className="ft-nav-btn-secondary w-full text-center py-2.5 block text-sm"
+          className="ft-nav-btn-login w-full text-center py-2.5 flex items-center justify-center gap-2 text-sm"
           onClick={onClose}
         >
-          Sign In
+          <User className="w-4 h-4 text-white" />
+          <span>Login</span>
         </Link>
         <Link
           to="/signup"
-          className="ft-nav-btn-primary w-full text-center py-2.5 flex items-center justify-center gap-2 text-sm"
+          className="ft-nav-btn-register w-full text-center py-2.5 flex items-center justify-center gap-2 text-sm"
           onClick={onClose}
         >
-          <span>Join Platform Free</span>
-          <ArrowRight className="w-4 h-4" />
+          <Plus className="w-4 h-4 text-white" strokeWidth={2.8} />
+          <span>Register</span>
         </Link>
       </div>
     </div>

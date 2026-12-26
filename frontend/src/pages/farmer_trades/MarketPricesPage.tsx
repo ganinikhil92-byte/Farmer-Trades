@@ -348,14 +348,14 @@ export const MarketPricesPage: React.FC = () => {
               <tbody>
                 {filteredTableRecords.map((rec) => (
                   <tr key={rec.id}>
-                    <td className="ft-tabular text-gray-300">{rec.date}</td>
-                    <td><strong className="text-white">{rec.commodity}</strong></td>
-                    <td className="text-gray-300">{rec.mandi}</td>
-                    <td className="ft-tabular text-gray-300">₹{rec.minPrice.toLocaleString('en-IN')}</td>
-                    <td className="ft-td-modal font-semibold text-emerald-400 ft-tabular">
+                    <td className="ft-tabular text-[#475569]">{rec.date}</td>
+                    <td><strong className="text-[#14263D] font-bold">{rec.commodity}</strong></td>
+                    <td className="text-[#475569]">{rec.mandi}</td>
+                    <td className="ft-tabular text-[#475569]">₹{rec.minPrice.toLocaleString('en-IN')}</td>
+                    <td className="ft-td-modal font-bold text-[#059669] ft-tabular">
                       ₹{rec.modalPrice.toLocaleString('en-IN')}
                     </td>
-                    <td className="ft-tabular text-gray-300">₹{rec.maxPrice.toLocaleString('en-IN')}</td>
+                    <td className="ft-tabular text-[#475569]">₹{rec.maxPrice.toLocaleString('en-IN')}</td>
                     <td>
                       <span className={`ft-trend-tag ${rec.trend}`}>
                         {rec.trend === 'up' ? '▲ Bullish' : '▼ Bearish'}

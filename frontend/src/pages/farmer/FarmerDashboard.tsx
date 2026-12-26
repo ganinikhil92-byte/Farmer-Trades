@@ -113,13 +113,13 @@ export default function FarmerDashboard() {
           </div>
 
           {hasSub ? (
-            <div className="farmer-hero-badge" style={{ background: 'rgba(22, 163, 74, 0.2)', border: '1px solid rgba(22, 163, 74, 0.4)' }}>
-              <Crown size={15} style={{ color: '#4ade80' }} />
+            <div className="farmer-hero-badge" style={{ background: '#E6F4E7', border: '1px solid #A8C47D', color: '#166534' }}>
+              <Crown size={15} style={{ color: '#16a34a' }} />
               <span>Trading Pass Active • {subDetails?.plan_tier ? subDetails.plan_tier.replace('_', ' ') : 'Annual'}</span>
             </div>
           ) : freeListingsRemaining > 0 ? (
-            <div className="farmer-hero-badge" style={{ background: 'rgba(16, 185, 129, 0.12)', border: '1px solid rgba(16, 185, 129, 0.3)', color: '#a7f3d0' }}>
-              <Package size={15} style={{ color: '#34d399' }} />
+            <div className="farmer-hero-badge" style={{ background: '#E6F4E7', border: '1px solid #A8C47D', color: '#166534' }}>
+              <Package size={15} style={{ color: '#16a34a' }} />
               <span>Free Tier • {freeListingsRemaining} listing{freeListingsRemaining > 1 ? 's' : ''} left</span>
             </div>
           ) : (
@@ -127,73 +127,21 @@ export default function FarmerDashboard() {
               to="/farmer/trade"
               className="farmer-hero-badge"
               style={{
-                background: 'rgba(245, 158, 11, 0.15)',
-                border: '1px solid rgba(245, 158, 11, 0.4)',
-                color: '#fef3c7',
-                textDecoration: 'none'
+                background: '#FEF3C7',
+                border: '1px solid #FCD34D',
+                color: '#92400E',
+                textDecoration: 'none',
+                fontWeight: 700
               }}
             >
-              <Crown size={15} style={{ color: '#fbbf24' }} />
+              <Crown size={15} style={{ color: '#B45309' }} />
               <span>Trading Pass Required (from ₹500/yr) →</span>
             </Link>
           )}
         </div>
       </section>
 
-      {/* ── Subscription Reminder Banner if Unsubscribed ── */}
-      {!hasSub && !loading && (
-        <section
-          style={{
-            background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(217, 119, 6, 0.06))',
-            border: '1px solid rgba(245, 158, 11, 0.3)',
-            borderRadius: '1rem',
-            padding: '1rem 1.25rem',
-            marginBottom: '1.5rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-            flexWrap: 'wrap'
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-            <Crown size={22} style={{ color: '#fbbf24', flexShrink: 0 }} />
-            <div>
-              <p style={{ margin: 0, fontWeight: 700, fontSize: '0.92rem', color: '#fef3c7' }}>
-                {freeListingsRemaining > 0
-                  ? `${freeListingsRemaining} Free Listing${freeListingsRemaining > 1 ? 's' : ''} Remaining`
-                  : 'Free Listings Used — Subscription Required'
-                }
-              </p>
-              <p style={{ margin: 0, fontSize: '0.82rem', color: '#cbd5e1' }}>
-                {freeListingsRemaining > 0
-                  ? `You can publish ${freeListingsRemaining} more produce listing${freeListingsRemaining > 1 ? 's' : ''} for free to explore the platform. After that, activate a trading pass (from ₹500/yr).`
-                  : `You've published ${listingsPublished} listings. Activate your trading pass (1 Year: ₹500, 3 Years: ₹1,300, 5 Years: ₹2,000) to continue listing produce.`
-                }
-              </p>
-            </div>
-          </div>
-          {freeListingsRemaining <= 0 && (
-            <Link
-              to="/farmer/trade"
-              className="btn btn-sm"
-              style={{
-                background: '#16a34a',
-                color: '#ffffff',
-                fontWeight: 700,
-                textDecoration: 'none',
-                padding: '0.45rem 1rem',
-                borderRadius: '0.5rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.35rem'
-              }}
-            >
-              Activate Subscription →
-            </Link>
-          )}
-        </section>
-      )}
+      {/* Subscription banner removed for now */}
 
       {/* ── 2. AI Morning Agri-Briefing Card ── */}
       <section className="farmer-ai-briefing-card" aria-label="AI Agri-Briefing">
@@ -203,7 +151,7 @@ export default function FarmerDashboard() {
             <span>Agronomic Intelligence • UAS Bangalore</span>
           </div>
 
-          <div style={{ fontSize: '0.8rem', color: '#a7f3d0', display: 'flex', alignItems: 'center', gap: '4px' }}>
+          <div style={{ fontSize: '0.8rem', color: '#245B35', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
             <Calendar size={13} />
             <span>{new Date().toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
           </div>
@@ -396,38 +344,38 @@ export default function FarmerDashboard() {
         <div className="farmer-panel">
           <div className="farmer-panel-header">
             <h3>
-              <Award size={18} className="text-emerald-400" />
+              <Award size={18} className="text-[#245B35]" />
               Farmer Direct Privileges
             </h3>
-            <span className="badge badge-green">Active</span>
+            <span className="badge badge-green font-semibold">Active</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', fontSize: '0.88rem' }}>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-              <CheckCircle2 size={16} className="text-emerald-400" style={{ marginTop: '3px', flexShrink: 0 }} />
+              <CheckCircle2 size={16} className="text-[#16a34a]" style={{ marginTop: '3px', flexShrink: 0 }} />
               <div>
-                <strong style={{ color: '#ffffff' }}>Zero Middleman Brokerage</strong>
-                <p style={{ margin: '0.15rem 0 0', color: 'rgba(255, 255, 255, 0.65)', fontSize: '0.82rem' }}>
+                <strong style={{ color: '#14263D', fontWeight: 700 }}>Zero Middleman Brokerage</strong>
+                <p style={{ margin: '0.15rem 0 0', color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>
                   Direct buyer transactions save 6-10% in traditional commission charges.
                 </p>
               </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-              <CheckCircle2 size={16} className="text-emerald-400" style={{ marginTop: '3px', flexShrink: 0 }} />
+              <CheckCircle2 size={16} className="text-[#16a34a]" style={{ marginTop: '3px', flexShrink: 0 }} />
               <div>
-                <strong style={{ color: '#ffffff' }}>Instant Escrow Settlement</strong>
-                <p style={{ margin: '0.15rem 0 0', color: 'rgba(255, 255, 255, 0.65)', fontSize: '0.82rem' }}>
+                <strong style={{ color: '#14263D', fontWeight: 700 }}>Instant Escrow Settlement</strong>
+                <p style={{ margin: '0.15rem 0 0', color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>
                   Payments are credited directly to your registered bank account upon delivery verification.
                 </p>
               </div>
             </div>
 
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.65rem' }}>
-              <CheckCircle2 size={16} className="text-emerald-400" style={{ marginTop: '3px', flexShrink: 0 }} />
+              <CheckCircle2 size={16} className="text-[#16a34a]" style={{ marginTop: '3px', flexShrink: 0 }} />
               <div>
-                <strong style={{ color: '#ffffff' }}>AI Agronomist Diagnostics</strong>
-                <p style={{ margin: '0.15rem 0 0', color: 'rgba(255, 255, 255, 0.65)', fontSize: '0.82rem' }}>
+                <strong style={{ color: '#14263D', fontWeight: 700 }}>AI Agronomist Diagnostics</strong>
+                <p style={{ margin: '0.15rem 0 0', color: '#475569', fontSize: '0.82rem', lineHeight: 1.5 }}>
                   Unlimited visual crop doctor analysis and agricultural advisory support.
                 </p>
               </div>

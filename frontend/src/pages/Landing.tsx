@@ -65,6 +65,47 @@ export default function Landing({ initialView }: LandingProps = {}) {
     }
   }, [resendTimer]);
 
+  // Stat counter animation on mount
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const target = entry.target;
+            const numericSpan = target.querySelector('.stat-num') as HTMLSpanElement;
+            if (numericSpan && !numericSpan.dataset.animated) {
+              numericSpan.dataset.animated = 'true';
+              const targetValStr = numericSpan.dataset.target;
+              if (!targetValStr) return;
+              const targetVal = parseInt(targetValStr);
+              let current = 0;
+              const increment = targetVal / 50;
+              const timer = setInterval(() => {
+                current += increment;
+                numericSpan.textContent = Math.floor(current).toLocaleString();
+                if (current >= targetVal) {
+                  numericSpan.textContent = targetVal.toLocaleString();
+                  clearInterval(timer);
+                }
+              }, 30);
+              observer.unobserve(target);
+            }
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+
+    const statSections = document.querySelectorAll('.stat');
+    statSections.forEach((section) => {
+      observer.observe(section);
+    });
+
+    return () => {
+      statSections.forEach((section) => observer.unobserve(section));
+    };
+  }, []);
+
   // Forgot Password state
   const [showForgotPassword, setShowForgotPassword] = useState(false);
   const [loginSuccessMsg, setLoginSuccessMsg] = useState('');
@@ -823,7 +864,12 @@ export default function Landing({ initialView }: LandingProps = {}) {
     <div className="landing">
       {/* Hero */}
       <section className="hero">
-        <div className="hero-bg" />
+        {/* Floating background elements */}
+        <div className="absolute inset-0 overflow-hidden bg-gradient-to-br from-black via-[090e0c] to-[0f172a]">
+          <Leaf className="absolute top-20 left-20 w-16 h-16 text-green-400/20 animate-antigravityFloat" />
+          <Sprout className="absolute bottom-20 right-20 w-12 h-12 text-green-400/30 animate-antigravityFloatDelayed" />
+          <div className="absolute w-96 h-96 bg-green-500/5 rounded-full opacity-30 animate-antigravityFloat" style={{ animationDelay: '3s' }} />
+        </div>
         <nav className="hero-nav container">
           <div className="logo">
             <Sprout size={28} />
@@ -847,9 +893,9 @@ export default function Landing({ initialView }: LandingProps = {}) {
             </button>
           </div>
           <div className="hero-stats stagger">
-            <div className="stat animate-fadeIn"><span className="stat-num">500+</span><span className="stat-label">Farmers</span></div>
-            <div className="stat animate-fadeIn"><span className="stat-num">1200+</span><span className="stat-label">Buyers</span></div>
-            <div className="stat animate-fadeIn"><span className="stat-num">₹2Cr+</span><span className="stat-label">Traded</span></div>
+            <div className="stat animate-fadeIn"><span className="stat-num" data-target="500">0</span><span className="stat-label">Farmers</span></div>
+            <div className="stat animate-fadeIn" data-target="1200"><span className="stat-num">0</span><span className="stat-label">Buyers</span></div>
+            <div className="stat animate-fadeIn" data-target="20000000"><span className="stat-num">0</span><span className="stat-label">Traded</span></div>
           </div>
         </div>
       </section>
@@ -972,8 +1018,6 @@ export default function Landing({ initialView }: LandingProps = {}) {
             <Link to="/refund-policy" style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Refund & Cancellation Policy</Link>
             <span style={{ color: 'var(--color-border)' }}>•</span>
             <Link to="/contact" style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Contact Us</Link>
-            <span style={{ color: 'var(--color-border)' }}>•</span>
-            <Link to="/admin/login" style={{ color: 'var(--color-text-muted)', textDecoration: 'none' }}>Admin Login</Link>
           </div>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.85rem', margin: 0 }}>
             © 2026 Smart Agricultural Crop Prediction and Trading Platform — Empowering Karnataka's Agriculture & APMC Mandis

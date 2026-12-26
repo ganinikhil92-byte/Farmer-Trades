@@ -412,7 +412,7 @@ export default function SoilTest() {
       let orderId = `order_soil_${Date.now()}`;
       let amountPaise = TOTAL_SOIL_FEE * 100;
       let currency = 'INR';
-      let keyId = 'rzp_live_TbVDQjZ0kNR4MP';
+      let keyId = '';
 
       try {
         const orderRes = await api.post('/payment/create-order', { amount: TOTAL_SOIL_FEE });
@@ -423,13 +423,19 @@ export default function SoilTest() {
           keyId = orderRes.data.key_id || keyId;
         }
       } catch (ordErr) {
+        if (import.meta.env.PROD) {
+          throw new Error('Unable to initialize payment gateway. Please try again shortly.');
+        }
         console.warn('Backend Razorpay order fallback:', ordErr);
       }
 
       // 2. Ensure Razorpay SDK is loaded
       const isLoaded = await loadRazorpayScript();
       if (!isLoaded || !window.Razorpay) {
-        // Fallback for offline / dev environment when CDN is unreachable
+        if (import.meta.env.PROD) {
+          throw new Error('Payment gateway could not be loaded. Please disable ad blockers and try again.');
+        }
+        // Fallback allowed strictly in local development
         console.warn('Razorpay SDK not loaded, using offline simulated payment');
         const simulatedPayId = `pay_sim_${Date.now()}`;
         await finalizeSoilSubmission({
@@ -454,26 +460,26 @@ export default function SoilTest() {
         order_id: orderId,
         handler: async function (response: any) {
           try {
-            const paymentId = response.razorpay_payment_id || `pay_${Date.now()}`;
-            // Verify payment signature on backend
-            try {
-              await api.post('/payment/verify', {
-                razorpay_order_id: response.razorpay_order_id || orderId,
-                razorpay_payment_id: paymentId,
-                razorpay_signature: response.razorpay_signature || '',
-              });
-            } catch (vErr) {
-              console.warn('Payment signature verification notice:', vErr);
-            }
+            const paymentId = response.razorpay_payment_id;
+            const rzpOrderId = response.razorpay_order_id || orderId;
+            const rzpSignature = response.razorpay_signature || '';
+            // Verify payment signature and authoritative amount on backend
+            await api.post('/payment/verify', {
+              razorpay_order_id: rzpOrderId,
+              razorpay_payment_id: paymentId,
+              razorpay_signature: rzpSignature,
+              expected_amount: TOTAL_SOIL_FEE,
+              currency: 'INR',
+            });
 
             // Finalize and save request
             await finalizeSoilSubmission({
               payment_id: paymentId,
               payment_status: 'Paid',
               payment_amount: TOTAL_SOIL_FEE,
-              razorpay_order_id: response.razorpay_order_id || orderId,
+              razorpay_order_id: rzpOrderId,
               razorpay_payment_id: paymentId,
-              razorpay_signature: response.razorpay_signature || '',
+              razorpay_signature: rzpSignature,
             });
           } catch (err: any) {
             setSubmitting(false);

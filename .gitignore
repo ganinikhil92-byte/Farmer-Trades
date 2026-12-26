@@ -24,7 +24,13 @@ backend/serviceAccountKey.json
 # Build outputs
 dist/
 frontend/dist/
+frontend/dist_maintenance/
+admin-frontend/dist/
 build/
+.firebase/
+backend/.firebase/
+build.log
+diff.txt
 
 # Database files
 *.db
