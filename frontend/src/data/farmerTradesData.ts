@@ -253,7 +253,7 @@ export const CROPS_ENCYCLOPEDIA: CropInfo[] = [
     currentMandiAvg: 18400,
     varieties: ['Byadagi Kaddi (GI Tag)', 'Byadagi Dabbi', 'Guntur Sanam'],
     description: 'World-renowned Geographical Indication (GI) tagged chilli from Karnataka known for its intense red color and low pungency.',
-    imageUrl: '/produce/chilli.jpg'
+    imageUrl: '/produce/spices/dry_chilli.jpg'
   },
   {
     id: 'sugarcane',
@@ -313,7 +313,7 @@ export const CROPS_ENCYCLOPEDIA: CropInfo[] = [
     currentMandiAvg: 8900,
     varieties: ['GRG-811 (Kalaburagi Red Gram)', 'Maruti (ICP-8863)', 'Asha (ICPL-87119)'],
     description: 'GI-tagged Kalaburagi Red Gram celebrated across India for rich protein, quick-cooking characteristics, and aromatic dal broth.',
-    imageUrl: '/produce/soybean.jpg'
+    imageUrl: '/produce/pulses/pigeon_pea_tur.jpg'
   },
 ];
 
@@ -416,7 +416,7 @@ export const INITIAL_PRODUCE_LISTINGS: ProduceListingItem[] = [
     rating: 4.9,
     deliveryAvailable: true,
     description: 'Deep red, wrinkly pods with high capsaicin color extraction value and mild heat. Ideal for export, spice extraction, and food processing.',
-    imageUrl: '/produce/chilli.jpg',
+    imageUrl: '/produce/spices/dry_chilli.jpg',
     featured: true,
     createdAt: '2026-09-08'
   },
@@ -450,7 +450,7 @@ export const INITIAL_PRODUCE_LISTINGS: ProduceListingItem[] = [
     rating: 4.9,
     deliveryAvailable: true,
     description: 'Whole unpolished red gram grains with natural seed coat. Zero oil polishing, high calcium content from limestone-rich soils, certified pesticide residue free.',
-    imageUrl: '/produce/soybean.jpg',
+    imageUrl: '/produce/pulses/pigeon_pea_tur.jpg',
     featured: false,
     createdAt: '2026-09-06'
   },

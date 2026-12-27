@@ -108,6 +108,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         localStorage.removeItem('agro_auth_token');
         return null;
       }
+      // Keep stored user role synced with the active JWT role to avoid 403 role mismatches
+      const token = localStorage.getItem('agro_auth_token');
+      if (token && token.split('.').length === 3) {
+        try {
+          const payloadJson = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+          if (payloadJson?.role && payloadJson.role !== 'admin' && payloadJson.role !== parsed?.role) {
+            const synced = { ...parsed, role: payloadJson.role };
+            localStorage.setItem('agro_user', JSON.stringify(synced));
+            return synced;
+          }
+        } catch {}
+      }
       return parsed;
     } catch {
       return null;
@@ -120,6 +132,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const unsubscribe = onAuthStateChanged(fbAuth, async (fbUser: FirebaseUser | null) => {
       if (fbUser && fbUser.email) {
+        // Do not overwrite an active backend JWT session with a Firebase session on page load
+        const existingToken = localStorage.getItem('agro_auth_token');
+        const existingUser = localStorage.getItem('agro_user');
+        if (existingToken && existingUser && existingToken.split('.').length === 3) {
+          return;
+        }
         try {
           const token = await fbUser.getIdToken();
           localStorage.setItem('agro_auth_token', token);
@@ -185,12 +203,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const res = await api.post('/auth/login', { email: cleanEmail, password, role: selectedRole });
       if (res.data && res.data.success) {
+        const backendRole: UserRole | undefined = res.data.user?.role;
+        if (selectedRole && backendRole && backendRole !== selectedRole && backendRole !== 'admin') {
+          const roleLabel = backendRole === 'buyer' ? 'Buyer' : 'Farmer';
+          return {
+            success: false,
+            error: `This account is registered as a ${roleLabel}. Please switch to the ${roleLabel} tab to log in.`,
+          };
+        }
         if (res.data.token) {
           localStorage.setItem('agro_auth_token', res.data.token);
         }
         const authUser: AuthUser = {
           ...res.data.user,
-          role: selectedRole || res.data.user.role,
+          role: backendRole || selectedRole || 'farmer',
         };
         setUser(authUser);
         localStorage.setItem('agro_user', JSON.stringify(authUser));

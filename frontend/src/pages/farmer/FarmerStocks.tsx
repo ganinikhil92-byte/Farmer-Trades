@@ -134,14 +134,6 @@ export default function FarmerStocks({ defaultCategory }: FarmerStocksProps) {
   // Filter listings
   const filteredListings = useMemo(() => {
     return listings.filter((item) => {
-      // 0. Only show listings that have authentic photos (filter out image-less produce stocks)
-      const imgRes = resolveProduceImage({
-        name: item.produce_name || item.crop_name,
-        category: getListingCategoryId(item),
-        imageUrl: item.image_url,
-      });
-      if (!imgRes.isSellerProvided) return false;
-
       // 1. Category Filter
       if (selectedCategory && selectedCategory.toLowerCase() !== 'all') {
         const itemCat = getListingCategoryId(item);
@@ -182,7 +174,7 @@ export default function FarmerStocks({ defaultCategory }: FarmerStocksProps) {
       const catId = getListingCategoryId(l);
       if (stats[catId]) {
         stats[catId].count += 1;
-        stats[catId].totalKg += Number(l.quantity_kg) || 0;
+        stats[catId].totalKg += Number(l.quantity_kg ?? (l as any).quantity ?? 0);
       }
     });
 
@@ -494,7 +486,8 @@ export default function FarmerStocks({ defaultCategory }: FarmerStocksProps) {
                     l.farmer_id &&
                     (l.farmer_id.toLowerCase() === user.email.toLowerCase() || user.role === 'admin');
 
-                  const totalRowValue = (Number(l.quantity_kg) || 0) * (Number(l.price_per_kg) || 0);
+                  const qtyKg = Number(l.quantity_kg ?? (l as any).quantity ?? 0);
+                  const totalRowValue = qtyKg * (Number(l.price_per_kg) || 0);
 
                   return (
                     <tr key={l.id}>
@@ -579,14 +572,14 @@ export default function FarmerStocks({ defaultCategory }: FarmerStocksProps) {
                           {catMeta?.label || catId}
                         </span>
                       </td>
-                      <td style={{ fontWeight: 600 }}>{l.quantity_kg} kg</td>
+                      <td style={{ fontWeight: 600 }}>{qtyKg} kg</td>
                       <td>₹{l.price_per_kg}</td>
                       <td style={{ fontWeight: 600, color: '#0f172a' }}>
                         ₹{totalRowValue.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                       </td>
                       <td>
-                        <span className={`badge ${l.quantity_kg > 0 ? 'badge-green' : 'badge-red'}`}>
-                          {l.quantity_kg > 0 ? 'In Stock' : 'Sold Out'}
+                        <span className={`badge ${qtyKg > 0 ? 'badge-green' : 'badge-red'}`}>
+                          {qtyKg > 0 ? 'In Stock' : 'Sold Out'}
                         </span>
                       </td>
                       <td>

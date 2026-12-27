@@ -4,7 +4,8 @@ import { Package, Search } from 'lucide-react';
 
 interface Listing {
   id: number;
-  crop_name: string;
+  crop_name?: string;
+  produce_name?: string;
   quantity_kg: number;
   price_per_kg: number;
   farmer_id: string;
@@ -30,8 +31,8 @@ export default function MasterStocks() {
   }, []);
 
   const filtered = stocks.filter((s) =>
-    s.crop_name.toLowerCase().includes(search.toLowerCase()) ||
-    s.farmer_id.toLowerCase().includes(search.toLowerCase())
+    (s.produce_name || s.crop_name || '').toLowerCase().includes(search.toLowerCase()) ||
+    (s.farmer_id || '').toLowerCase().includes(search.toLowerCase())
   );
 
   const totalKg = stocks.reduce((acc, curr) => acc + curr.quantity_kg, 0);
@@ -94,7 +95,7 @@ export default function MasterStocks() {
                 {filtered.map((item) => (
                   <tr key={item.id}>
                     <td>#{item.id}</td>
-                    <td><strong>{item.crop_name}</strong></td>
+                    <td><strong>{item.produce_name || item.crop_name || 'Produce'}</strong></td>
                     <td><strong>{item.quantity_kg} KG</strong></td>
                     <td>₹{item.price_per_kg} / KG</td>
                     <td>{item.farmer_id}</td>

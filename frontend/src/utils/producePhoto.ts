@@ -49,6 +49,10 @@ export const OFFICIAL_FRUIT_PHOTOS = {
   PAPAYA: '/produce/fruits/papaya.jpg',
   GRAPES: '/produce/fruits/grapes.jpg',
   BANANA: '/produce/fruits/banana.jpg',
+  JACKFRUIT: '/produce/fruits/jackfruit.jpg',
+  GUAVA: '/produce/fruits/guava.jpg',
+  MANGO: '/produce/mango.jpg',
+  SAPOTA: '/produce/sapota.jpg',
 } as const;
 
 /**
@@ -126,25 +130,74 @@ export function matchOfficialFruitPhoto(name?: string, category?: string): strin
     return OFFICIAL_FRUIT_PHOTOS.BANANA;
   }
 
+  // 6. Jackfruit (ಹಲಸು)
+  if (
+    n.includes('jackfruit') ||
+    n.includes('halasu') ||
+    n.includes('ಹಲಸು') ||
+    n.includes('katahal') ||
+    n.includes('kathal') ||
+    n.includes('chandra halasu') ||
+    n.includes('rudrakshi')
+  ) {
+    return OFFICIAL_FRUIT_PHOTOS.JACKFRUIT;
+  }
+
+  // 7. Guava (ಸೀಬೆಹಣ್ಣು)
+  if (
+    n.includes('guava') ||
+    n.includes('seebe') ||
+    n.includes('ಸೀಬೆ') ||
+    n.includes('amrood') ||
+    n.includes('allahabad safeda') ||
+    n.includes('lucknow 49') ||
+    n.includes('arka kiran') ||
+    n.includes('taiwan pink')
+  ) {
+    return OFFICIAL_FRUIT_PHOTOS.GUAVA;
+  }
+
+  // 8. Mango (ಮಾವಿನ ಹಣ್ಣು)
+  if (
+    n.includes('mango') ||
+    n.includes('mavu') ||
+    n.includes('mavina') ||
+    n.includes('ಮಾವಿನ') ||
+    n.includes('ಮಾವು') ||
+    n.includes('alphonso') ||
+    n.includes('badami') ||
+    n.includes('totapuri') ||
+    n.includes('raspuri') ||
+    n.includes('mallika') ||
+    n.includes('kesar') ||
+    n.includes('dasheri')
+  ) {
+    return OFFICIAL_FRUIT_PHOTOS.MANGO;
+  }
+
+  // 9. Sapota / Chikoo (ಸಪೋಟ / ಚಿಕ್ಕು)
+  if (
+    n.includes('sapota') ||
+    n.includes('chikoo') ||
+    n.includes('chiku') ||
+    n.includes('ಸಪೋಟ') ||
+    n.includes('ಚಿಕ್ಕು') ||
+    n.includes('kalipatti') ||
+    n.includes('cricket ball')
+  ) {
+    return OFFICIAL_FRUIT_PHOTOS.SAPOTA;
+  }
+
   // If designated under Fruit category or general fruit keyword:
-  // Strictly enforce only these 5 images as requested:
   if (
     c === 'fruits' ||
     c === 'fruit' ||
     n.includes('fruit') ||
-    n.includes('mango') ||
-    n.includes('sapota') ||
-    n.includes('chikoo') ||
-    n.includes('jackfruit') ||
-    n.includes('guava') ||
     n.includes('apple') ||
     n.includes('orange') ||
     n.includes('lemon') ||
     n.includes('citrus')
   ) {
-    if (n.includes('mango') || n.includes('sapota') || n.includes('chikoo') || n.includes('guava')) {
-      return OFFICIAL_FRUIT_PHOTOS.POMEGRANATE;
-    }
     if (n.includes('apple') || n.includes('lemon') || n.includes('orange') || n.includes('citrus')) {
       return OFFICIAL_FRUIT_PHOTOS.WATERMELON;
     }
@@ -313,17 +366,22 @@ export function matchOfficialVegetablePhoto(name?: string, category?: string): s
     return OFFICIAL_VEGETABLE_PHOTOS.ONION;
   }
 
-  // 12. Green Chilli / Chilli (ಹಸಿಮೆಣಸಿನಕಾಯಿ)
+  // 12. Green Chilli / Chilli (ಹಸಿಮೆಣಸಿನಕಾಯಿ) — exclude dry/red chilli & spices
   if (
-    n.includes('chilli') ||
-    n.includes('chili') ||
-    n.includes('mirchi') ||
-    n.includes('menasina') ||
-    n.includes('menasu') ||
-    n.includes('ಮೆಣಸಿನಕಾಯಿ') ||
-    n.includes('byadagi') ||
-    n.includes('guntur') ||
-    n.includes('green pepper')
+    c !== 'spices' &&
+    !n.includes('dry chilli') &&
+    !n.includes('red chilli') &&
+    !n.includes('byadgi') &&
+    !n.includes('byadagi') &&
+    !n.includes('guntur') &&
+    !n.includes('ಒಣ ಮೆಣಸಿನಕಾಯಿ') &&
+    (n.includes('chilli') ||
+      n.includes('chili') ||
+      n.includes('mirchi') ||
+      n.includes('menasina') ||
+      n.includes('menasu') ||
+      n.includes('ಮೆಣಸಿನಕಾಯಿ') ||
+      n.includes('green pepper'))
   ) {
     return OFFICIAL_VEGETABLE_PHOTOS.GREEN_CHILLI;
   }
@@ -361,6 +419,672 @@ export function matchOfficialVegetablePhoto(name?: string, category?: string): s
   }
 
   return null;
+}
+
+/**
+ * Official verified farm millet harvest photos uploaded by the user.
+ */
+export const OFFICIAL_MILLET_PHOTOS = {
+  PADDY_RICE: '/produce/paddy.jpg',
+  FINGER_MILLET_RAGI: '/produce/ragi.jpg',
+  SORGHUM_JOWAR: '/produce/jowar.jpg',
+  MAIZE: '/produce/maize.jpg',
+  WHEAT: '/produce/wheat.jpg',
+  PEARL_MILLET_BAJRA: '/produce/millets/pearl_millet_bajra.jpg',
+  FOXTAIL_MILLET: '/produce/millets/foxtail_millet.jpg',
+  LITTLE_MILLET: '/produce/millets/little_millet.jpg',
+  PROSO_MILLET: '/produce/millets/proso_millet.jpg',
+  BARNYARD_MILLET: '/produce/millets/barnyard_millet.jpg',
+  KODO_MILLET: '/produce/millets/kodo_millet.jpg',
+  BROWNTOP_MILLET: '/produce/millets/browntop_millet.jpg',
+} as const;
+
+/**
+ * Matches all 12 cereals & millets to their exact official photo.
+ */
+export function matchOfficialMilletPhoto(name?: string, _category?: string): string | null {
+  if (!name) return null;
+  const n = name.toLowerCase().trim();
+
+  // 0a. Paddy / Rice (ಭತ್ತ)
+  if (
+    n.includes('paddy') ||
+    /\brice\b/.test(n) ||
+    n.includes('bhatta') ||
+    n.includes('ಭತ್ತ') ||
+    n.includes('sona masoori') ||
+    n.includes('gangavathi sona')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.PADDY_RICE;
+  }
+
+  // 0b. Finger Millet / Ragi (ರಾಗಿ)
+  if (
+    n.includes('ragi') ||
+    n.includes('finger millet') ||
+    n.includes('ರಾಗಿ') ||
+    n.includes('gpu-28') ||
+    n.includes('ml-365') ||
+    n.includes('indaf')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.FINGER_MILLET_RAGI;
+  }
+
+  // 0c. Sorghum / Jowar (ಜೋಳ)
+  if (
+    n.includes('jowar') ||
+    n.includes('sorghum') ||
+    n.includes('jola') ||
+    n.includes('ಜೋಳ') ||
+    n.includes('csv-4') ||
+    n.includes('csh-')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.SORGHUM_JOWAR;
+  }
+
+  // 0d. Maize (ಮೆಕ್ಕೆ ಜೋಳ)
+  if (
+    n.includes('maize') ||
+    n.includes('corn') ||
+    n.includes('mekke jola') ||
+    n.includes('ಮೆಕ್ಕೆ ಜೋಳ') ||
+    n.includes('nah-1137') ||
+    n.includes('nah-2049')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.MAIZE;
+  }
+
+  // 0e. Wheat (ಗೋಧಿ)
+  if (
+    n.includes('wheat') ||
+    n.includes('godhi') ||
+    n.includes('ಗೋಧಿ') ||
+    n.includes('sharbati') ||
+    n.includes('dwr-162') ||
+    n.includes('dwr-2006')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.WHEAT;
+  }
+
+  // 1. Pearl Millet / Bajra (ಸಜ್ಜೆ)
+  if (
+    n.includes('pearl millet') ||
+    n.includes('bajra') ||
+    n.includes('sajje') ||
+    n.includes('ಸಜ್ಜೆ') ||
+    n.includes('ictp-8203') ||
+    n.includes('ghb-558')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.PEARL_MILLET_BAJRA;
+  }
+
+  // 2. Foxtail Millet (ನವಣೆ)
+  if (
+    n.includes('foxtail') ||
+    n.includes('navane') ||
+    n.includes('ನವಣೆ') ||
+    n.includes('kangni') ||
+    n.includes('thinai') ||
+    n.includes('korra') ||
+    n.includes('gpuf-3') ||
+    n.includes('sia-326')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.FOXTAIL_MILLET;
+  }
+
+  // 3. Little Millet (ಸಾಮೆ)
+  if (
+    n.includes('little millet') ||
+    n.includes('saame') ||
+    n.includes('same') ||
+    n.includes('ಸಾಮೆ') ||
+    n.includes('kutki') ||
+    n.includes('samai') ||
+    n.includes('gpul-6') ||
+    n.includes('olm-203')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.LITTLE_MILLET;
+  }
+
+  // 4. Proso Millet (ಬರಗು)
+  if (
+    n.includes('proso') ||
+    n.includes('baragu') ||
+    n.includes('ಬರಗು') ||
+    n.includes('chena') ||
+    n.includes('panivaragu') ||
+    n.includes('gpup-8') ||
+    n.includes('gpup-21') ||
+    n.includes('gpup-28')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.PROSO_MILLET;
+  }
+
+  // 5. Barnyard Millet (ಊದಲು)
+  if (
+    n.includes('barnyard') ||
+    n.includes('oodalu') ||
+    n.includes('udalu') ||
+    n.includes('ಊದಲು') ||
+    n.includes('sanwa') ||
+    n.includes('jhangora') ||
+    n.includes('kuthiraivali') ||
+    n.includes('rbk-155') ||
+    n.includes('gpuk-3')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.BARNYARD_MILLET;
+  }
+
+  // 6. Kodo Millet (ಹಾರಕ)
+  if (
+    n.includes('kodo') ||
+    n.includes('haraka') ||
+    n.includes('ಹಾರಕ') ||
+    n.includes('kodra') ||
+    n.includes('varagu') ||
+    n.includes('dhb m-93-3')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.KODO_MILLET;
+  }
+
+  // 7. Browntop Millet (ಕೊರಲೆ)
+  if (
+    n.includes('browntop') ||
+    n.includes('brown top') ||
+    n.includes('korale') ||
+    n.includes('ಕೊರಲೆ') ||
+    n.includes('chhoti kangni') ||
+    n.includes('gpubt-2')
+  ) {
+    return OFFICIAL_MILLET_PHOTOS.BROWNTOP_MILLET;
+  }
+
+  return null;
+}
+
+/**
+ * Official verified farm pulse harvest photos uploaded by the user.
+ */
+export const OFFICIAL_PULSE_PHOTOS = {
+  PIGEON_PEA_TUR: '/produce/pulses/pigeon_pea_tur.jpg',
+  BENGAL_GRAM_CHICKPEA: '/produce/pulses/bengal_gram_chickpea.jpg',
+  GREEN_GRAM_MOONG: '/produce/pulses/green_gram_moong.jpg',
+  BLACK_GRAM_URAD: '/produce/pulses/black_gram_urad.jpg',
+  HORSE_GRAM: '/produce/pulses/horse_gram.jpg',
+  FIELD_BEAN_AVARE: '/produce/pulses/field_bean_avare.jpg',
+  COWPEA: '/produce/pulses/cowpea.jpg',
+} as const;
+
+/**
+ * Matches verified pulse crops to their exact official photo.
+ */
+export function matchOfficialPulsePhoto(name?: string, _category?: string): string | null {
+  if (!name) return null;
+  const n = name.toLowerCase().trim();
+
+  // 1. Pigeon Pea / Red Gram / Tur (ತೊಗರಿ)
+  if (
+    n.includes('pigeon pea') ||
+    n.includes('red gram') ||
+    n.includes('togari') ||
+    n.includes('ತೊಗರಿ') ||
+    n.includes('tur dal') ||
+    n.includes('toor') ||
+    /\btur\b/.test(n) ||
+    n.includes('arhar') ||
+    n.includes('brg-') ||
+    n.includes('ttb-7') ||
+    n.includes('grg-811') ||
+    n.includes('ts-3r')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.PIGEON_PEA_TUR;
+  }
+
+  // 2. Bengal Gram / Chickpea (ಕಡಲೆ)
+  if (
+    n.includes('bengal gram') ||
+    n.includes('chickpea') ||
+    n.includes('kadale') ||
+    n.includes('ಕಡಲೆ') ||
+    n.includes('chana') ||
+    n.includes('jg-11') ||
+    n.includes('jaki-9218') ||
+    n.includes('annigeri-1') ||
+    n.includes('bgd-103') ||
+    n.includes('kak-2') ||
+    n.includes('gbm-2')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.BENGAL_GRAM_CHICKPEA;
+  }
+
+  // 3. Green Gram / Moong (ಹೆಸರು ಕಾಳು)
+  if (
+    n.includes('green gram') ||
+    n.includes('moong') ||
+    n.includes('mung') ||
+    n.includes('hesaru') ||
+    n.includes('ಹೆಸರು') ||
+    n.includes('kkm-3') ||
+    n.includes('pusa baisakhi') ||
+    n.includes('pdm-84-178') ||
+    n.includes('bgs-9')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.GREEN_GRAM_MOONG;
+  }
+
+  // 4. Black Gram / Urad (ಉದ್ದು)
+  if (
+    n.includes('black gram') ||
+    n.includes('urad') ||
+    n.includes('urd') ||
+    n.includes('uddu') ||
+    n.includes('ಉದ್ದು') ||
+    n.includes('lbg-625') ||
+    n.includes('lbg-791') ||
+    n.includes('karagaon-3') ||
+    n.includes('tau-2')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.BLACK_GRAM_URAD;
+  }
+
+  // 5. Horse Gram (ಹುರುಳಿ)
+  if (
+    n.includes('horse gram') ||
+    n.includes('horsegram') ||
+    n.includes('huruli') ||
+    n.includes('ಹುರುಳಿ') ||
+    n.includes('kulthi') ||
+    n.includes('phg-9') ||
+    n.includes('gpm-6') ||
+    n.includes('crhg-19')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.HORSE_GRAM;
+  }
+
+  // 6. Field Bean / Avare (ಅವರೆ)
+  if (
+    n.includes('field bean') ||
+    n.includes('avare') ||
+    n.includes('ಅವರೆ') ||
+    n.includes('hebbal avare') ||
+    n.includes('ha-4') ||
+    n.includes('dolichos')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.FIELD_BEAN_AVARE;
+  }
+
+  // 7. Cowpea (ಅಲಸಂದೆ)
+  if (
+    n.includes('cowpea') ||
+    n.includes('alasande') ||
+    n.includes('ಅಲಸಂದೆ') ||
+    n.includes('lobia') ||
+    n.includes('black-eyed pea') ||
+    n.includes('kbc-1') ||
+    n.includes('kbc-2') ||
+    n.includes('kbc-11') ||
+    n.includes('pgcp-6')
+  ) {
+    return OFFICIAL_PULSE_PHOTOS.COWPEA;
+  }
+
+  return null;
+}
+
+/**
+ * Official verified farm oilseed harvest photos uploaded by the user.
+ */
+export const OFFICIAL_OILSEED_PHOTOS = {
+  GROUNDNUT_PEANUT: '/produce/groundnut.jpg',
+  SOYBEAN: '/produce/soybean.jpg',
+  SUNFLOWER: '/produce/oilseeds/sunflower.jpg',
+  SESAME: '/produce/oilseeds/sesame.jpg',
+  SAFFLOWER: '/produce/oilseeds/safflower.jpg',
+  NIGER: '/produce/oilseeds/niger.jpg',
+  CASTOR: '/produce/oilseeds/castor.jpg',
+  LINSEED: '/produce/oilseeds/linseed.jpg',
+} as const;
+
+/**
+ * Matches verified oilseed crops to their exact official photo.
+ */
+export function matchOfficialOilseedPhoto(name?: string, _category?: string): string | null {
+  if (!name) return null;
+  const n = name.toLowerCase().trim();
+
+  // 0a. Groundnut / Peanut (ಕಡಲೆಕಾಯಿ / ಶೇಂಗಾ)
+  if (
+    n.includes('groundnut') ||
+    n.includes('peanut') ||
+    n.includes('shenga') ||
+    n.includes('kadalekai') ||
+    n.includes('ಕಡಲೆಕಾಯಿ') ||
+    n.includes('ಶೇಂಗಾ') ||
+    n.includes('gkvk-') ||
+    n.includes('tmv-2')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.GROUNDNUT_PEANUT;
+  }
+
+  // 0b. Soybean (ಸೋಯಾಬೀನ್)
+  if (
+    n.includes('soybean') ||
+    n.includes('soya') ||
+    n.includes('ಸೋಯಾಬೀನ್') ||
+    n.includes('js-335') ||
+    n.includes('dsb-21')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.SOYBEAN;
+  }
+
+  // 1. Sunflower (ಸೂರ್ಯಕಾಂತಿ)
+  if (
+    n.includes('sunflower') ||
+    n.includes('suryakanti') ||
+    n.includes('ಸೂರ್ಯಕಾಂತಿ') ||
+    n.includes('kbsh-') ||
+    n.includes('rsfh-130')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.SUNFLOWER;
+  }
+
+  // 2. Sesame (ಎಳ್ಳು)
+  if (
+    n.includes('sesame') ||
+    n.includes('ellu') ||
+    n.includes('ಎಳ್ಳು') ||
+    n.includes('gingelly') ||
+    /\btil\b/.test(n) ||
+    n.includes('navile-1') ||
+    n.includes('tmv-3') ||
+    n.includes('gkvk s-1')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.SESAME;
+  }
+
+  // 3. Safflower (ಕುಸುಬೆ)
+  if (
+    n.includes('safflower') ||
+    n.includes('kusube') ||
+    n.includes('ಕುಸುಬೆ') ||
+    n.includes('annigeri-2') ||
+    n.includes('nari-6')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.SAFFLOWER;
+  }
+
+  // 4. Niger (ಗುರೆಳ್ಳು / ಉಚ್ಚೆಳ್ಳು)
+  if (
+    n.includes('niger') ||
+    n.includes('gurellu') ||
+    n.includes('ucchellu') ||
+    n.includes('ಗುರೆಳ್ಳು') ||
+    n.includes('ಉಚ್ಚೆಳ್ಳು') ||
+    n.includes('ramtil') ||
+    n.includes('kbn-1') ||
+    n.includes('kbn-2') ||
+    n.includes('igp-76')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.NIGER;
+  }
+
+  // 5. Castor (ಹರಳು)
+  if (
+    n.includes('castor') ||
+    n.includes('haralu') ||
+    n.includes('ಹರಳು') ||
+    n.includes('dcs-9') ||
+    n.includes('dch-177') ||
+    n.includes('dch-519')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.CASTOR;
+  }
+
+  // 6. Linseed / Flaxseed (ಅಗಸೆ)
+  if (
+    n.includes('linseed') ||
+    n.includes('flaxseed') ||
+    n.includes('flax seed') ||
+    n.includes('agase') ||
+    n.includes('ಅಗಸೆ') ||
+    n.includes('alsi') ||
+    n.includes('nl-97') ||
+    n.includes('t-397')
+  ) {
+    return OFFICIAL_OILSEED_PHOTOS.LINSEED;
+  }
+
+  return null;
+}
+
+/**
+ * Official verified farm plantation crop photos uploaded by the user.
+ */
+export const OFFICIAL_PLANTATION_PHOTOS = {
+  COFFEE: '/produce/plantation/coffee.jpg',
+  ARECANUT: '/produce/plantation/arecanut.jpg',
+  COCONUT: '/produce/plantation/coconut.jpg',
+  CASHEW: '/produce/plantation/cashew.jpg',
+} as const;
+
+/**
+ * Matches verified plantation crops to their exact official photo.
+ */
+export function matchOfficialPlantationPhoto(name?: string, _category?: string): string | null {
+  if (!name) return null;
+  const n = name.toLowerCase().trim();
+
+  // 1. Coffee (ಕಾಫಿ)
+  if (
+    n.includes('coffee') ||
+    n.includes('kafi') ||
+    n.includes('ಕಾಫಿ') ||
+    n.includes('arabica') ||
+    n.includes('s.795') ||
+    n.includes('catimor')
+  ) {
+    return OFFICIAL_PLANTATION_PHOTOS.COFFEE;
+  }
+
+  // 2. Arecanut (ಅಡಿಕೆ)
+  if (
+    n.includes('arecanut') ||
+    n.includes('areca nut') ||
+    n.includes('betel nut') ||
+    n.includes('adike') ||
+    n.includes('ಅಡಿಕೆ') ||
+    n.includes('supari') ||
+    n.includes('shatamangala') ||
+    n.includes('mangala') ||
+    n.includes('sumangala') ||
+    n.includes('mohitnagar')
+  ) {
+    return OFFICIAL_PLANTATION_PHOTOS.ARECANUT;
+  }
+
+  // 3. Coconut (ತೆಂಗು)
+  if (
+    n.includes('coconut') ||
+    n.includes('tengu') ||
+    n.includes('thengu') ||
+    n.includes('ತೆಂಗು') ||
+    n.includes('ತೆಂಗಿನ') ||
+    n.includes('nariyal') ||
+    n.includes('tiptur tall') ||
+    n.includes('west coast tall')
+  ) {
+    return OFFICIAL_PLANTATION_PHOTOS.COCONUT;
+  }
+
+  // 4. Cashew (ಗೋಡಂಬಿ)
+  if (
+    n.includes('cashew') ||
+    n.includes('godambi') ||
+    n.includes('ಗೋಡಂಬಿ') ||
+    n.includes('kaju') ||
+    n.includes('ullal-') ||
+    n.includes('vengurla-4')
+  ) {
+    return OFFICIAL_PLANTATION_PHOTOS.CASHEW;
+  }
+
+  return null;
+}
+
+/**
+ * Official verified farm spice harvest photos uploaded by the user.
+ */
+export const OFFICIAL_SPICE_PHOTOS = {
+  BLACK_PEPPER: '/produce/spices/black_pepper.jpg',
+  CARDAMOM: '/produce/spices/cardamom.jpg',
+  TURMERIC: '/produce/spices/turmeric.jpg',
+  GINGER: '/produce/ginger.jpg',
+  DRY_CHILLI: '/produce/spices/dry_chilli.jpg',
+} as const;
+
+/**
+ * Matches verified spice crops to their exact official photo.
+ */
+export function matchOfficialSpicePhoto(name?: string, category?: string): string | null {
+  if (!name) return null;
+  const n = name.toLowerCase().trim();
+  const c = (category || '').toLowerCase().trim();
+
+  // 1. Black Pepper (ಕರಿಮೆಣಸು / ಕಾಳುಮೆಣಸು)
+  if (
+    n.includes('black pepper') ||
+    n.includes('peppercorn') ||
+    n.includes('karimenasu') ||
+    n.includes('kalumenasu') ||
+    n.includes('ಕರಿಮೆಣಸು') ||
+    n.includes('ಕಾಳುಮೆಣಸು') ||
+    n.includes('panniyur') ||
+    n.includes('karimunda')
+  ) {
+    return OFFICIAL_SPICE_PHOTOS.BLACK_PEPPER;
+  }
+
+  // 2. Cardamom (ಏಲಕ್ಕಿ)
+  if (
+    n.includes('cardamom') ||
+    n.includes('elakki') ||
+    n.includes('yelakki') ||
+    n.includes('ಏಲಕ್ಕಿ') ||
+    n.includes('elaichi') ||
+    n.includes('vazhukka')
+  ) {
+    return OFFICIAL_SPICE_PHOTOS.CARDAMOM;
+  }
+
+  // 3. Turmeric (ಅರಿಶಿನ)
+  if (
+    n.includes('turmeric') ||
+    n.includes('arishina') ||
+    n.includes('arisina') ||
+    n.includes('ಅರಿಶಿನ') ||
+    n.includes('haldi') ||
+    n.includes('iisr pratibha') ||
+    n.includes('pratibha')
+  ) {
+    return OFFICIAL_SPICE_PHOTOS.TURMERIC;
+  }
+
+  // 3b. Ginger (ಶುಂಠಿ)
+  if (
+    n.includes('ginger') ||
+    n.includes('shunti') ||
+    n.includes('ಶುಂಠಿ') ||
+    n.includes('adrak') ||
+    n.includes('maran') ||
+    n.includes('varada')
+  ) {
+    return OFFICIAL_SPICE_PHOTOS.GINGER;
+  }
+
+  // 4. Dry Chilli / Red Chilli (ಒಣ ಮೆಣಸಿನಕಾಯಿ)
+  if (
+    n.includes('dry chilli') ||
+    n.includes('dry chili') ||
+    n.includes('red chilli') ||
+    n.includes('red chili') ||
+    n.includes('byadgi') ||
+    n.includes('byadagi') ||
+    n.includes('guntur') ||
+    n.includes('ಒಣ ಮೆಣಸಿನಕಾಯಿ') ||
+    (c === 'spices' && (n.includes('chilli') || n.includes('chili')))
+  ) {
+    return OFFICIAL_SPICE_PHOTOS.DRY_CHILLI;
+  }
+
+  return null;
+}
+
+/**
+ * Official verified farm commercial crop photos uploaded by the user.
+ */
+export const OFFICIAL_COMMERCIAL_PHOTOS = {
+  SUGARCANE: '/produce/sugarcane.jpg',
+  COTTON: '/produce/cotton.jpg',
+  TOBACCO: '/produce/commercial/tobacco.jpg',
+} as const;
+
+/**
+ * Matches verified commercial crops to their exact official photo.
+ */
+export function matchOfficialCommercialPhoto(name?: string, _category?: string): string | null {
+  if (!name) return null;
+  const n = name.toLowerCase().trim();
+
+  // 1. Sugarcane (ಕಬ್ಬು)
+  if (
+    n.includes('sugarcane') ||
+    n.includes('kabbu') ||
+    n.includes('ಕಬ್ಬು') ||
+    n.includes('covc-') ||
+    n.includes('co 86032')
+  ) {
+    return OFFICIAL_COMMERCIAL_PHOTOS.SUGARCANE;
+  }
+
+  // 2. Cotton (ಹತ್ತಿ)
+  if (
+    n.includes('cotton') ||
+    n.includes('hatti') ||
+    n.includes('ಹತ್ತಿ') ||
+    n.includes('bollgard') ||
+    n.includes('dhh-11')
+  ) {
+    return OFFICIAL_COMMERCIAL_PHOTOS.COTTON;
+  }
+
+  // 3. Tobacco (ತಂಬಾಕು)
+  if (
+    n.includes('tobacco') ||
+    n.includes('tambaku') ||
+    n.includes('ತಂಬಾಕು') ||
+    n.includes('fcv virginia') ||
+    n.includes('bidi tobacco')
+  ) {
+    return OFFICIAL_COMMERCIAL_PHOTOS.TOBACCO;
+  }
+
+  return null;
+}
+
+/**
+ * Unified official produce photo matcher across all 8 categories.
+ */
+export function matchOfficialProducePhoto(name?: string, category?: string): string | null {
+  return (
+    matchOfficialFruitPhoto(name, category) ||
+    matchOfficialVegetablePhoto(name, category) ||
+    matchOfficialMilletPhoto(name, category) ||
+    matchOfficialPulsePhoto(name, category) ||
+    matchOfficialOilseedPhoto(name, category) ||
+    matchOfficialPlantationPhoto(name, category) ||
+    matchOfficialSpicePhoto(name, category) ||
+    matchOfficialCommercialPhoto(name, category)
+  );
 }
 
 export interface ProduceImageResult {
@@ -453,6 +1177,84 @@ export function resolveProduceImage(options: {
       isAiGenerated: false,
       isRepresentative: false,
       label: 'Verified Farmer Vegetable Photo',
+    };
+  }
+
+  // 3. Official Millet Check: Pearl, Foxtail, Little, Proso, Barnyard, Kodo, Browntop
+  const milletPhoto = matchOfficialMilletPhoto(name, category);
+  if (milletPhoto) {
+    return {
+      url: toAbsoluteImageUrl(milletPhoto),
+      source: 'seller',
+      isSellerProvided: true,
+      isAiGenerated: false,
+      isRepresentative: false,
+      label: 'Verified Farmer Millet Photo',
+    };
+  }
+
+  // 4. Official Pulse Check: Pigeon Pea/Tur, Bengal Gram/Chickpea, Green Gram/Moong, Black Gram/Urad, Horse Gram, Field Bean, Cowpea
+  const pulsePhoto = matchOfficialPulsePhoto(name, category);
+  if (pulsePhoto) {
+    return {
+      url: toAbsoluteImageUrl(pulsePhoto),
+      source: 'seller',
+      isSellerProvided: true,
+      isAiGenerated: false,
+      isRepresentative: false,
+      label: 'Verified Farmer Pulse Photo',
+    };
+  }
+
+  // 5. Official Oilseed Check: Sunflower, Sesame, Safflower, Niger, Castor, Linseed
+  const oilseedPhoto = matchOfficialOilseedPhoto(name, category);
+  if (oilseedPhoto) {
+    return {
+      url: toAbsoluteImageUrl(oilseedPhoto),
+      source: 'seller',
+      isSellerProvided: true,
+      isAiGenerated: false,
+      isRepresentative: false,
+      label: 'Verified Farmer Oilseed Photo',
+    };
+  }
+
+  // 6. Official Plantation Check: Coffee, Arecanut, Coconut, Cashew
+  const plantationPhoto = matchOfficialPlantationPhoto(name, category);
+  if (plantationPhoto) {
+    return {
+      url: toAbsoluteImageUrl(plantationPhoto),
+      source: 'seller',
+      isSellerProvided: true,
+      isAiGenerated: false,
+      isRepresentative: false,
+      label: 'Verified Farmer Plantation Photo',
+    };
+  }
+
+  // 7. Official Spice Check: Black Pepper, Cardamom, Turmeric, Dry Chilli
+  const spicePhoto = matchOfficialSpicePhoto(name, category);
+  if (spicePhoto) {
+    return {
+      url: toAbsoluteImageUrl(spicePhoto),
+      source: 'seller',
+      isSellerProvided: true,
+      isAiGenerated: false,
+      isRepresentative: false,
+      label: 'Verified Farmer Spice Photo',
+    };
+  }
+
+  // 8. Official Commercial Crop Check: Tobacco
+  const commercialPhoto = matchOfficialCommercialPhoto(name, category);
+  if (commercialPhoto) {
+    return {
+      url: toAbsoluteImageUrl(commercialPhoto),
+      source: 'seller',
+      isSellerProvided: true,
+      isAiGenerated: false,
+      isRepresentative: false,
+      label: 'Verified Farmer Crop Photo',
     };
   }
 

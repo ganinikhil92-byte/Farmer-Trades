@@ -36,7 +36,17 @@ import {
   getVarietiesByProduce,
   getProduceById
 } from '../../data/produceMaster';
-import { matchOfficialFruitPhoto, matchOfficialVegetablePhoto } from '../../utils/producePhoto';
+import {
+  matchOfficialFruitPhoto,
+  matchOfficialVegetablePhoto,
+  matchOfficialMilletPhoto,
+  matchOfficialPulsePhoto,
+  matchOfficialOilseedPhoto,
+  matchOfficialPlantationPhoto,
+  matchOfficialSpicePhoto,
+  matchOfficialCommercialPhoto,
+  matchOfficialProducePhoto,
+} from '../../utils/producePhoto';
 
 const DRAFT_KEY = 'agro_trade_draft_v2';
 
@@ -120,9 +130,24 @@ export default function TradeCrops() {
 
   // Photos
   const [photo, setPhoto] = useState<File | null>(null);
-  const [photoPreview, setPhotoPreview] = useState<string | null>(draft.photoPreview);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(() => {
+    if (draft.produceName) {
+      return matchOfficialProducePhoto(draft.produceName, initialCategory || undefined) || draft.photoPreview;
+    }
+    return draft.photoPreview;
+  });
   const [aiGeneratedUrl, setAiGeneratedUrl] = useState<string | null>(null);
   const [generatingAi, setGeneratingAi] = useState(false);
+
+  // Keep preview synced with official produce photo whenever produceName/category changes (unless user uploaded a file)
+  useEffect(() => {
+    if (photo || !produceName) return;
+    const officialPhoto = matchOfficialProducePhoto(produceName, category || undefined);
+    if (officialPhoto && photoPreview !== officialPhoto) {
+      setPhotoPreview(officialPhoto);
+      setAiGeneratedUrl(officialPhoto);
+    }
+  }, [produceName, category, photo, photoPreview]);
 
   // Feedback & State
   const [loading, setLoading] = useState(false);
@@ -216,7 +241,7 @@ export default function TradeCrops() {
     ? getVarietiesByProduce(selectedProduceId)
     : [];
 
-  // 1. Cascading Handler: When Category Changes -> Reset Produce and Variety
+  // 1. Cascading Handler: When Category Changes -> Reset Produce, Variety, and Photo Preview
   const handleCategorySelect = (catId: ProduceCategoryId) => {
     setCategory(catId);
     setSearchParams({ category: catId });
@@ -225,11 +250,14 @@ export default function TradeCrops() {
     setProduceNameKn('');
     setVariety('');
     setCustomVariety('');
+    setPhoto(null);
+    setPhotoPreview(null);
+    setAiGeneratedUrl(null);
     setSuccess(false);
     setUploadError(null);
   };
 
-  // 2. Cascading Handler: When Produce Changes -> Reset Variety
+  // 2. Cascading Handler: When Produce Changes -> Reset Variety & Update/Reset Photo
   const handleProduceChange = (pId: string) => {
     setSelectedProduceId(pId);
     setVariety('');
@@ -241,21 +269,24 @@ export default function TradeCrops() {
       setProduceName(found.name);
       setProduceNameKn(found.nameKn);
 
-      // Automatically attach and preview official fruit or vegetable photo
-      const fruitPhoto = matchOfficialFruitPhoto(found.name, found.categoryId || category || 'FRUITS');
-      const vegPhoto = matchOfficialVegetablePhoto(found.name, found.categoryId || category || 'VEGETABLES');
-      if (fruitPhoto) {
+      // Automatically attach and preview official produce photo (or clear stale auto-photo)
+      const cat = found.categoryId || category || 'FRUITS';
+      const officialPhoto = matchOfficialProducePhoto(found.name, cat);
+      if (officialPhoto) {
         setPhoto(null);
-        setPhotoPreview(fruitPhoto);
-        setAiGeneratedUrl(fruitPhoto);
-      } else if (vegPhoto) {
-        setPhoto(null);
-        setPhotoPreview(vegPhoto);
-        setAiGeneratedUrl(vegPhoto);
+        setPhotoPreview(officialPhoto);
+        setAiGeneratedUrl(officialPhoto);
+      } else if (!photo) {
+        setPhotoPreview(null);
+        setAiGeneratedUrl(null);
       }
     } else {
       setProduceName('');
       setProduceNameKn('');
+      if (!photo) {
+        setPhotoPreview(null);
+        setAiGeneratedUrl(null);
+      }
     }
   };
 
@@ -421,13 +452,18 @@ export default function TradeCrops() {
         }
       }
 
-      // Whenever a farmer publishes fruits or vegetables, automatically use only these official photos
-      const officialFruitPhoto = matchOfficialFruitPhoto(produceName, category || 'FRUITS');
-      const officialVegetablePhoto = matchOfficialVegetablePhoto(produceName, category || 'VEGETABLES');
-      if (officialFruitPhoto) {
-        durableImageUrl = officialFruitPhoto;
-      } else if (officialVegetablePhoto) {
-        durableImageUrl = officialVegetablePhoto;
+      // Whenever a farmer publishes produce with an official verified photo, attach it automatically
+      const officialPhoto =
+        matchOfficialFruitPhoto(produceName, category || 'FRUITS') ||
+        matchOfficialVegetablePhoto(produceName, category || 'VEGETABLES') ||
+        matchOfficialMilletPhoto(produceName, category || 'CEREALS_MILLETS') ||
+        matchOfficialPulsePhoto(produceName, category || 'PULSES') ||
+        matchOfficialOilseedPhoto(produceName, category || 'OILSEEDS') ||
+        matchOfficialPlantationPhoto(produceName, category || 'PLANTATION_CROPS') ||
+        matchOfficialSpicePhoto(produceName, category || 'SPICES') ||
+        matchOfficialCommercialPhoto(produceName, category || 'COMMERCIAL_CROPS');
+      if (officialPhoto) {
+        durableImageUrl = officialPhoto;
       } else if (!durableImageUrl && aiGeneratedUrl) {
         durableImageUrl = aiGeneratedUrl;
       }
@@ -1260,6 +1296,20 @@ export default function TradeCrops() {
                 >
                   {matchOfficialFruitPhoto(produceName, category || 'FRUITS')
                     ? 'Official Fruit Harvest Photo'
+                    : matchOfficialVegetablePhoto(produceName, category || 'VEGETABLES')
+                    ? 'Official Vegetable Harvest Photo'
+                    : matchOfficialMilletPhoto(produceName, category || 'CEREALS_MILLETS')
+                    ? 'Official Millet Harvest Photo'
+                    : matchOfficialPulsePhoto(produceName, category || 'PULSES')
+                    ? 'Official Pulse Harvest Photo'
+                    : matchOfficialOilseedPhoto(produceName, category || 'OILSEEDS')
+                    ? 'Official Oilseed Harvest Photo'
+                    : matchOfficialPlantationPhoto(produceName, category || 'PLANTATION_CROPS')
+                    ? 'Official Plantation Crop Photo'
+                    : matchOfficialSpicePhoto(produceName, category || 'SPICES')
+                    ? 'Official Spice Harvest Photo'
+                    : matchOfficialCommercialPhoto(produceName, category || 'COMMERCIAL_CROPS')
+                    ? 'Official Commercial Crop Photo'
                     : aiGeneratedUrl
                     ? 'AI Generated Crop Photo'
                     : 'Authentic Seller Photo'}

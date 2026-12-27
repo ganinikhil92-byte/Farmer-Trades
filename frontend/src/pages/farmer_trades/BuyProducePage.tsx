@@ -27,7 +27,7 @@ import {
   toggleFavorite
 } from '../../utils/farmerTradesStore';
 import { ProduceDetailModal } from '../../components/farmer_trades/ProduceDetailModal';
-import { matchOfficialFruitPhoto } from '../../utils/producePhoto';
+import { matchOfficialProducePhoto } from '../../utils/producePhoto';
 import './BuyProducePage.css';
 
 export const BuyProducePage: React.FC = () => {
@@ -299,7 +299,7 @@ export const BuyProducePage: React.FC = () => {
                     >
                       <div className="ft-lot-img-wrap">
                         <img
-                          src={matchOfficialFruitPhoto(item.title || item.cropName, item.category) || item.imageUrl}
+                          src={matchOfficialProducePhoto(item.title || item.cropName, item.category) || item.imageUrl}
                           alt={item.title}
                           loading="lazy"
                         />

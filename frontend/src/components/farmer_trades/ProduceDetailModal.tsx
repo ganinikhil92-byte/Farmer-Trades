@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { ProduceListingItem } from '../../data/farmerTradesData';
 import { isFavorite, toggleFavorite, submitPurchaseOffer } from '../../utils/farmerTradesStore';
-import { matchOfficialFruitPhoto } from '../../utils/producePhoto';
+import { matchOfficialProducePhoto } from '../../utils/producePhoto';
 import './ProduceDetailModal.css';
 
 interface ProduceDetailModalProps {
@@ -139,7 +139,7 @@ export const ProduceDetailModal: React.FC<ProduceDetailModalProps> = ({
           <div className="ft-modal-left">
             <div className="ft-modal-image-wrapper">
               <img
-                src={matchOfficialFruitPhoto(produce.title || produce.cropName, produce.category) || produce.imageUrl}
+                src={matchOfficialProducePhoto(produce.title || produce.cropName, produce.category) || produce.imageUrl}
                 alt={produce.title}
                 className="ft-modal-main-img"
               />

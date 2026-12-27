@@ -22,7 +22,7 @@ import {
   CROPS_ENCYCLOPEDIA
 } from '../../data/farmerTradesData';
 import { addProduceListing, addNotification } from '../../utils/farmerTradesStore';
-import { matchOfficialFruitPhoto } from '../../utils/producePhoto';
+import { matchOfficialProducePhoto } from '../../utils/producePhoto';
 import { useAuth } from '../../context/AuthContext';
 import SubscriptionModal from '../../components/SubscriptionModal';
 import api from '../../utils/api';
@@ -126,12 +126,12 @@ export const SellProducePage: React.FC = () => {
     setFormData((prev) => {
       const updated = { ...prev, [field]: value };
       if (field === 'cropName' || field === 'category') {
-        const fruitPhoto = matchOfficialFruitPhoto(
+        const officialPhoto = matchOfficialProducePhoto(
           field === 'cropName' ? value : prev.cropName,
           field === 'category' ? value : prev.category
         );
-        if (fruitPhoto) {
-          updated.imageUrl = fruitPhoto;
+        if (officialPhoto) {
+          updated.imageUrl = officialPhoto;
         }
       }
       return updated;
@@ -142,7 +142,7 @@ export const SellProducePage: React.FC = () => {
   const handleSelectPredefinedCrop = (cropName: string) => {
     const found = CROPS_ENCYCLOPEDIA.find((c) => c.name === cropName);
     if (found) {
-      const fruitPhoto = matchOfficialFruitPhoto(found.name, found.category);
+      const officialPhoto = matchOfficialProducePhoto(found.name, found.category);
       setFormData((prev) => ({
         ...prev,
         cropName: found.name,
@@ -150,7 +150,7 @@ export const SellProducePage: React.FC = () => {
         variety: found.varieties[0] || '',
         title: `Harvest Fresh ${found.name} (${found.varieties[0] || 'Grade A'})`,
         pricePerQuintal: found.benchmarkPricePerQuintal,
-        imageUrl: fruitPhoto || found.imageUrl
+        imageUrl: officialPhoto || found.imageUrl
       }));
     }
   };
@@ -249,7 +249,7 @@ export const SellProducePage: React.FC = () => {
       harvestDate: formData.harvestDate,
       grade: formData.grade,
       organic: formData.organic,
-      imageUrl: matchOfficialFruitPhoto(formData.cropName, formData.category) || formData.imageUrl,
+      imageUrl: matchOfficialProducePhoto(formData.cropName, formData.category) || formData.imageUrl,
       description: formData.description,
       farmerName: formData.farmerName,
       farmerPhone: formData.farmerPhone,
