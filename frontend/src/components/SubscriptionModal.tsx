@@ -152,23 +152,27 @@ export default function SubscriptionModal({
         console.warn('Backend subscription order notice:', ordErr);
       }
 
-      if (!keyId) {
-        try {
-          const cfgRes = await api.get('/config/public');
-          if (cfgRes.data?.razorpay_key_id) {
-            keyId = cfgRes.data.razorpay_key_id;
-          }
-        } catch {}
-      }
+      let backendEnv = import.meta.env.PROD ? 'production' : 'development';
+      try {
+        const cfgRes = await api.get('/config/public');
+        if (cfgRes.data?.razorpay_key_id && !keyId) {
+          keyId = cfgRes.data.razorpay_key_id;
+        }
+        if (cfgRes.data?.environment) {
+          backendEnv = String(cfgRes.data.environment).toLowerCase();
+        }
+      } catch {}
 
-      // 2. Ensure Razorpay checkout script is loaded
-      const isLoaded = await loadRazorpayScript();
-      if (!isLoaded || !window.Razorpay) {
-        if (import.meta.env.PROD) {
+      const isDemoOrder = orderId.startsWith('sub_order_demo_') || !keyId;
+
+      // 2. Ensure Razorpay checkout script is loaded (or use simulated dev activation when gateway is in dev/demo mode)
+      const isLoaded = isDemoOrder ? false : await loadRazorpayScript();
+      if (isDemoOrder || !isLoaded || !window.Razorpay) {
+        if (backendEnv !== 'development' && import.meta.env.PROD) {
           throw new Error('Payment gateway could not be loaded. Please disable ad blockers and try again.');
         }
-        // Fallback allowed strictly in local development
-        console.warn('Razorpay SDK not loaded, executing simulated subscription activation');
+        // Fallback allowed when backend is in development/demo mode without live Razorpay keys
+        console.warn('Executing simulated Trading Pass subscription activation');
         const simulatedPayId = `pay_sub_sim_${Date.now()}`;
         const actRes = await api.post('/farmer/subscription/activate', {
           plan_tier: selectedTier,
@@ -341,7 +345,7 @@ export default function SubscriptionModal({
             Activate Your Produce Trading Subscription
           </h2>
           <p style={{ margin: 0, fontSize: '0.9rem', color: '#a7f3d0' }}>
-            To list and sell harvests directly to verified wholesale buyers across Karnataka, select an active trading pass.
+            Every farmer gets 3 free listings. After 3 listings, activate a Trading Pass to list more produce and sell directly to buyers.
           </p>
         </div>
 

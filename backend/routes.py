@@ -14,7 +14,7 @@ from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Form, Q
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
-from sqlalchemy import or_
+from sqlalchemy import or_, func
 from typing import List, Optional, Dict, Any, Union
 from pydantic import BaseModel, Field, field_validator
 
@@ -1132,6 +1132,15 @@ def create_listing(
             raise HTTPException(status_code=403, detail="Cannot create a listing on behalf of another farmer.")
         owner_email = caller_email
 
+    # Enforce 3 free listings limit before requiring an active Trading Pass subscription
+    if not is_admin:
+        sub_usage = _get_farmer_subscription_and_usage(db, owner_email)
+        if sub_usage["needs_subscription"]:
+            raise HTTPException(
+                status_code=403,
+                detail=f"You have used all {FREE_LISTING_LIMIT} free listings. Please activate a Trading Pass subscription to list more produce and sell your produce."
+            )
+
     final_image_url = (listing.image_url or "").strip()
     prod_name = (listing.produce_name or listing.crop_name or "").strip()
     if not prod_name:
@@ -1871,6 +1880,57 @@ SUBSCRIPTION_PLANS = {
     }
 }
 
+FREE_LISTING_LIMIT = 3
+
+
+def _get_farmer_subscription_and_usage(db: Session, email: str) -> Dict[str, Any]:
+    """Resolves active Trading Pass subscription and total published listings across SQLite & Firestore."""
+    email_clean = (email or "").strip().lower()
+    today_str = datetime.utcnow().strftime("%Y-%m-%d")
+
+    active_sub_dict: Optional[Dict[str, Any]] = None
+    listings_published = 0
+
+    if email_clean:
+        active_sub = db.query(db_models.FarmerSubscription).filter(
+            func.lower(db_models.FarmerSubscription.farmer_id) == email_clean,
+            db_models.FarmerSubscription.status == "ACTIVE",
+            db_models.FarmerSubscription.end_date >= today_str
+        ).order_by(db_models.FarmerSubscription.id.desc()).first()
+
+        if active_sub:
+            active_sub_dict = active_sub.to_dict()
+        elif is_firebase_active() and firestore_db:
+            try:
+                active_sub_dict = firestore_db.get_active_farmer_subscription(email_clean, today_str)
+            except Exception as e:
+                print(f"[Firestore subscription read note]: {e}")
+
+        sqlite_count = db.query(db_models.Listing).filter(
+            func.lower(db_models.Listing.farmer_id) == email_clean
+        ).count()
+        fs_count = 0
+        if is_firebase_active() and firestore_db:
+            try:
+                fs_count = firestore_db.get_farmer_listings_count(email_clean)
+            except Exception as e:
+                print(f"[Firestore listing count note]: {e}")
+        listings_published = max(sqlite_count, fs_count)
+
+    has_active = active_sub_dict is not None
+    free_remaining = max(0, FREE_LISTING_LIMIT - listings_published)
+    needs_subscription = listings_published >= FREE_LISTING_LIMIT and not has_active
+
+    return {
+        "has_active_subscription": has_active,
+        "subscription": active_sub_dict,
+        "free_listing_limit": FREE_LISTING_LIMIT,
+        "listings_published": listings_published,
+        "free_listings_remaining": free_remaining,
+        "needs_subscription": needs_subscription,
+    }
+
+
 @router.get("/farmer/subscription/status")
 def get_farmer_subscription_status(
     farmer_id: Optional[str] = None,
@@ -1878,34 +1938,12 @@ def get_farmer_subscription_status(
     user_payload: Optional[dict] = Depends(auth.get_current_user_payload)
 ):
     """Retrieve active subscription details, free listing usage, and available plans for the farmer."""
-    FREE_LISTING_LIMIT = 2
-    email = (farmer_id or (user_payload.get("email") if user_payload else "") or "").strip()
-    today_str = datetime.utcnow().strftime("%Y-%m-%d")
-
-    active_sub = None
-    listings_published = 0
-    if email:
-        active_sub = db.query(db_models.FarmerSubscription).filter(
-            db_models.FarmerSubscription.farmer_id == email,
-            db_models.FarmerSubscription.status == "ACTIVE",
-            db_models.FarmerSubscription.end_date >= today_str
-        ).order_by(db_models.FarmerSubscription.id.desc()).first()
-
-        listings_published = db.query(db_models.Listing).filter(
-            db_models.Listing.farmer_id == email
-        ).count()
-
-    free_remaining = max(0, FREE_LISTING_LIMIT - listings_published)
-    needs_subscription = listings_published >= FREE_LISTING_LIMIT and active_sub is None
+    email = (farmer_id or (user_payload.get("email") if user_payload else "") or "").strip().lower()
+    usage = _get_farmer_subscription_and_usage(db, email)
 
     return {
-        "has_active_subscription": active_sub is not None,
-        "subscription": active_sub.to_dict() if active_sub else None,
+        **usage,
         "plans": list(SUBSCRIPTION_PLANS.values()),
-        "free_listing_limit": FREE_LISTING_LIMIT,
-        "listings_published": listings_published,
-        "free_listings_remaining": free_remaining,
-        "needs_subscription": needs_subscription,
     }
 
 @router.post("/farmer/subscription/create-order")
@@ -2033,10 +2071,17 @@ def activate_subscription(
         db.commit()
         db.refresh(new_sub)
 
+        sub_dict = new_sub.to_dict()
+        if is_firebase_active() and firestore_db:
+            try:
+                firestore_db.save_farmer_subscription(sub_dict)
+            except Exception as e:
+                print(f"[Firestore subscription sync note]: {e}")
+
         return {
             "success": True,
             "message": f"Successfully activated {plan['name']} valid until {end_date}!",
-            "subscription": new_sub.to_dict()
+            "subscription": sub_dict
         }
 
 @router.post("/orders")

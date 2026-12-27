@@ -154,57 +154,52 @@ export default function TradeCrops() {
   const [success, setSuccess] = useState(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
-  // Subscription status & gating — DISABLED for now (will add later)
-  const hasSubscription = true;
-  const subscription: any = null;
-  const freeListingsRemaining = 999;
-  const needsSubscription = false;
-  const checkingSub = false;
+  // Subscription status & gating (3 free listings, then Trading Pass required)
+  const [hasSubscription, setHasSubscription] = useState<boolean>(false);
+  const [subscription, setSubscription] = useState<any>(null);
+  const [freeListingsRemaining, setFreeListingsRemaining] = useState<number>(3);
+  const [listingsPublished, setListingsPublished] = useState<number>(0);
+  const [needsSubscription, setNeedsSubscription] = useState<boolean>(false);
+  const [checkingSub, setCheckingSub] = useState<boolean>(true);
   const [showSubModal, setShowSubModal] = useState<boolean>(false);
   const [subSuccessMsg, setSubSuccessMsg] = useState<string | null>(null);
 
   const fileRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
 
-  // Check subscription status — DISABLED for now
-  /*
-    let isMounted = true;
-    async function checkSubscription() {
-      if (!user?.email) {
-        setCheckingSub(false);
-        return;
-      }
-      if (user.email === 'admin@agro.com' || user.email === 'nikhilgani987@gmail.com' || user.email === 'ganinikhil92@gmail.com') {
-        if (isMounted) {
-          setHasSubscription(true);
-          setNeedsSubscription(false);
-          setFreeListingsRemaining(999);
-          setCheckingSub(false);
-        }
-        return;
-      }
-      try {
-        const res = await api.get('/farmer/subscription/status', {
-          params: { farmer_id: user.email }
-        });
-        if (isMounted && res.data) {
-          setHasSubscription(Boolean(res.data.has_active_subscription));
-          setSubscription(res.data.subscription || null);
-          setFreeListingsRemaining(res.data.free_listings_remaining ?? 2);
-          setNeedsSubscription(Boolean(res.data.needs_subscription));
-        }
-      } catch (e) {
-        console.warn('Subscription status check notice:', e);
-      } finally {
-        if (isMounted) setCheckingSub(false);
-      }
+  const refreshSubscriptionStatus = React.useCallback(async () => {
+    if (!user?.email) {
+      setCheckingSub(false);
+      return;
     }
-    checkSubscription();
-    return () => {
-      isMounted = false;
-    };
+    if (user.role === 'admin') {
+      setHasSubscription(true);
+      setNeedsSubscription(false);
+      setFreeListingsRemaining(999);
+      setCheckingSub(false);
+      return;
+    }
+    try {
+      const res = await api.get('/farmer/subscription/status', {
+        params: { farmer_id: user.email }
+      });
+      if (res.data) {
+        setHasSubscription(Boolean(res.data.has_active_subscription));
+        setSubscription(res.data.subscription || null);
+        setFreeListingsRemaining(res.data.free_listings_remaining ?? 3);
+        setListingsPublished(res.data.listings_published ?? 0);
+        setNeedsSubscription(Boolean(res.data.needs_subscription));
+      }
+    } catch (e) {
+      console.warn('Subscription status check notice:', e);
+    } finally {
+      setCheckingSub(false);
+    }
   }, [user]);
-  */
+
+  useEffect(() => {
+    refreshSubscriptionStatus();
+  }, [refreshSubscriptionStatus]);
 
   // Sync category from URL param if changed externally
   useEffect(() => {
@@ -400,7 +395,7 @@ export default function TradeCrops() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (needsSubscription && !hasSubscription) {
-      setUploadError('You have used your 2 free listings. Active Produce Trading Subscription required to publish more listings. Please choose a trading pass below.');
+      setUploadError('You have used all 3 free listings. Take a Trading Pass subscription to list more produce and sell your produce.');
       setShowSubModal(true);
       return;
     }
@@ -485,6 +480,7 @@ export default function TradeCrops() {
 
       setSuccess(true);
       resetForm();
+      await refreshSubscriptionStatus();
     } catch (err: any) {
       const detail = err.response?.data?.detail || 'Failed to publish produce listing. Please try again.';
       setUploadError(detail);
@@ -502,7 +498,7 @@ export default function TradeCrops() {
   const totalValue = parsedQty * parsedPrice;
 
   const renderSubscriptionBanner = () => {
-    return null; // Subscription UI disabled for now
+    if (checkingSub) return null;
 
     if (!hasSubscription) {
       if (freeListingsRemaining > 0) {
@@ -521,7 +517,7 @@ export default function TradeCrops() {
               flexWrap: 'wrap'
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', flex: 1, minWidth: '260px' }}>
               <div
                 style={{
                   width: '38px',
@@ -539,7 +535,7 @@ export default function TradeCrops() {
                 <Sparkles size={20} />
               </div>
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.15rem', flexWrap: 'wrap' }}>
                   <span
                     style={{
                       background: '#E6F4E7',
@@ -552,17 +548,35 @@ export default function TradeCrops() {
                       textTransform: 'uppercase'
                     }}
                   >
-                    Free Trial Mode
+                    3 Free Listings Plan ({listingsPublished}/3 Used)
                   </span>
                   <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#14263D' }}>
-                    {freeListingsRemaining} Free Listing{freeListingsRemaining > 1 ? 's' : ''} Remaining
+                    You have {freeListingsRemaining} of 3 Free Listing{freeListingsRemaining > 1 ? 's' : ''} Remaining
                   </span>
                 </div>
                 <p style={{ margin: 0, fontSize: '0.8125rem', color: '#475569' }}>
-                  Farmers can publish their first 2 produce listings for free to test our platform. After that, activate a trading subscription (from ₹500/year).
+                  You have 3 free listings to list and sell produce. After 3 listings, you must take a Trading Pass subscription (from ₹500/year) to continue listing and selling produce.
                 </p>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setShowSubModal(true)}
+              className="btn btn-secondary btn-sm"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                borderColor: '#A8C47D',
+                color: '#245B35',
+                background: '#ffffff'
+              }}
+            >
+              <Crown size={15} /> Get Trading Pass
+            </button>
           </div>
         );
       }
@@ -613,14 +627,14 @@ export default function TradeCrops() {
                     textTransform: 'uppercase'
                   }}
                 >
-                  Subscription Required (2 Free Used)
+                  Trading Pass Required (3 Free Listings Used)
                 </span>
                 <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#14263D' }}>
                   Produce Trading Membership
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '0.8125rem', color: '#475569', lineHeight: 1.4 }}>
-                You have used your 2 free listings. A valid subscription is required to publish produce listings and connect directly with bulk buyers.
+                You have used your 3 free listings. You must take a Trading Pass subscription to list more produce and sell directly to buyers.
                 Plans: <strong>1 Year: ₹500</strong> • <strong>3 Years: ₹1,300</strong> • <strong>5 Years: ₹2,000</strong>.
               </p>
             </div>
@@ -1474,7 +1488,7 @@ export default function TradeCrops() {
             }}
           >
             <Lock size={17} />
-            <span>2 Free Listings Used • Subscribe to Publish (From ₹500/yr)</span>
+            <span>3 Free Listings Used • Take Trading Pass to Publish (From ₹500/yr)</span>
           </button>
         ) : (
           <button
@@ -1506,7 +1520,20 @@ export default function TradeCrops() {
         )}
       </form>
 
-      {/* Subscription Modal disabled for now */}
+      <SubscriptionModal
+        isOpen={showSubModal}
+        onClose={() => setShowSubModal(false)}
+        onSuccess={(newSub) => {
+          setHasSubscription(true);
+          setSubscription(newSub);
+          setNeedsSubscription(false);
+          setShowSubModal(false);
+          setUploadError(null);
+          setSubSuccessMsg(
+            `Trading Pass activated! Valid through ${newSub?.end_date || 'Active Season'}. You can now list and sell unlimited produce.`
+          );
+        }}
+      />
     </div>
   );
 }

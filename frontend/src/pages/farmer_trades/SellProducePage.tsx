@@ -56,7 +56,7 @@ export const SellProducePage: React.FC = () => {
   // Subscription & Free Tier State
   const [showSubModal, setShowSubModal] = useState(false);
   const [hasSub, setHasSub] = useState(false);
-  const [freeRemaining, setFreeRemaining] = useState(2);
+  const [freeRemaining, setFreeRemaining] = useState(3);
   const [subNeeded, setSubNeeded] = useState(false);
 
   // Form State
@@ -100,7 +100,7 @@ export const SellProducePage: React.FC = () => {
 
     async function checkSubscription() {
       if (!user?.email) return;
-      if (user.email === 'admin@agro.com' || user.email === 'nikhilgani987@gmail.com') {
+      if (user.role === 'admin') {
         setHasSub(true);
         setSubNeeded(false);
         setFreeRemaining(999);
@@ -112,7 +112,7 @@ export const SellProducePage: React.FC = () => {
         });
         if (res.data) {
           setHasSub(Boolean(res.data.has_active_subscription));
-          setFreeRemaining(res.data.free_listings_remaining ?? 2);
+          setFreeRemaining(res.data.free_listings_remaining ?? 3);
           setSubNeeded(Boolean(res.data.needs_subscription));
         }
       } catch (e) {
@@ -229,7 +229,7 @@ export const SellProducePage: React.FC = () => {
     if (!validateStep(4)) return;
 
     if (subNeeded && !hasSub) {
-      setFormError('You have used your 2 free listings. An active Produce Trading Subscription is required to publish more produce lots.');
+      setFormError('You have used your 3 free listings. Take a Trading Pass subscription to list more produce and sell your produce.');
       setShowSubModal(true);
       return;
     }
@@ -312,8 +312,8 @@ export const SellProducePage: React.FC = () => {
             {hasSub
               ? 'TRADING PASS ACTIVE • UNLIMITED LISTINGS'
               : freeRemaining > 0
-              ? `FREE TRIAL • ${freeRemaining} FREE LISTING${freeRemaining > 1 ? 'S' : ''} REMAINING`
-              : '2 FREE LISTINGS USED • SUBSCRIPTION PASS REQUIRED'}
+              ? `YOU HAVE ${freeRemaining} OF 3 FREE LISTING${freeRemaining > 1 ? 'S' : ''} • TAKE TRADING PASS AFTER 3 LISTINGS`
+              : '3 FREE LISTINGS USED • TAKE TRADING PASS TO LIST & SELL PRODUCE'}
           </div>
           <h1>List Your Harvest for Direct Buyer Offers</h1>
           <p>
@@ -725,7 +725,7 @@ export const SellProducePage: React.FC = () => {
         </div>
       </div>
 
-      {/* Subscription Modal for beyond 2 free listings */}
+      {/* Subscription Modal for beyond 3 free listings */}
       <SubscriptionModal
         isOpen={showSubModal}
         onClose={() => setShowSubModal(false)}

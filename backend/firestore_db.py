@@ -191,6 +191,51 @@ def delete_order(order_id: str) -> bool:
     db.collection("orders").document(str(order_id)).delete()
     return True
 
+
+def get_farmer_listings_count(farmer_id: str) -> int:
+    """Counts total listings in Firestore owned by farmer_id (case-insensitive)."""
+    db = get_db()
+    clean_email = (farmer_id or "").strip().lower()
+    if not db or not clean_email:
+        return 0
+    count = 0
+    for d in db.collection("listings").stream():
+        data = d.to_dict() or {}
+        if (data.get("farmer_id") or "").strip().lower() == clean_email:
+            count += 1
+    return count
+
+
+def save_farmer_subscription(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Persists or updates an active farmer Trading Pass subscription in Firestore."""
+    db = get_db()
+    if not db:
+        return data
+    clean_email = (data.get("farmer_id") or "").strip().lower()
+    payload = dict(data)
+    payload["farmer_id"] = clean_email
+    doc_ref = db.collection("farmer_subscriptions").document()
+    payload["firestore_id"] = doc_ref.id
+    doc_ref.set(payload)
+    return payload
+
+
+def get_active_farmer_subscription(farmer_id: str, today_str: str) -> Optional[Dict[str, Any]]:
+    """Returns the latest active Trading Pass subscription for farmer_id from Firestore."""
+    db = get_db()
+    clean_email = (farmer_id or "").strip().lower()
+    if not db or not clean_email:
+        return None
+    matches: List[Dict[str, Any]] = []
+    for d in db.collection("farmer_subscriptions").where("farmer_id", "==", clean_email).stream():
+        item = d.to_dict() or {}
+        if (item.get("status") or "").upper() == "ACTIVE" and (item.get("end_date") or "") >= today_str:
+            matches.append(item)
+    if not matches:
+        return None
+    matches.sort(key=lambda x: (str(x.get("end_date") or ""), str(x.get("created_at") or "")), reverse=True)
+    return matches[0]
+
 # --- Queries (Contact Us) Collection ---
 def create_query(data: Dict[str, Any]) -> Dict[str, Any]:
     db = get_db()
@@ -243,6 +288,51 @@ def delete_order(order_id: str) -> bool:
         return False
     db.collection("orders").document(str(order_id)).delete()
     return True
+
+
+def get_farmer_listings_count(farmer_id: str) -> int:
+    """Counts total listings in Firestore owned by farmer_id (case-insensitive)."""
+    db = get_db()
+    clean_email = (farmer_id or "").strip().lower()
+    if not db or not clean_email:
+        return 0
+    count = 0
+    for d in db.collection("listings").stream():
+        data = d.to_dict() or {}
+        if (data.get("farmer_id") or "").strip().lower() == clean_email:
+            count += 1
+    return count
+
+
+def save_farmer_subscription(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Persists or updates an active farmer Trading Pass subscription in Firestore."""
+    db = get_db()
+    if not db:
+        return data
+    clean_email = (data.get("farmer_id") or "").strip().lower()
+    payload = dict(data)
+    payload["farmer_id"] = clean_email
+    doc_ref = db.collection("farmer_subscriptions").document()
+    payload["firestore_id"] = doc_ref.id
+    doc_ref.set(payload)
+    return payload
+
+
+def get_active_farmer_subscription(farmer_id: str, today_str: str) -> Optional[Dict[str, Any]]:
+    """Returns the latest active Trading Pass subscription for farmer_id from Firestore."""
+    db = get_db()
+    clean_email = (farmer_id or "").strip().lower()
+    if not db or not clean_email:
+        return None
+    matches: List[Dict[str, Any]] = []
+    for d in db.collection("farmer_subscriptions").where("farmer_id", "==", clean_email).stream():
+        item = d.to_dict() or {}
+        if (item.get("status") or "").upper() == "ACTIVE" and (item.get("end_date") or "") >= today_str:
+            matches.append(item)
+    if not matches:
+        return None
+    matches.sort(key=lambda x: (str(x.get("end_date") or ""), str(x.get("created_at") or "")), reverse=True)
+    return matches[0]
 
 # --- Soil Test Requests Collection ---
 def create_soil_test(data: Dict[str, Any]) -> Dict[str, Any]:
@@ -302,3 +392,48 @@ def delete_order(order_id: str) -> bool:
         return False
     db.collection("orders").document(str(order_id)).delete()
     return True
+
+
+def get_farmer_listings_count(farmer_id: str) -> int:
+    """Counts total listings in Firestore owned by farmer_id (case-insensitive)."""
+    db = get_db()
+    clean_email = (farmer_id or "").strip().lower()
+    if not db or not clean_email:
+        return 0
+    count = 0
+    for d in db.collection("listings").stream():
+        data = d.to_dict() or {}
+        if (data.get("farmer_id") or "").strip().lower() == clean_email:
+            count += 1
+    return count
+
+
+def save_farmer_subscription(data: Dict[str, Any]) -> Dict[str, Any]:
+    """Persists or updates an active farmer Trading Pass subscription in Firestore."""
+    db = get_db()
+    if not db:
+        return data
+    clean_email = (data.get("farmer_id") or "").strip().lower()
+    payload = dict(data)
+    payload["farmer_id"] = clean_email
+    doc_ref = db.collection("farmer_subscriptions").document()
+    payload["firestore_id"] = doc_ref.id
+    doc_ref.set(payload)
+    return payload
+
+
+def get_active_farmer_subscription(farmer_id: str, today_str: str) -> Optional[Dict[str, Any]]:
+    """Returns the latest active Trading Pass subscription for farmer_id from Firestore."""
+    db = get_db()
+    clean_email = (farmer_id or "").strip().lower()
+    if not db or not clean_email:
+        return None
+    matches: List[Dict[str, Any]] = []
+    for d in db.collection("farmer_subscriptions").where("farmer_id", "==", clean_email).stream():
+        item = d.to_dict() or {}
+        if (item.get("status") or "").upper() == "ACTIVE" and (item.get("end_date") or "") >= today_str:
+            matches.append(item)
+    if not matches:
+        return None
+    matches.sort(key=lambda x: (str(x.get("end_date") or ""), str(x.get("created_at") or "")), reverse=True)
+    return matches[0]
